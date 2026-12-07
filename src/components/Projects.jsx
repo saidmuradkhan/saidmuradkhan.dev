@@ -122,6 +122,82 @@ function Mixer({ l }) {
   )
 }
 
+// A tappable phone deck — a nod to PocketDesk. Each button "sends" its action to the PC.
+function Deck() {
+  const keys = [
+    { k: 'Mic', out: 'Microphone muted' },
+    { k: 'Play', out: 'Media: play / pause' },
+    { k: 'Code', out: 'Opened VS Code' },
+    { k: 'Shot', out: 'Win + Shift + S' },
+    { k: 'Copy', out: 'PC clipboard → phone' },
+    { k: 'Lock', out: 'Win + L · PC locked' },
+  ]
+  const [on, setOn] = useState(null)
+  const [cpu, setCpu] = useState(23)
+  const press = (i) => {
+    setOn(i)
+    setCpu((c) => Math.max(8, Math.min(78, c + Math.round(Math.random() * 30 - 15))))
+  }
+  return (
+    <div className="vis deck" role="presentation" onClick={(e) => e.stopPropagation()}>
+      <div className="deck-phone">
+        <div className="deck-keys">
+          {keys.map((b, i) => (
+            <button key={b.k} className={on === i ? 'on' : ''} onClick={() => press(i)} aria-label={b.out} data-cursor="↗">
+              {b.k}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="deck-pc mono">
+        <p className="deck-out" aria-live="polite">{on === null ? '↑ Tap a button on the phone' : `PC ✓ ${keys[on].out}`}</p>
+        <div className="deck-cpu"><span>CPU</span><div className="bar"><i style={{ width: `${cpu}%` }} /></div><b>{cpu}%</b></div>
+        <p className="deck-note"># E2E encrypted · no account</p>
+      </div>
+    </div>
+  )
+}
+
+// Four bodies, 1–4 players — a nod to the co-op game. Bodies nobody plays become clone statues.
+function Squad({ l }) {
+  const bodies = [
+    { k: 'Tall', w: 22, h: 112, a: 'Long reach · lies across gaps as a bridge' },
+    { k: 'Heavy', w: 42, h: 84, a: 'Holds down plates · smashes cracked walls' },
+    { k: 'Small', w: 22, h: 52, a: 'Fits through tunnels · gets thrown by friends' },
+    { k: 'Agile', w: 26, h: 88, a: 'Longest jump · swings on a crafted hook' },
+  ]
+  const [players, setPlayers] = useState(2)
+  const [sel, setSel] = useState(0)
+  const clones = 4 - players
+  return (
+    <div className="vis squad" role="presentation" onClick={(e) => e.stopPropagation()}>
+      <div className="squad-top mono">
+        <span>{l.players}</span>
+        <div className="squad-count">
+          {[1, 2, 3, 4].map((n) => (
+            <button key={n} className={n === players ? 'on' : ''} onClick={() => setPlayers(n)} aria-pressed={n === players} data-cursor={n}>
+              {n}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="squad-row">
+        {bodies.map((b, i) => (
+          <button key={b.k} className={`sq-body${i < players ? '' : ' statue'}${sel === i ? ' sel' : ''}`} onClick={() => setSel(i)}
+            aria-label={`${b.k}: ${b.a}`} aria-pressed={sel === i} data-cursor="?" style={{ '--w': `${b.w}px`, '--h': `${b.h}px` }}>
+            <i className="head" /><i className="torso" />
+            <span className="mono">{b.k}</span>
+          </button>
+        ))}
+      </div>
+      <div className="squad-foot mono" aria-live="polite">
+        <span>{players} {players === 1 ? l.player : l.playersN} · {clones} {l.clones}</span>
+        <p>{bodies[sel].k}: {bodies[sel].a}</p>
+      </div>
+    </div>
+  )
+}
+
 function Terminal({ p }) {
   return (
     <div className="vis term" aria-hidden="true">
@@ -133,17 +209,18 @@ function Terminal({ p }) {
   )
 }
 
-const visuals = { seatmap: SeatMap, route: RouteMap, cart: MiniCart, mixer: Mixer, term: Terminal }
+const visuals = { seatmap: SeatMap, route: RouteMap, cart: MiniCart, mixer: Mixer, term: Terminal, deck: Deck, squad: Squad }
 
 const pad = (n) => String(n).padStart(2, '0')
 
 // Tile sizes follow the grid areas in styles.css (a0…a7): wide tiles put the visual
 // beside the text, tall ones above it, small ones skip it.
-const sizes = ['wide', 'small', 'small', 'tall', 'tall', 'wide', 'wide', 'wide']
+const sizes = ['wide', 'small', 'small', 'tall', 'tall', 'wide', 'wide', 'wide', 'small']
 
-function Tile({ p, i, t }) {
+// `now` is the project currently in the works: a full-width tile above the numbered grid.
+function Tile({ p, i, t, now }) {
   const ref = useRef(null)
-  const size = sizes[i] || 'small'
+  const size = now ? 'wide' : sizes[i] || 'small'
   const Vis = size === 'small' ? null : visuals[p.vis]
 
   const onMove = (e) => {
@@ -153,12 +230,13 @@ function Tile({ p, i, t }) {
   }
 
   return (
-    <article ref={ref} className={`tile tile-${size}`} style={{ gridArea: `a${i}` }} onPointerMove={onMove} data-reveal>
+    <article ref={ref} className={`tile tile-${size}${now ? ' tile-now' : ''}`} style={{ gridArea: now ? 'now' : `a${i}` }} onPointerMove={onMove} data-reveal>
       {Vis && <div className="tile-vis"><Vis l={t.vis} p={p} /></div>}
       <div className="tile-body">
         <div className="tile-meta mono">
-          <span>{pad(i + 1)} / {p.kind}</span>
+          <span>{now ? p.label : pad(i + 1)} / {p.kind}</span>
           {p.live && <span className="tile-live"><i className="live-dot" /> live</span>}
+          {p.status && <span className="tile-live"><i className="live-dot pulse" /> {p.status}</span>}
         </div>
         <h3>{p.name}{p.clone && <span className="clone"> clone</span>}{p.wip && <span className="clone wip"> in progress</span>}</h3>
         <div className="features">
@@ -179,12 +257,15 @@ function Tile({ p, i, t }) {
                 {t.live} <span aria-hidden="true">↗</span>
               </a>
             )}
-            <a href={p.url} target="_blank" rel="noreferrer" className={`btn${p.live || p.download ? '' : ' btn-fill'}`} data-cursor="↗">
-              {t.view} <span aria-hidden="true">↗</span>
-            </a>
+            {p.url && (
+              <a href={p.url} target="_blank" rel="noreferrer" className={`btn${p.live || p.download ? '' : ' btn-fill'}`} data-cursor="↗">
+                {t.view} <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
           {p.preview && <span className="pcard-note mono">{t.previewNote}</span>}
           {p.downloadNote && <span className="pcard-note mono">{p.downloadNote}</span>}
+          {p.note && <span className="pcard-note mono">{p.note}</span>}
         </div>
       </div>
     </article>
@@ -197,6 +278,7 @@ export default function Projects({ t }) {
       <div className="wrap">
         <SectionHead index={t.index} title={t.title} sub={t.sub} />
         <div className="bento">
+          {t.now && <Tile p={t.now} t={t} now />}
           {t.items.map((p, i) => <Tile key={p.name} p={p} i={i} t={t} />)}
         </div>
       </div>
