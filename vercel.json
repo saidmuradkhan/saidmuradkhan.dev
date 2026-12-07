@@ -12,6 +12,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/pocketdesk",
+      "destination": "/pocketdesk/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -97,6 +103,15 @@
     },
     {
       "source": "/said-portrait.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/pocketdesk/og.jpg",
       "headers": [
         {
           "key": "Cache-Control",
