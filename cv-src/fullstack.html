@@ -1,0 +1,97 @@
+<!--{
+  "file": "Said_Muradkhan_CV_FullStack.pdf",
+  "headline": "Full-Stack Developer | Laravel, React, Go, Python",
+  "title": "Said Muradkhan (Səid Muradxan) | CV, Full-Stack Developer",
+  "subject": "CV of Said Muradkhan (Səid Muradxan), Full-Stack Developer in Baku, Azerbaijan",
+  "keywords": "Said Muradkhan, Səid Muradxan, Seid Muradxan, Said Muradxan, CV, resume, Full-Stack Developer, Laravel, React, Go, Python, Baku, Azerbaijan"
+}-->
+{{header}}
+
+<h2>Summary</h2>
+<p>Full-stack developer at Leops (Laravel, React, MySQL). One of the main contributors to Spec-Taxi, the company's fleet management platform, and earlier built most of the React and TypeScript front end of an internal driver-analysis tool. Outside work I build backend services in Go and Python with PostgreSQL, tests and CI, and lead the technical side of FOURNADO, an online co-op game in Unity. Computer Science student at Khazar University. English B2.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages</b>PHP, JavaScript (ES6+), TypeScript, Python, Go, C#, SQL</p>
+  <p><b>Backend</b>Laravel (Eloquent, migrations, queued jobs, scheduler), REST API design, JWT authentication, Django REST Framework, FastAPI, Node.js / Express, NestJS</p>
+  <p><b>Frontend</b>React, Redux Toolkit, React Router, MUI, Tailwind CSS, Blade, Alpine.js, Vite</p>
+  <p><b>Databases</b>MySQL, PostgreSQL, schema design, indexing and slow-query optimization, migrations</p>
+  <p><b>Testing</b>PHPUnit, pytest, Go testing and httptest, Vitest, Testing Library, coverage gates in CI</p>
+  <p><b>CI/CD and tools</b>Git, GitLab CI/CD, GitHub Actions, Docker, Composer, Vercel, server deployment</p>
+  <p><b>Other</b>Electron, .NET (WPF), Unity, Netcode for GameObjects, WebSocket</p>
+</div>
+
+<h2>Experience</h2>
+<div class="row h3"><h3>Full Stack Developer | Leops</h3><span class="date">Baku, Azerbaijan | Jan 2026 - Present</span></div>
+
+<div class="row h4"><h4>Spec-Taxi, internal fleet management system (<a href="https://db.spec.taxi/">db.spec.taxi</a>)</h4><span class="date">Jun 2026 - Present</span></div>
+<p class="tech">Laravel 8, PHP, MySQL, queued jobs, Artisan scheduler, PHPUnit, Blade, Tailwind CSS, Alpine.js, GitLab CI/CD</p>
+<p>Platform for ride-hailing and courier fleet operations: drivers, cars, contracts, payments, inventory and reports. A full Laravel codebase with 130+ Eloquent models, where I am one of the main contributors with 670+ commits.</p>
+<ul>
+  <li>Built the inventory, sales and cash-register modules, including stock reservation and reconciliation of the cash register against bank statements.</li>
+  <li>Wrote integrations with external services as queued jobs and scheduled Artisan commands (23 commands, 18 jobs): fleet, driver and car sync from the Bolt API, harsh-driving events from Wialon GPS, traffic fines and inspection status.</li>
+  <li>Added progress tracking for queued Artisan operations across processes, and made the sync jobs safe against queue retries, overlapping runs and provider downtime.</li>
+  <li>Designed the schema for new features: 115 migrations and 37 Eloquent models, plus composite MySQL indexes for the driver list and statistics queries.</li>
+  <li>Wrote 58 PHPUnit feature tests for contract closing rules, queue job behaviour, driver-exit detection and fleet statistics.</li>
+  <li>Worked on the Blade, Tailwind CSS and Alpine.js front end: responsive layouts, a shared UI kit and translation support across modules.</li>
+</ul>
+
+<div class="row h4"><h4>Driver behaviour analysis platform (internal geospatial tool)</h4><span class="date">Jan 2026 - May 2026</span></div>
+<p class="tech">React 19, TypeScript, Redux Toolkit, MUI, Leaflet, Recharts, Framer Motion, Vitest, Testing Library, NestJS, Prisma</p>
+<ul>
+  <li>Built the interactive map page on Leaflet around a canvas-rendered grid heatmap of about 10,000 cells: trajectory playback with a timeline, split-view comparison of two periods, geofences and draggable control panels.</li>
+  <li>Managed state with Redux Toolkit (map, trajectory, vehicle, geofence, auth and UI slices) on top of a typed API layer with request retries, debounced search and a normalised data layer.</li>
+  <li>Built the drivers, fleets, investigation and analytics pages with MUI and Recharts KPI cards, animated with Framer Motion, plus role-based protected routes and CSV and PDF export.</li>
+</ul>
+
+<div class="row h4"><h4>Assetra, asset and inventory management product (team project, in progress)</h4><span class="date">Jul 2026 - Present</span></div>
+<p class="tech">Laravel 13, React 19, Tailwind CSS, AWS S3</p>
+<ul>
+  <li>Built the React single-page dashboard (URL-based routing, shared modal shell, responsive Tailwind CSS layouts) and the first version of the Laravel REST API behind it, with image storage on AWS S3.</li>
+</ul>
+
+<div class="row h4"><h4>Leops corporate website (<a href="https://leops.az/">leops.az</a>)</h4><span class="date">Jan 2026 - Present</span></div>
+<ul>
+  <li>Built and deployed the company website end to end in Laravel and maintain it in production. Across projects I also handle server deployments, environment configuration and production troubleshooting.</li>
+</ul>
+
+<h2>Projects</h2>
+<p class="note">Built solo unless marked as a team project.</p>
+<div class="row h3"><h3>FOURNADO | Online co-op game for Steam (team project, technical lead)</h3><span class="date">Nov 2026 - Present</span></div>
+<p>Co-op climbing game for 1-4 players with asymmetric characters, built with a small team. I own the architecture and networking: Netcode for GameObjects over Steam relay, Steam lobbies, voice chat and CI.</p>
+<p class="tech">Unity 6, C#, Netcode for GameObjects, Steamworks, URP, Input System, Unity Test Framework</p>
+
+<div class="row h3"><h3>jobtrack | Job application tracker</h3><span class="date">Sep 2026 - Oct 2026</span></div>
+<p>Full-stack tracker for job applications, built on my two services (vacancies from az-job-radar, salary conversion with rates from cbar-rates).</p>
+<ul>
+  <li>REST API with Django REST Framework: JWT authentication, per-user data isolation, filtering, search and ordering.</li>
+  <li>A webhook classifies forwarded job emails in three languages and moves the matching application forward.</li>
+  <li>133 backend tests (pytest-django) and 37 frontend tests (Vitest) run in GitHub Actions.</li>
+</ul>
+<p class="tech">Python, Django REST Framework, JWT, PostgreSQL, React (Vite), pytest, Vitest | <a href="https://github.com/saidmuradkhan/jobtrack">github.com/saidmuradkhan/jobtrack</a> | <a href="https://jobs.saidmuradkhan.dev/">jobs.saidmuradkhan.dev</a></p>
+
+<div class="row h3"><h3>cbar-rates | Exchange rate microservice in Go</h3><span class="date">Sep 2026 - Oct 2026</span></div>
+<p>Fetches the official daily exchange rates of the Central Bank of Azerbaijan, parses the XML feed and serves it as a JSON REST API with a converter page and a 30-day history chart.</p>
+<ul>
+  <li>In-memory cache with TTL, stale-on-error serving and request de-duplication, plus automatic fallback to a second rate provider when CBAR is unreachable.</li>
+  <li>Per-IP token-bucket rate limiting (429 + Retry-After), graceful shutdown and structured JSON logging with log/slog.</li>
+  <li>Unit and HTTP tests with at least 80% coverage enforced in CI. Multi-stage Docker build into a ~20 MB distroless image.</li>
+</ul>
+<p class="tech">Go (net/http, encoding/xml, log/slog), Docker, GitHub Actions | <a href="https://github.com/saidmuradkhan/cbar-rates">github.com/saidmuradkhan/cbar-rates</a> | <a href="https://rates.saidmuradkhan.dev/">rates.saidmuradkhan.dev</a></p>
+
+<div class="row h3"><h3>az-job-radar | Job vacancy scraper and analytics API</h3><span class="date">Oct 2026</span></div>
+<p>Async scraper and data pipeline that collects vacancies from 10 Azerbaijani job sites every 3 hours and serves the results through a FastAPI REST API and a dashboard.</p>
+<ul>
+  <li>Concurrent scraping with asyncio and httpx. A scheduled pipeline on GitHub Actions writes about 900 vacancies per run to PostgreSQL (SQLAlchemy, Alembic migrations).</li>
+  <li>Tests run offline against saved pages: 98% coverage, with a CI gate at 85%.</li>
+</ul>
+<p class="tech">Python, asyncio, httpx, FastAPI, SQLAlchemy, Alembic, PostgreSQL, pytest | <a href="https://github.com/saidmuradkhan/az-job-radar">github.com/saidmuradkhan/az-job-radar</a> | <a href="https://radar.saidmuradkhan.dev/">radar.saidmuradkhan.dev</a></p>
+
+<div class="row h3"><h3>Other projects</h3></div>
+<ul>
+  <li><a href="https://github.com/saidmuradkhan/pocketdesk">PocketDesk</a>: turns a phone into a control deck for the PC (Electron, TypeScript, WebSocket, Kotlin Android app), with an end-to-end encrypted Cloudflare relay (AES-256-GCM).</li>
+  <li><a href="https://github.com/saidmuradkhan/PassIn">PassIn</a>: offline password manager for Windows in C# and C++ (AES-256-GCM through Windows CNG), released with an installer and a CI/release pipeline.</li>
+  <li>React front ends: an <a href="https://github.com/saidmuradkhan/Iticket">event ticketing platform</a> with real card payments through the Payriff API (Node.js / Express), the <a href="https://github.com/saidmuradkhan/ecommerce">Zenvolt</a> e-commerce store, a <a href="https://github.com/saidmuradkhan/Carify">car import and shipping site</a>, the <a href="https://github.com/saidmuradkhan/cocktail">Amber Lounge</a> cocktail app and my <a href="https://saidmuradkhan.dev/">portfolio website</a>.</li>
+</ul>
+
+{{education}}
