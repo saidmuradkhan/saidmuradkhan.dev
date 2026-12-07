@@ -243,7 +243,6 @@ export const content = {
     langTitle: 'Languages I speak',
     langs: [
       { name: 'Azerbaijani', level: 'Native', v: 100 },
-      { name: 'Turkish', level: 'C2', v: 95 },
       { name: 'English', level: 'B2', v: 70 },
       { name: 'Russian', level: 'A2', v: 30 },
       { name: 'German', level: 'A1', v: 15 },
