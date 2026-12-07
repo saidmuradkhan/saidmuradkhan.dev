@@ -1,0 +1,100 @@
+<!--{
+  "file": "Said_Muradkhan_CV_React_Frontend.pdf",
+  "headline": "Frontend Developer | React, TypeScript",
+  "title": "Said Muradkhan (Səid Muradxan) | CV, React / Front-end Developer",
+  "subject": "CV of Said Muradkhan (Səid Muradxan), React / Front-end Developer in Baku, Azerbaijan",
+  "keywords": "Said Muradkhan, Səid Muradxan, Seid Muradxan, Said Muradxan, CV, resume, React Developer, Front-end Developer, TypeScript, Baku, Azerbaijan"
+}-->
+{{header}}
+
+<h2>Summary</h2>
+<p>Front-end developer working with React and TypeScript. At Leops I built most of the front end of an internal map-based analysis tool (React 19, Redux Toolkit, MUI, Leaflet) and build the React dashboard of a new inventory product. My own projects include a ticketing platform with a seat map and real card payments, an e-commerce store and a job tracker tested with Vitest and Testing Library. Computer Science student at Khazar University. English B2.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Frontend</b>React, TypeScript, JavaScript (ES6+), HTML5, CSS3, Redux Toolkit, React Router, Context API</p>
+  <p><b>Styling and UI</b>MUI, Tailwind CSS, Framer Motion, Recharts, Leaflet, responsive layouts, dark mode, i18next</p>
+  <p><b>Tooling</b>Vite, ESLint, Prettier, npm, Git, GitHub Actions, GitLab CI/CD, Vercel</p>
+  <p><b>Testing</b>Vitest, Testing Library</p>
+  <p><b>APIs</b>REST API integration, Axios, JWT authentication, Google sign-in, Google Maps API, Payriff payments</p>
+  <p><b>Backend</b>PHP / Laravel, Node.js / Express, NestJS, Django REST Framework, MySQL, PostgreSQL</p>
+  <p><b>Other</b>Electron, WebSocket, Unity (C#)</p>
+</div>
+
+<h2>Experience</h2>
+<div class="row h3"><h3>Full Stack Developer | Leops</h3><span class="date">Baku, Azerbaijan | Jan 2026 - Present</span></div>
+
+<div class="row h4"><h4>Driver behaviour analysis platform (internal geospatial tool)</h4><span class="date">Jan 2026 - May 2026</span></div>
+<p class="tech">React 19, TypeScript, Redux Toolkit, MUI, Leaflet, Recharts, Framer Motion, Vitest, Testing Library</p>
+<p>Main contributor to the front end of a map-based tool that shows where and how fleet vehicles drive.</p>
+<ul>
+  <li>Built the interactive map page on Leaflet around a canvas-rendered grid heatmap of about 10,000 cells: trajectory playback with a timeline, split-view comparison of two periods, geofences and draggable control panels.</li>
+  <li>Managed state with Redux Toolkit (map, trajectory, vehicle, geofence, auth and UI slices) on top of a typed API layer with request retries, debounced search and a normalised data layer.</li>
+  <li>Built the drivers, fleets, investigation and analytics pages with MUI and Recharts KPI cards, animated with Framer Motion, plus role-based protected routes and CSV and PDF export.</li>
+  <li>Added a four-language UI, editable keyboard shortcuts, loading states and light and dark themes.</li>
+  <li>Split a monolithic driver detail page into modular components, tightened types across the map components and added Vitest and Testing Library tests.</li>
+</ul>
+
+<div class="row h4"><h4>Assetra, asset and inventory management product (team project, in progress)</h4><span class="date">Jul 2026 - Present</span></div>
+<p class="tech">React 19, React Router, Tailwind CSS, Vite, Laravel</p>
+<ul>
+  <li>Built the React dashboard as a single-page app: URL-based routing, a shared modal shell with keyboard access, empty states and responsive layouts styled with Tailwind CSS.</li>
+</ul>
+
+<div class="row h4"><h4>Spec-Taxi, internal fleet management system (<a href="https://db.spec.taxi/">db.spec.taxi</a>)</h4><span class="date">Jun 2026 - Present</span></div>
+<p class="tech">Blade, Tailwind CSS, Alpine.js, Laravel</p>
+<p>Fleet management platform built on Laravel, where I am one of the main contributors with 670+ commits.</p>
+<ul>
+  <li>Built the pages and UI for new modules (inventory, sales, cash register, statistics) with Blade, Tailwind CSS and Alpine.js: responsive layouts, collapsible filters, modals and realtime search.</li>
+  <li>Extended the shared UI kit with form and table patterns, and added translation support across modules.</li>
+  <li>Built the Laravel back end behind these pages and fixed a stored XSS caused by unescaped Blade output.</li>
+</ul>
+
+<div class="row h4"><h4>Leops corporate website (<a href="https://leops.az/">leops.az</a>)</h4><span class="date">Jan 2026 - Present</span></div>
+<ul>
+  <li>Built and deployed the company website end to end in Laravel and maintain it in production. Across projects I also handle server deployments, environment configuration and production troubleshooting.</li>
+</ul>
+
+<h2>Projects</h2>
+<p class="note">Built solo unless marked as a team project.</p>
+<div class="row h3"><h3>FOURNADO | Online co-op game for Steam (team project, technical lead)</h3><span class="date">Nov 2026 - Present</span></div>
+<p>Co-op climbing game for 1-4 players with asymmetric characters, built with a small team. I own the architecture and networking: Netcode for GameObjects over Steam relay, Steam lobbies, voice chat and CI.</p>
+<p class="tech">Unity 6, C#, Netcode for GameObjects, Steamworks, URP, Input System, Unity Test Framework</p>
+
+<div class="row h3"><h3>Event ticketing platform with card payments</h3><span class="date">Jun 2026 - Aug 2026</span></div>
+<p>Ticketing platform modelled on iTicket.az: event search and filters, an interactive seat map, a cart with a countdown timer and a user profile with tickets, orders, wallet and refunds. Google sign-in, multi-language UI and dark mode. Real card payments go through the Payriff API via a Node.js / Express service that keeps the secret key server-side and verifies the payment status.</p>
+<p class="tech">React, React Router, Context API, Node.js, Express, Payriff API | <a href="https://github.com/saidmuradkhan/Iticket">github.com/saidmuradkhan/Iticket</a></p>
+
+<div class="row h3"><h3>Zenvolt | E-commerce store</h3><span class="date">Jun 2026 - Aug 2026</span></div>
+<p>Responsive electronics store for a fictional Baku shop: search, category filters and sorting synced to the URL, product pages with specs and related items, a persistent cart drawer and wishlist, and a validated checkout flow with order confirmation.</p>
+<p class="tech">React, React Router, Context + useReducer, Tailwind CSS, localStorage | <a href="https://github.com/saidmuradkhan/ecommerce">github.com/saidmuradkhan/ecommerce</a></p>
+
+<div class="row h3"><h3>jobtrack | Job application tracker</h3><span class="date">Sep 2026 - Oct 2026</span></div>
+<p>Full-stack tracker for job applications: browse vacancies from 10 Azerbaijani job sites, save them and move each application from "applied" to "offer" on a list or a drag-and-drop Kanban board.</p>
+<ul>
+  <li>React (Vite) front end on top of a Django REST Framework API with JWT authentication and per-user data.</li>
+  <li>37 frontend tests (Vitest, Testing Library) and 133 backend tests (pytest-django) run in GitHub Actions.</li>
+</ul>
+<p class="tech">React (Vite), Vitest, Testing Library, Django REST Framework, PostgreSQL, GitHub Actions, Vercel | <a href="https://github.com/saidmuradkhan/jobtrack">github.com/saidmuradkhan/jobtrack</a> | <a href="https://jobs.saidmuradkhan.dev/">jobs.saidmuradkhan.dev</a></p>
+
+<div class="row h3"><h3>Car import and shipping site</h3><span class="date">May 2026 - Jun 2026</span></div>
+<p>Modelled on carify-global.com: car catalog, shipping cost calculator, shipment tracking with Google Maps, wishlist, authentication and multi-language support.</p>
+<p class="tech">React, React Router, i18next, Axios, Google Maps API | <a href="https://github.com/saidmuradkhan/Carify">github.com/saidmuradkhan/Carify</a></p>
+
+<div class="row h3"><h3>Amber Lounge | Cocktail discovery app</h3><span class="date">Jul 2026 - Sep 2026</span></div>
+<p>Cocktail discovery app on TheCocktailDB API: debounced search by name or ingredient, category and A-Z browsing, full recipe pages, favorites and a validated reservation form.</p>
+<p class="tech">React, React Router, Axios, Tailwind CSS | <a href="https://github.com/saidmuradkhan/cocktail">github.com/saidmuradkhan/cocktail</a></p>
+
+<div class="row h3"><h3>Portfolio website</h3><span class="date">Sep 2026 - Oct 2026</span></div>
+<p>Personal portfolio in React and Vite, prerendered at build time for fast loading and SEO, with smooth scrolling and a light/dark theme. Deployed on Vercel.</p>
+<p class="tech">React, Vite, CSS, Vercel | <a href="https://saidmuradkhan.dev/">saidmuradkhan.dev</a></p>
+
+<div class="row h3"><h3>Backend and desktop work</h3></div>
+<ul>
+  <li><a href="https://github.com/saidmuradkhan/pocketdesk">PocketDesk</a>: turns a phone into a control deck for the PC (Electron, TypeScript, WebSocket, Kotlin Android app), with an end-to-end encrypted Cloudflare relay (AES-256-GCM).</li>
+  <li><a href="https://github.com/saidmuradkhan/cbar-rates">cbar-rates</a>: Go microservice for Central Bank of Azerbaijan exchange rates (JSON API, caching, rate limiting, CI).</li>
+  <li><a href="https://github.com/saidmuradkhan/az-job-radar">az-job-radar</a>: async Python scraper and FastAPI service that collects vacancies from 10 job sites into PostgreSQL.</li>
+  <li><a href="https://github.com/saidmuradkhan/PassIn">PassIn</a>: offline password manager for Windows in C# and C++ with AES-256-GCM encryption.</li>
+</ul>
+
+{{education}}
