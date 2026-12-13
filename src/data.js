@@ -19,12 +19,12 @@ export const cvs = [
 
 export const marquee = [
   'PHP', 'Laravel', 'React', 'JavaScript', 'Python', 'Django', 'FastAPI', 'Go',
-  'Node.js', 'MySQL', 'PostgreSQL', 'REST API', 'Tailwind CSS', 'Docker', 'GitHub Actions',
+  'Node.js', 'Next.js', 'TypeScript', 'MySQL', 'PostgreSQL', 'REST API', 'Tailwind CSS', 'Docker', 'GitHub Actions',
 ]
 
 export const skillGroups = [
-  { key: 'backend', items: ['PHP', 'Laravel', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'Go', 'Node.js', 'Express', 'REST APIs', 'JWT'] },
-  { key: 'frontend', items: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'i18next', 'Vite'] },
+  { key: 'backend', items: ['PHP', 'Laravel', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'Go', 'Node.js', 'Express', 'Fastify', 'REST APIs', 'JWT'] },
+  { key: 'frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'i18next', 'Vite'] },
   { key: 'data', items: ['MySQL', 'PostgreSQL', 'SQL', 'SQLAlchemy', 'Alembic', 'Django ORM'] },
   { key: 'devops', items: ['Git', 'GitHub', 'GitLab', 'GitHub Actions', 'GitLab CI', 'Docker', 'Vercel', 'pytest', 'Vitest', 'Composer', 'npm'] },
   { key: 'other', items: ['C#', '.NET (WPF)', 'C++', 'Java'] },
@@ -37,7 +37,7 @@ export const content = {
   skip: 'Skip to content',
   hero: {
     eyebrow: 'Full-Stack Developer · Baku',
-    roles: ['Full-Stack Developer', 'Laravel & React', 'Python & Django', 'Go services'],
+    roles: ['Full-Stack Developer', 'Next.js & TypeScript', 'Laravel & React', 'Python & Django', 'Go services'],
     lead: 'I build web applications and internal systems that make a company\'s day-to-day work easier. I work across the front end and back end with one goal: software that is simple, fast and reliable.',
     ctaWork: 'See my work',
     ctaCv: 'Download CV',
@@ -50,10 +50,10 @@ export const content = {
     index: '01',
     title: 'About',
     big: 'I write code not just to work, but to keep working <em>for years</em>.',
-    p1: 'I\'m a Computer Science student at Khazar University and a Full-Stack Developer at Leops. I work on systems that run real company operations — from refactoring legacy code to building new products from scratch.',
-    p2: 'At work I use PHP, Laravel, React and MySQL. Outside work I build and deploy back-end services in Python (Django, FastAPI) and Go — tested, with CI on GitHub Actions and live in production. Server configuration and deployment are part of the job too.',
+    p1: 'I\'m a Computer Science student at Khazar University, a Software Engineer at Campass and a part-time Full-Stack Developer at Leops. I work on systems that run real company operations — from refactoring legacy code to building new products from scratch.',
+    p2: 'At Campass I work with Next.js, TypeScript, Fastify and PostgreSQL; at Leops with PHP, Laravel, React and MySQL. Outside work I build and deploy back-end services in Python (Django, FastAPI) and Go — tested, with CI on GitHub Actions and live in production. Server configuration and deployment are part of the job too.',
     stats: [
-      { n: 9, s: '', label: 'real projects' },
+      { n: 10, s: '', label: 'real projects' },
       { n: 2, s: '', label: 'systems in production' },
       { n: 20, s: '+', label: 'technologies' },
       { n: 5, s: '', label: 'languages' },
@@ -63,40 +63,65 @@ export const content = {
   work: {
     index: '02',
     title: 'Experience',
-    company: 'Leops',
-    role: 'Full Stack Developer',
-    period: 'Jan 2026 — Present',
-    place: 'Baku, Azerbaijan',
     also: { label: 'Also', name: 'Memorise', role: 'Developer', note: 'Team member', url: 'https://memorise.az/team' },
-    items: [
+    // Hər iş yeri: soldakı kart + sağdakı açılan siyahıda öz başlığı altında layihələri.
+    jobs: [
       {
-        name: 'Spec-Taxi',
-        tag: 'Internal management system',
-        url: 'https://db.spec.taxi',
-        date: 'Jun 2026 — Present',
-        points: [
-          'Worked with the engineering team to design, build and release the new version of the platform.',
-          'Developed front-end and back-end features based on requirements from the operations team.',
-          'Refactored legacy code and fixed critical bugs, making the system faster and more reliable.',
+        company: 'Campass',
+        badge: 'C',
+        role: 'Software Engineer',
+        period: 'Dec 2026 — Present',
+        place: 'Baku · Remote',
+        items: [
+          {
+            name: 'Campass',
+            tag: 'Student housing platform',
+            date: 'Dec 2026 — Present',
+            points: [
+              'Responsible for development of Campass, a platform where university students in Baku find housing and roommates.',
+              'Next.js and TypeScript on the front end, a Node.js (Fastify) API and PostgreSQL on the back end.',
+            ],
+          },
         ],
       },
       {
-        name: 'Assetra',
-        tag: 'Asset & inventory management',
-        date: 'Jul 2026 — Present',
-        points: [
-          'A new inventory management product for the company — React front end, Laravel back end.',
-          'Team project, in active development.',
-        ],
-      },
-      {
-        name: 'leops.az',
-        tag: 'Corporate website',
-        url: 'https://leops.az',
-        date: 'Jan 2026 — Present',
-        points: [
-          'Built and deployed the site end to end: responsive UI, back-end logic and dynamic content.',
-          'Maintain it in production: performance optimization, bug fixes and security updates.',
+        company: 'Leops',
+        badge: 'L',
+        role: 'Full Stack Developer',
+        type: 'Part-time',
+        period: 'Jan 2026 — Present',
+        place: 'Baku · On-site',
+        items: [
+          {
+            name: 'Spec-Taxi',
+            tag: 'Internal management system',
+            url: 'https://db.spec.taxi',
+            date: 'Jun 2026 — Present',
+            points: [
+              'Worked with the engineering team to design, build and release the new version of the platform.',
+              'Developed front-end and back-end features based on requirements from the operations team.',
+              'Refactored legacy code and fixed critical bugs, making the system faster and more reliable.',
+            ],
+          },
+          {
+            name: 'Assetra',
+            tag: 'Asset & inventory management',
+            date: 'Jul 2026 — Present',
+            points: [
+              'A new inventory management product for the company — React front end, Laravel back end.',
+              'Team project, in active development.',
+            ],
+          },
+          {
+            name: 'leops.az',
+            tag: 'Corporate website',
+            url: 'https://leops.az',
+            date: 'Jan 2026 — Present',
+            points: [
+              'Built and deployed the site end to end: responsive UI, back-end logic and dynamic content.',
+              'Maintain it in production: performance optimization, bug fixes and security updates.',
+            ],
+          },
         ],
       },
     ],
@@ -234,6 +259,17 @@ export const content = {
         features: ['Global hotkey', 'AES-256-GCM', '2FA codes'],
         terminal: ['$ Win + ~  →  git', 'GitHub · password copied', '# clipboard clears in 20s', '# key never leaves the C++ core'],
       },
+      {
+        name: 'gpt-from-scratch',
+        vis: 'term',
+        kind: 'Language model',
+        year: '2026',
+        desc: 'A small GPT trained on Tiny Shakespeare, with every part written by hand in PyTorch and no ready attention or tokenizer libraries. A byte-level BPE tokenizer learns 768 merges (vocabulary 1024); the model is a pre-LN decoder-only transformer with weight tying and a KV cache for generation, sampled with greedy, top-k or top-p decoding. AdamW with warmup and cosine decay, checkpointing on the best validation loss, a count-based bigram baseline and five ablations (no position embedding, post-LN, 10× learning rate, no dropout, one head). The 2.9M-parameter model beats the bigram baseline by 26%, and a single-thread fix made cached CPU generation about 3× faster.',
+        stack: ['Python', 'PyTorch', 'NumPy', 'Transformers', 'BPE', 'matplotlib', 'pytest'],
+        features: ['Hand-written BPE', 'KV cache', '5 ablations'],
+        note: 'Private repo · code on request',
+        terminal: ['$ python train.py --config configs/L.json', '2.88M params · 3000 steps', 'val loss 3.631  (bigram 4.926)', '# removing position embedding hurt the most'],
+      },
     ],
   },
   skills: {
@@ -274,9 +310,9 @@ export const content = {
   term: {
     welcome: 'said@portfolio:~$ Welcome! Type "help" to see the commands.',
     help: 'Commands: whoami · skills · projects · contact · hire · clear',
-    whoami: 'Said Muradkhan — Full-Stack Developer @ Leops. Baku. Loves Laravel + React.',
+    whoami: 'Said Muradkhan — Software Engineer @ Campass, Full-Stack Developer @ Leops. Baku. Loves Laravel + React, now Next.js too.',
     skills: 'PHP, Laravel, JavaScript, React, Python, Django, FastAPI, Go, Node.js, MySQL, PostgreSQL, Docker, Git',
-    projects: 'Spec-Taxi · Assetra · leops.az · az-job-radar · cbar-rates · jobtrack · iTicket · Carify · Zenvolt · Amber Lounge · PassIn · PocketDesk · FOURNADO (co-op game, in progress)',
+    projects: 'Campass · Spec-Taxi · Assetra · leops.az · az-job-radar · cbar-rates · jobtrack · iTicket · Carify · Zenvolt · Amber Lounge · PassIn · PocketDesk · gpt-from-scratch · FOURNADO (co-op game, in progress)',
     contact: 'saidmuradkhan414@gmail.com',
     hire: 'Great choice 😄 Taking you to the contact section...',
     unknown: 'Command not found: ',
