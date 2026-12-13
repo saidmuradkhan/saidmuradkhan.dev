@@ -15,6 +15,7 @@ export const cvs = [
   { key: 'laravel', label: 'PHP / Laravel', file: '/cv/Said_Muradkhan_CV_PHP_Laravel.pdf' },
   { key: 'python', label: 'Python / Django', file: '/cv/Said_Muradkhan_CV_Python_Django.pdf' },
   { key: 'go', label: 'Go / Back-end', file: '/cv/Said_Muradkhan_CV_Go_Backend.pdf' },
+  { key: 'ml', label: 'ML / Data', file: '/cv/Said_Muradkhan_CV_ML_Data.pdf' },
 ]
 
 export const marquee = [
@@ -50,8 +51,8 @@ export const content = {
     index: '01',
     title: 'About',
     big: 'I write code not just to work, but to keep working <em>for years</em>.',
-    p1: 'I\'m a Computer Science student at Khazar University, a Software Engineer at Campass and a part-time Full-Stack Developer at Leops. I work on systems that run real company operations — from refactoring legacy code to building new products from scratch.',
-    p2: 'At Campass I work with Next.js, TypeScript, Fastify and PostgreSQL; at Leops with PHP, Laravel, React and MySQL. Outside work I build and deploy back-end services in Python (Django, FastAPI) and Go — tested, with CI on GitHub Actions and live in production. Server configuration and deployment are part of the job too.',
+    p1: 'I\'m a Computer Science student at Khazar University, a Full-Stack Developer at Leops and a Software Engineer at Campass. I work on systems that run real company operations — from refactoring legacy code to building new products from scratch.',
+    p2: 'At Leops I work with PHP, Laravel, React and MySQL; at Campass with Next.js, TypeScript, Fastify and PostgreSQL. Outside work I build and deploy back-end services in Python (Django, FastAPI) and Go — tested, with CI on GitHub Actions and live in production. Server configuration and deployment are part of the job too.',
     stats: [
       { n: 10, s: '', label: 'real projects' },
       { n: 2, s: '', label: 'systems in production' },
@@ -67,28 +68,9 @@ export const content = {
     // Hər iş yeri: soldakı kart + sağdakı açılan siyahıda öz başlığı altında layihələri.
     jobs: [
       {
-        company: 'Campass',
-        badge: 'C',
-        role: 'Software Engineer',
-        period: 'Dec 2026 — Present',
-        place: 'Baku · Remote',
-        items: [
-          {
-            name: 'Campass',
-            tag: 'Student housing platform',
-            date: 'Dec 2026 — Present',
-            points: [
-              'Responsible for development of Campass, a platform where university students in Baku find housing and roommates.',
-              'Next.js and TypeScript on the front end, a Node.js (Fastify) API and PostgreSQL on the back end.',
-            ],
-          },
-        ],
-      },
-      {
         company: 'Leops',
         badge: 'L',
         role: 'Full Stack Developer',
-        type: 'Part-time',
         period: 'Jan 2026 — Present',
         place: 'Baku · On-site',
         items: [
@@ -120,6 +102,24 @@ export const content = {
             points: [
               'Built and deployed the site end to end: responsive UI, back-end logic and dynamic content.',
               'Maintain it in production: performance optimization, bug fixes and security updates.',
+            ],
+          },
+        ],
+      },
+      {
+        company: 'Campass',
+        badge: 'C',
+        role: 'Software Engineer',
+        period: 'Dec 2026 — Present',
+        place: 'Baku · Remote',
+        items: [
+          {
+            name: 'Campass',
+            tag: 'Student housing platform',
+            date: 'Dec 2026 — Present',
+            points: [
+              'Responsible for development of Campass, a platform where university students in Baku find housing and roommates.',
+              'Next.js and TypeScript on the front end, a Node.js (Fastify) API and PostgreSQL on the back end.',
             ],
           },
         ],
@@ -310,9 +310,9 @@ export const content = {
   term: {
     welcome: 'said@portfolio:~$ Welcome! Type "help" to see the commands.',
     help: 'Commands: whoami · skills · projects · contact · hire · clear',
-    whoami: 'Said Muradkhan — Software Engineer @ Campass, Full-Stack Developer @ Leops. Baku. Loves Laravel + React, now Next.js too.',
+    whoami: 'Said Muradkhan — Full-Stack Developer @ Leops, Software Engineer @ Campass. Baku. Loves Laravel + React, now Next.js too.',
     skills: 'PHP, Laravel, JavaScript, React, Python, Django, FastAPI, Go, Node.js, MySQL, PostgreSQL, Docker, Git',
-    projects: 'Campass · Spec-Taxi · Assetra · leops.az · az-job-radar · cbar-rates · jobtrack · iTicket · Carify · Zenvolt · Amber Lounge · PassIn · PocketDesk · gpt-from-scratch · FOURNADO (co-op game, in progress)',
+    projects: 'Spec-Taxi · Assetra · leops.az · Campass · az-job-radar · cbar-rates · jobtrack · iTicket · Carify · Zenvolt · Amber Lounge · PassIn · PocketDesk · gpt-from-scratch · FOURNADO (co-op game, in progress)',
     contact: 'saidmuradkhan414@gmail.com',
     hire: 'Great choice 😄 Taking you to the contact section...',
     unknown: 'Command not found: ',

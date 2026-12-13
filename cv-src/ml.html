@@ -1,0 +1,82 @@
+<!--{
+  "file": "Said_Muradkhan_CV_ML_Data.pdf",
+  "headline": "Software Engineer | Python, Machine Learning, Data Pipelines",
+  "title": "Said Muradkhan (Səid Muradxan) | CV, Machine Learning and Data",
+  "subject": "CV of Said Muradkhan (Səid Muradxan), Python, Machine Learning and Data Pipelines, Baku, Azerbaijan",
+  "keywords": "Said Muradkhan, Səid Muradxan, CV, resume, Machine Learning, Deep Learning, PyTorch, Transformer, NLP, Data Science, Data Engineering, Python, pandas, NumPy, Baku, Azerbaijan"
+}-->
+{{header}}
+
+<h2>Summary</h2>
+<p>Computer Science student at Khazar University and engineering trainee in Mechatronics, Robotics, Automation and AI at MSTİM. Developer at Leops and Software Engineer at Campass. I built a GPT-style language model from scratch in PyTorch (byte-level BPE tokenizer, Transformer, training loop, KV-cache inference) and ran size and ablation experiments against a baseline. At work I deal with real operational data every day: GPS and ride-hailing data for a taxi fleet, Python and pandas reports, and a tool that flags idle and suspicious cars. I also built an async data pipeline that cleans, labels and de-duplicates 900+ job ads per run. I care about validation, reproducible runs and tested code. English B2.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages</b>Python, SQL, TypeScript / JavaScript, Go, PHP, C#</p>
+  <p><b>Machine learning</b>PyTorch, Transformer architecture, BPE tokenization, AdamW, warmup and cosine LR schedules, dropout and weight decay, baselines, ablation studies, train / validation splits, checkpointing</p>
+  <p><b>Data</b>NumPy, pandas, matplotlib, data collection with asyncio and httpx, BeautifulSoup, text normalization, rule-based NLP for Azerbaijani, English and Russian, fuzzy matching and deduplication</p>
+  <p><b>Databases</b>PostgreSQL, MySQL, SQLAlchemy, Alembic, schema design, indexing and query optimization</p>
+  <p><b>Engineering</b>FastAPI, Django REST Framework, REST APIs, pytest, Git, GitHub Actions, Docker, Linux servers</p>
+  <p><b>AI tooling</b>Model Context Protocol (MCP) servers for Claude, LLM-assisted development</p>
+</div>
+
+<h2>Education</h2>
+<div class="tight">
+  <div class="row h3"><h3>Defence Industry Research &amp; Innovation Center (MSTİM) | Bachelor of Engineering</h3><span class="date">Sep 2026 - Present</span></div>
+  <p>Mechatronics, Robotics, Automation and AI. Engineer Training and Defence Industry Ecosystem Development Program.</p>
+  <div class="row h3"><h3>Khazar University | Bachelor's degree, Computer Science</h3><span class="date">Sep 2024 - Jun 2028 (expected)</span></div>
+  <div class="row h3"><h3>Div Academy | Full Stack Web Development programme (current grade 98/100)</h3><span class="date">Nov 2025 - Present</span></div>
+</div>
+<p><b>Languages:</b> Azerbaijani (native), English (B2), Russian (A2), German (A1)</p>
+
+<h2>Projects</h2>
+<div class="row h3"><h3>gpt-from-scratch | GPT-style language model in PyTorch</h3><span class="date">Nov 2026 - Dec 2026</span></div>
+<p>A small decoder-only Transformer trained on Tiny Shakespeare. Tokenizer, model, training and sampling are written by hand, without ready-made attention or tokenizer libraries.</p>
+<ul>
+  <li>Byte-level BPE tokenizer (768 merges, vocabulary 1,024) trained on the first 90% of the text only. Pair counting is vectorised with NumPy, so training takes about 6 seconds. One token covers about 2.39 bytes of validation text.</li>
+  <li>Pre-LN Transformer with causal self-attention, GELU MLP, weight tying and a KV cache. The parameter count matches the closed-form formula, checked in unit tests.</li>
+  <li>Training loop with AdamW (weight decay on 2D weights only), linear warmup and cosine decay, gradient clipping, validation loss every 100 steps and best-checkpoint saving. Every run is logged to CSV.</li>
+  <li>Compared 3 model sizes (173K to 2.88M parameters) and 5 ablations against a count-based bigram baseline. The best model cut validation loss from 4.93 to 3.63 (26%). Removing position embeddings hurt the most, and a 10x higher learning rate beat the default at 3,000 steps.</li>
+  <li>Greedy, top-k and top-p sampling. Benchmarked the KV cache on CPU and GPU and traced unstable CPU timings to thread contention: a single thread ran about 3x faster.</li>
+</ul>
+<p class="tech">Python, PyTorch, NumPy, matplotlib, pytest</p>
+
+<div class="row h3"><h3>az-job-radar | Data pipeline and analytics for the Azerbaijani job market</h3><span class="date">Oct 2026</span></div>
+<p>Collects vacancies from 10 Azerbaijani job sites every 3 hours, turns each ad into structured data and serves the results through a FastAPI REST API and a dashboard.</p>
+<ul>
+  <li>Async scrapers read all ten sites concurrently with asyncio and httpx, respecting robots.txt and 1 request/second per site.</li>
+  <li>Cleaning and feature extraction: titles are normalised, emails and phone numbers are removed, and each ad gets a category, skills, languages, experience, seniority and work mode from rules written for Azerbaijani, English and Russian text.</li>
+  <li>Entity resolution across sites: company names are normalised and titles compared with word overlap (Jaccard) and sequence similarity, with tuned thresholds and checks for branch towns and dates. One run read 926 vacancies and found 268 cross-site duplicates.</li>
+  <li>Scheduled GitHub Actions job writes to PostgreSQL (SQLAlchemy, Alembic). Tests run offline against saved pages, with 98% coverage.</li>
+</ul>
+<p class="tech">Python, asyncio, httpx, BeautifulSoup, FastAPI, SQLAlchemy, PostgreSQL, pytest | <a href="https://github.com/saidmuradkhan/az-job-radar">github.com/saidmuradkhan/az-job-radar</a></p>
+
+<div class="row h3"><h3>wialon-mcp | Connects Claude to GPS fleet data</h3><span class="date">Nov 2026</span></div>
+<p>Read-only Model Context Protocol server that lets Claude answer questions about any Wialon GPS account: live positions, routes, harsh-driving events, sensors, geofences, drivers and fleet reports. Browser login so the password never reaches the model, packaged as a one-click Claude Desktop extension.</p>
+<p class="tech">JavaScript (Node.js), MCP, Wialon API | <a href="https://github.com/saidmuradkhan/wialon-mcp">github.com/saidmuradkhan/wialon-mcp</a></p>
+
+<div class="row h3"><h3>jobtrack | Job application tracker with email classification</h3><span class="date">Sep 2026 - Oct 2026</span></div>
+<p>Django REST and React app built on az-job-radar data. Forwarded emails are classified in English, Azerbaijani and Russian (applied, interview, offer, rejected) and the matching application moves forward. Unclear emails wait for the user's confirmation. 133 backend tests in CI.</p>
+<p class="tech">Python, Django REST Framework, PostgreSQL, React | <a href="https://github.com/saidmuradkhan/jobtrack">github.com/saidmuradkhan/jobtrack</a></p>
+
+<h2>Experience</h2>
+<div class="row h3"><h3>Full Stack Developer | Leops</h3><span class="date">Baku, Azerbaijan | Jan 2026 - Present</span></div>
+<p>Software for a ride-hailing and courier fleet company: drivers, cars, contracts, payments and GPS data.</p>
+<ul>
+  <li>Built Car Observer in Python and pandas: every week it labels each fleet car as active, suspicious or idle from Wialon GPS last-signal times and Bolt ride distance, then emails the report and writes it to Google Sheets.</li>
+  <li>Maintain Python reporting jobs that collect daily, weekly and monthly gross revenue across the company's Bolt fleets, and fixed incomplete driver exports by reducing request concurrency.</li>
+  <li>Wrote data integrations as queued jobs and scheduled commands in Laravel: fleet, driver and car sync from the Bolt API, harsh-driving events from Wialon GPS, traffic fines and inspection status. Made them safe against retries, overlapping runs and provider downtime.</li>
+  <li>Designed database schema for new features (115 migrations, 37 models) and composite MySQL indexes for the driver list and fleet statistics queries. Wrote 58 feature tests, including driver-exit detection and fleet statistics.</li>
+  <li>Internal geospatial platform for driver behaviour analysis: added NestJS and Prisma modules (drivers, geofences) and was the main contributor to its React and TypeScript front end with Leaflet maps.</li>
+</ul>
+<p class="tech">Python, pandas, Google Sheets API, Laravel, PHP, MySQL, React, TypeScript, GitLab CI/CD</p>
+
+<div class="row h3"><h3>Software Engineer | Campass</h3><span class="date">Baku, Azerbaijan (remote) | Dec 2026 - Present</span></div>
+<p>Platform where university students in Baku find housing and roommates. I am responsible for its development: Next.js and TypeScript front end, Node.js (Fastify) API and PostgreSQL.</p>
+
+<div class="row h3"><h3>Other projects</h3></div>
+<ul>
+  <li><a href="https://github.com/saidmuradkhan/cbar-rates">cbar-rates</a>: Go microservice serving the Central Bank of Azerbaijan's daily exchange rates as a JSON API, with a 30-day history chart.</li>
+  <li>FOURNADO: online co-op game for Steam in Unity and C# (team project, technical lead for architecture and networking).</li>
+  <li><a href="https://github.com/saidmuradkhan/pocketdesk">PocketDesk</a> (phone as a PC control deck, end-to-end encrypted relay) and <a href="https://github.com/saidmuradkhan/PassIn">PassIn</a> (offline password manager for Windows in C# and C++).</li>
+</ul>
