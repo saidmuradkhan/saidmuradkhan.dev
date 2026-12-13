@@ -8,27 +8,30 @@
 {{header}}
 
 <h2>Summary</h2>
-<p>Backend developer focused on Go. I build small, reliable HTTP services with clear REST APIs, caching, rate limiting, structured logging, high test coverage and simple Docker-based deployment. My Go service cbar-rates serves the official Central Bank of Azerbaijan exchange rates in production, with gofmt, go vet and go test -race in CI. At Leops I work on production backends in Laravel and MySQL (queued jobs, external API integrations, schema design), and I also write backend services in Python. Computer Science student at Khazar University. English B2.</p>
+<p>Backend developer focused on Go. I build small, reliable HTTP services with clear REST APIs, caching, rate limiting, structured logging, high test coverage and simple Docker-based deployment. My Go service cbar-rates serves the Central Bank of Azerbaijan exchange rates in production. At Campass I develop a student housing platform (Node.js / Fastify API, PostgreSQL), and at Leops (part-time) I work on production backends in Laravel and MySQL (queued jobs, external API integrations, schema design). I also write Python, including a GPT-style language model in PyTorch. Computer Science student at Khazar University. English B2.</p>
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Languages</b>Go, PHP, Python, JavaScript (ES6+), TypeScript, C#, SQL</p>
-  <p><b>Go</b>net/http, encoding/xml, log/slog, embed, testing and httptest, race detector, gofmt, go vet</p>
-  <p><b>Backend</b>REST API design, caching, rate limiting, graceful shutdown, structured logging, background jobs, Laravel, Django REST Framework, FastAPI</p>
+  <p><b>Languages</b>Go (Golang), PHP, Python, JavaScript (ES6+), TypeScript, C#, SQL</p>
+  <p><b>Go</b>concurrency (goroutines, channels, sync), net/http, log/slog, httptest, race detector, go vet</p>
+  <p><b>Backend</b>REST API design, caching, rate limiting, graceful shutdown, structured logging, background jobs, Node.js / Fastify, Laravel, Django REST Framework, FastAPI</p>
   <p><b>Databases</b>PostgreSQL, MySQL, schema design, migrations, indexing and slow-query optimization</p>
   <p><b>Testing</b>Go unit and HTTP tests, coverage gates in CI, pytest, PHPUnit</p>
-  <p><b>CI/CD and tools</b>Git, GitHub Actions, GitLab CI/CD, Docker (multi-stage, distroless), Vercel, server deployment</p>
+  <p><b>CI/CD and tools</b>Git, GitHub Actions, GitLab CI/CD, Docker (multi-stage, distroless), Vercel, Linux server deployment</p>
 </div>
 
 <h2>Experience</h2>
-<div class="row h3"><h3>Full Stack Developer | Leops</h3><span class="date">Baku, Azerbaijan | Jan 2026 - Present</span></div>
+<div class="row h3"><h3>Software Engineer | Campass</h3><span class="date">Baku, Azerbaijan (remote) | Dec 2026 - Present</span></div>
+<p>Platform where university students in Baku find housing and roommates. I am responsible for its development: a Node.js (Fastify) API and PostgreSQL database behind a Next.js and TypeScript front end.</p>
+<p class="tech">Next.js, TypeScript, Node.js, Fastify, PostgreSQL</p>
+
+<div class="row h3"><h3>Full Stack Developer (part-time) | Leops</h3><span class="date">Baku, Azerbaijan | Jan 2026 - Present</span></div>
 
 <div class="row h4"><h4>Spec-Taxi, internal fleet management system (<a href="https://db.spec.taxi/">db.spec.taxi</a>)</h4><span class="date">Jun 2026 - Present</span></div>
 <p class="tech">Laravel 8, PHP, MySQL, queued jobs, Artisan scheduler, PHPUnit, GitLab CI/CD</p>
 <p>Platform for ride-hailing and courier fleet operations: drivers, cars, contracts, payments, inventory and reports. A full Laravel codebase with 130+ Eloquent models, where I am one of the main contributors with 670+ commits.</p>
 <ul>
-  <li>Wrote integrations with external services as queued jobs and scheduled Artisan commands (23 commands, 18 jobs): fleet, driver and car sync from the Bolt API, harsh-driving events from Wialon GPS, traffic fines and inspection status.</li>
-  <li>Added progress tracking for queued Artisan operations across processes, and made the sync jobs safe against queue retries, overlapping runs and provider downtime.</li>
+  <li>Wrote integrations with external services as queued jobs and scheduled Artisan commands (23 commands, 18 jobs): fleet, driver and car sync from the Bolt API, harsh-driving events from Wialon GPS, traffic fines and inspection status, made safe against queue retries, overlapping runs and provider downtime.</li>
   <li>Designed the schema for new features: 115 migrations and 37 Eloquent models, plus composite MySQL indexes for the driver list and statistics queries.</li>
   <li>Wrote 58 PHPUnit feature tests for contract closing rules, queue job behaviour, driver-exit detection and fleet statistics.</li>
   <li>Built the inventory, sales and cash-register modules, including stock reservation and reconciliation of the cash register against bank statements.</li>
@@ -47,7 +50,7 @@
 
 <div class="row h4"><h4>Leops corporate website (<a href="https://leops.az/">leops.az</a>)</h4><span class="date">Jan 2026 - Present</span></div>
 <ul>
-  <li>Built and deployed the company website end to end in Laravel and maintain it in production. Across projects I also handle server deployments, environment configuration and production troubleshooting.</li>
+  <li>Built, deployed and maintain the company website in Laravel; across projects I also handle server deployments and production troubleshooting.</li>
 </ul>
 
 <h2>Projects</h2>
@@ -65,10 +68,6 @@
 </ul>
 <p class="tech">Go (net/http, encoding/xml, log/slog, embed), Docker, GitHub Actions, Vercel | <a href="https://github.com/saidmuradkhan/cbar-rates">github.com/saidmuradkhan/cbar-rates</a> | <a href="https://rates.saidmuradkhan.dev/">rates.saidmuradkhan.dev</a></p>
 
-<div class="row h3"><h3>FOURNADO | Online co-op game for Steam (team project, technical lead)</h3><span class="date">Nov 2026 - Present</span></div>
-<p>Co-op climbing game for 1-4 players with asymmetric characters, built with a small team. I own the architecture and networking: host-client Netcode for GameObjects over Steam relay, Steam lobbies, voice chat and CI.</p>
-<p class="tech">Unity 6, C#, Netcode for GameObjects, Steamworks, URP, Input System, Unity Test Framework</p>
-
 <div class="row h3"><h3>az-job-radar | Job vacancy scraper and analytics API</h3><span class="date">Oct 2026</span></div>
 <p>Async scraper and data pipeline that collects vacancies from 10 Azerbaijani job sites every 3 hours and serves the results through a FastAPI REST API and a dashboard.</p>
 <ul>
@@ -78,14 +77,19 @@
 <p class="tech">Python, asyncio, httpx, FastAPI, SQLAlchemy, Alembic, PostgreSQL, pytest | <a href="https://github.com/saidmuradkhan/az-job-radar">github.com/saidmuradkhan/az-job-radar</a> | <a href="https://radar.saidmuradkhan.dev/">radar.saidmuradkhan.dev</a></p>
 
 <div class="row h3"><h3>jobtrack | Job application tracker</h3><span class="date">Sep 2026 - Oct 2026</span></div>
-<p>Full-stack tracker for job applications, built on my two services (vacancies from az-job-radar, salary conversion with rates from cbar-rates). Django REST Framework API with JWT authentication, email-driven status updates and 170 tests in CI.</p>
+<p>Job application tracker on top of az-job-radar and cbar-rates: Django REST Framework API with JWT, email-driven status updates and 170 tests in CI.</p>
 <p class="tech">Python, Django REST Framework, JWT, PostgreSQL, React (Vite), pytest, Vitest | <a href="https://github.com/saidmuradkhan/jobtrack">github.com/saidmuradkhan/jobtrack</a> | <a href="https://jobs.saidmuradkhan.dev/">jobs.saidmuradkhan.dev</a></p>
+
+<div class="row h3"><h3>gpt-from-scratch | GPT-style language model in PyTorch</h3><span class="date">Nov 2026 - Dec 2026</span></div>
+<p>A small decoder-only Transformer written by hand in PyTorch: byte-level BPE tokenizer, causal self-attention with a KV cache, and a training loop with AdamW and cosine decay. Beat a bigram baseline by 26% in validation loss across 3 model sizes and 5 ablations.</p>
+<p class="tech">Python, PyTorch, NumPy, matplotlib, pytest | private repository, code on request</p>
 
 <div class="row h3"><h3>Other projects</h3></div>
 <ul>
+  <li>FOURNADO: online co-op game for Steam in Unity and C# (team project, technical lead for architecture and Netcode for GameObjects networking).</li>
   <li><a href="https://github.com/saidmuradkhan/pocketdesk">PocketDesk</a>: turns a phone into a control deck for the PC (Electron, TypeScript, WebSocket, Kotlin Android app), with an end-to-end encrypted Cloudflare relay (AES-256-GCM).</li>
-  <li><a href="https://github.com/saidmuradkhan/PassIn">PassIn</a>: offline password manager for Windows in C# and C++ (AES-256-GCM through Windows CNG), with an installer and a CI/release pipeline.</li>
-  <li>React front ends: an <a href="https://github.com/saidmuradkhan/Iticket">event ticketing platform</a> with real card payments through the Payriff API, the <a href="https://github.com/saidmuradkhan/ecommerce">Zenvolt</a> e-commerce store, a <a href="https://github.com/saidmuradkhan/Carify">car import and shipping site</a>, the <a href="https://github.com/saidmuradkhan/cocktail">Amber Lounge</a> cocktail app and my <a href="https://saidmuradkhan.dev/">portfolio website</a>.</li>
+  <li><a href="https://github.com/saidmuradkhan/PassIn">PassIn</a>: offline password manager for Windows in C# and C++ (AES-256-GCM through Windows CNG), with an installer and CI releases.</li>
+  <li>React front ends: an <a href="https://github.com/saidmuradkhan/Iticket">event ticketing platform</a> with Payriff card payments, the <a href="https://github.com/saidmuradkhan/ecommerce">Zenvolt</a> store, a <a href="https://github.com/saidmuradkhan/Carify">car import site</a> and the <a href="https://github.com/saidmuradkhan/cocktail">Amber Lounge</a> app.</li>
 </ul>
 
 {{education}}

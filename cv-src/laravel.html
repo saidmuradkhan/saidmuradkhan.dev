@@ -8,20 +8,24 @@
 {{header}}
 
 <h2>Summary</h2>
-<p>Backend-focused full-stack developer. At Leops I am one of the main contributors to Spec-Taxi, a fleet management platform built fully on Laravel and MySQL, where I built the inventory, sales and cash-register modules, queued integrations with external APIs and PHPUnit tests. Outside work I write backend services in Go and Python with PostgreSQL, automated tests and CI. Computer Science student at Khazar University. English B2.</p>
+<p>Backend-focused full-stack developer. Software Engineer at Campass (Node.js / Fastify API, PostgreSQL, Next.js). At Leops (part-time) I am one of the main contributors to Spec-Taxi, a fleet management platform built fully on Laravel and MySQL, where I built the inventory, sales and cash-register modules, queued API integrations and PHPUnit tests. Outside work I build Go and Python services with tests and CI, and a GPT-style language model in PyTorch. Computer Science student at Khazar University. English B2.</p>
 
 <h2>Skills</h2>
 <div class="skills">
   <p><b>Languages</b>PHP, Go, Python, JavaScript (ES6+), TypeScript, C#, SQL</p>
-  <p><b>Backend</b>Laravel (Eloquent, migrations, queued jobs, scheduler, Artisan commands), REST API design, JWT authentication, Django REST Framework, FastAPI, Node.js / Express</p>
+  <p><b>Backend</b>Laravel (Eloquent, migrations, queued jobs, scheduler, Artisan commands), REST API design, JWT authentication, Django REST Framework, FastAPI, Node.js (Express, Fastify)</p>
   <p><b>Databases</b>MySQL, PostgreSQL, schema design, indexing and slow-query optimization, migrations</p>
   <p><b>Testing</b>PHPUnit feature tests, Go testing and httptest, pytest, Vitest, coverage gates in CI</p>
-  <p><b>CI/CD and tools</b>Git, GitLab CI/CD, GitHub Actions, Docker, Composer, AWS S3, server deployment</p>
-  <p><b>Frontend</b>React, Blade, Alpine.js, Tailwind CSS, HTML5, CSS3</p>
+  <p><b>CI/CD and tools</b>Git, GitLab CI/CD, GitHub Actions, Docker, Composer, AWS S3, Linux servers, server deployment</p>
+  <p><b>Frontend</b>React, Next.js, Blade, Alpine.js, Tailwind CSS, HTML5, CSS3</p>
 </div>
 
 <h2>Experience</h2>
-<div class="row h3"><h3>Full Stack Developer | Leops</h3><span class="date">Baku, Azerbaijan | Jan 2026 - Present</span></div>
+<div class="row h3"><h3>Software Engineer | Campass</h3><span class="date">Baku, Azerbaijan (remote) | Dec 2026 - Present</span></div>
+<p>Platform where university students in Baku find housing and roommates. I am responsible for its development: a Node.js (Fastify) API and PostgreSQL database behind a Next.js and TypeScript front end.</p>
+<p class="tech">Next.js, TypeScript, Node.js, Fastify, PostgreSQL</p>
+
+<div class="row h3"><h3>Full Stack Developer (part-time) | Leops</h3><span class="date">Baku, Azerbaijan | Jan 2026 - Present</span></div>
 
 <div class="row h4"><h4>Spec-Taxi, internal fleet management system (<a href="https://db.spec.taxi/">db.spec.taxi</a>)</h4><span class="date">Jun 2026 - Present</span></div>
 <p class="tech">Laravel 8, PHP, MySQL, queued jobs, Artisan scheduler, PHPUnit, Blade, Tailwind CSS, Alpine.js, GitLab CI/CD</p>
@@ -29,13 +33,10 @@
 <ul>
   <li>Built the inventory and sales module: purchases, warehouse stock, sales sheets with stock reservation and preset pricing, CSV import and export.</li>
   <li>Built the cash-register service and bank reconciliation: an Artisan command matches non-cash movements against bank statements, posts the missing ones and recomputes the balance.</li>
-  <li>Wrote integrations with external services as queued jobs and scheduled Artisan commands (23 commands, 18 jobs): fleet, driver and car sync from the Bolt API, harsh-driving events from Wialon GPS, traffic fines and inspection status.</li>
-  <li>Added progress tracking for queued Artisan operations across processes, and made the sync jobs safe against queue retries, overlapping runs and provider downtime.</li>
+  <li>Wrote integrations with external services as queued jobs and scheduled Artisan commands (23 commands, 18 jobs): fleet, driver and car sync from the Bolt API, harsh-driving events from Wialon GPS, traffic fines and inspection status, made safe against queue retries, overlapping runs and provider downtime.</li>
   <li>Designed the schema for new features: 115 migrations and 37 Eloquent models, plus composite MySQL indexes for the driver list and statistics queries.</li>
   <li>Wrote 58 PHPUnit feature tests for contract closing rules, queue job behaviour, driver-exit detection and fleet statistics.</li>
-  <li>Built background report exports to CSV and Google Sheets with column selection, and a statistics page for cars, drivers and fleets.</li>
-  <li>Fixed a stored XSS caused by unescaped Blade output, and built a password-protected server panel with server, database, application and error-log dashboards.</li>
-  <li>Worked on the Blade, Tailwind CSS and Alpine.js front end: responsive layouts, a shared UI kit and translation support across modules.</li>
+  <li>Built background report exports to CSV and Google Sheets and a statistics page, and fixed a stored XSS caused by unescaped Blade output.</li>
 </ul>
 
 <div class="row h4"><h4>Assetra, asset and inventory management product (team project, in progress)</h4><span class="date">Jul 2026 - Present</span></div>
@@ -46,20 +47,14 @@
 
 <div class="row h4"><h4>Leops corporate website (<a href="https://leops.az/">leops.az</a>)</h4><span class="date">Jan 2026 - Present</span></div>
 <ul>
-  <li>Built and deployed the company website end to end in Laravel and maintain it in production. Across projects I also handle server deployments, environment configuration and production troubleshooting.</li>
+  <li>Built, deployed and maintain the company website in Laravel; across projects I also handle server deployments and production troubleshooting.</li>
 </ul>
 
 <div class="row h4"><h4>Driver behaviour analysis platform (internal geospatial tool)</h4><span class="date">Jan 2026 - May 2026</span></div>
-<ul>
-  <li>Main contributor to the React and TypeScript front end (Redux Toolkit, MUI, Leaflet) of a map-based fleet analysis tool, and added NestJS and Prisma modules on its back end.</li>
-</ul>
+<p>Main contributor to the React and TypeScript front end of a map-based fleet analysis tool; added NestJS and Prisma back-end modules.</p>
 
 <h2>Projects</h2>
 <p class="note">Built solo unless marked as a team project.</p>
-<div class="row h3"><h3>FOURNADO | Online co-op game for Steam (team project, technical lead)</h3><span class="date">Nov 2026 - Present</span></div>
-<p>Co-op climbing game for 1-4 players with asymmetric characters, built with a small team. I own the architecture and networking: Netcode for GameObjects over Steam relay, Steam lobbies, voice chat and CI.</p>
-<p class="tech">Unity 6, C#, Netcode for GameObjects, Steamworks, URP, Input System, Unity Test Framework</p>
-
 <div class="row h3"><h3>cbar-rates | Exchange rate microservice in Go</h3><span class="date">Sep 2026 - Oct 2026</span></div>
 <p>Fetches the official daily exchange rates of the Central Bank of Azerbaijan, parses the XML feed and serves it as a JSON REST API with a converter page and a 30-day history chart.</p>
 <ul>
@@ -71,8 +66,7 @@
 <div class="row h3"><h3>az-job-radar | Job vacancy scraper and analytics API</h3><span class="date">Oct 2026</span></div>
 <p>Async scraper and data pipeline that collects vacancies from 10 Azerbaijani job sites every 3 hours and serves the results through a FastAPI REST API and a dashboard.</p>
 <ul>
-  <li>Concurrent scraping with asyncio and httpx. A scheduled pipeline on GitHub Actions writes about 900 vacancies per run to PostgreSQL (SQLAlchemy, Alembic migrations).</li>
-  <li>Tests run offline against saved pages: 98% coverage, with a CI gate at 85%.</li>
+  <li>Concurrent scraping with asyncio and httpx; a scheduled GitHub Actions pipeline writes about 900 vacancies per run to PostgreSQL. 98% test coverage.</li>
 </ul>
 <p class="tech">Python, asyncio, httpx, FastAPI, SQLAlchemy, Alembic, PostgreSQL, pytest | <a href="https://github.com/saidmuradkhan/az-job-radar">github.com/saidmuradkhan/az-job-radar</a> | <a href="https://radar.saidmuradkhan.dev/">radar.saidmuradkhan.dev</a></p>
 
@@ -80,20 +74,23 @@
 <p>Full-stack tracker for job applications, built on my two services (vacancies from az-job-radar, salary conversion with rates from cbar-rates).</p>
 <ul>
   <li>REST API with Django REST Framework: JWT authentication, per-user data isolation, filtering, search and ordering.</li>
-  <li>A webhook classifies forwarded job emails in three languages and moves the matching application forward.</li>
-  <li>133 backend tests (pytest-django) and 37 frontend tests (Vitest) run in GitHub Actions.</li>
+  <li>A webhook classifies forwarded job emails in three languages and moves the matching application forward. 170 tests in CI.</li>
 </ul>
 <p class="tech">Python, Django REST Framework, JWT, PostgreSQL, React (Vite), pytest, Vitest | <a href="https://github.com/saidmuradkhan/jobtrack">github.com/saidmuradkhan/jobtrack</a> | <a href="https://jobs.saidmuradkhan.dev/">jobs.saidmuradkhan.dev</a></p>
 
+<div class="row h3"><h3>gpt-from-scratch | GPT-style language model in PyTorch</h3><span class="date">Nov 2026 - Dec 2026</span></div>
+<p>A small decoder-only Transformer written by hand in PyTorch: byte-level BPE tokenizer, causal self-attention with a KV cache, and a training loop with AdamW and cosine decay. Beat a bigram baseline by 26% in validation loss across 3 model sizes and 5 ablations.</p>
+<p class="tech">Python, PyTorch, NumPy, matplotlib, pytest | private repository, code on request</p>
+
 <div class="row h3"><h3>Event ticketing platform with card payments</h3><span class="date">Jun 2026 - Aug 2026</span></div>
-<p>Ticketing platform modelled on iTicket.az. Real card payments go through the Payriff API via a Node.js / Express service that keeps the secret key server-side and verifies the payment status with Payriff. React front end with an interactive seat map.</p>
+<p>Ticketing platform modelled on iTicket.az: card payments through the Payriff API via a Node.js / Express service that keeps the secret key server-side and verifies payment status. React front end with a seat map.</p>
 <p class="tech">Node.js, Express, Payriff API, React | <a href="https://github.com/saidmuradkhan/Iticket">github.com/saidmuradkhan/Iticket</a></p>
 
 <div class="row h3"><h3>Other projects</h3></div>
 <ul>
+  <li>FOURNADO: online co-op game for Steam in Unity and C# (team project, technical lead for architecture and Netcode for GameObjects networking).</li>
   <li><a href="https://github.com/saidmuradkhan/pocketdesk">PocketDesk</a>: turns a phone into a control deck for the PC (Electron, TypeScript, WebSocket, Kotlin Android app), with an end-to-end encrypted Cloudflare relay (AES-256-GCM).</li>
-  <li><a href="https://github.com/saidmuradkhan/PassIn">PassIn</a>: offline password manager for Windows in C# and C++ (AES-256-GCM through Windows CNG), with an installer and a CI/release pipeline.</li>
-  <li>React front ends: <a href="https://github.com/saidmuradkhan/ecommerce">Zenvolt</a> e-commerce store, a <a href="https://github.com/saidmuradkhan/Carify">car import and shipping site</a>, the <a href="https://github.com/saidmuradkhan/cocktail">Amber Lounge</a> cocktail app and my <a href="https://saidmuradkhan.dev/">portfolio website</a>.</li>
+  <li><a href="https://github.com/saidmuradkhan/PassIn">PassIn</a>: offline password manager for Windows in C# and C++ (AES-256-GCM through Windows CNG), with an installer and CI releases.</li>
 </ul>
 
 {{education}}
