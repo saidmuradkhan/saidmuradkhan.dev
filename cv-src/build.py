@@ -13,7 +13,7 @@ from pypdf import PdfReader, PdfWriter
 
 HERE = pathlib.Path(__file__).resolve().parent
 PUBLIC = HERE.parent / 'public'
-VERSIONS = ['fullstack', 'react', 'laravel', 'python', 'go']
+VERSIONS = ['fullstack', 'react', 'laravel', 'python', 'go', 'ml']
 CHROME = os.environ.get('CHROME') or next(
     (p for p in [r'C:\Program Files\Google\Chrome\Application\chrome.exe',
                  r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
@@ -53,10 +53,11 @@ def build(name, tmp):
     writer.add_metadata({'/Title': meta['title'], '/Author': 'Said Muradkhan (Səid Muradxan)',
                          '/Subject': meta['subject'], '/Keywords': meta['keywords'],
                          '/CreationDate': now, '/ModDate': now})
-    out = PUBLIC / 'cv' / meta['file']
+    out = (HERE / meta['dir'] if 'dir' in meta else PUBLIC / 'cv') / meta['file']  # 'dir': a CV kept off the site
+    out.parent.mkdir(exist_ok=True)
     with open(out, 'wb') as f:
         writer.write(f)
-    print(f'{name}: {out.relative_to(HERE.parent)}')
+    print(f'{name}: {out.relative_to(HERE.parent)} ({len(reader.pages)} pages)')
     return out
 
 
