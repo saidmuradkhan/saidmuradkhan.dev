@@ -497,9 +497,22 @@ html.cursor-out .cursor-dot, html.cursor-out .cursor-ring { opacity: 0; }
 .edu-item { display: grid; grid-template-columns: 180px 1fr 1fr; gap: 24px; padding: 30px 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: padding 0.4s var(--ease); }
 .edu-item:first-child { border-top: 1px solid var(--line); }
 @media (hover: hover) { .edu-item:hover { padding-left: 16px; } }
-.edu-when { color: var(--accent); }
+.edu-when { color: var(--accent); display: inline-flex; align-items: center; gap: 10px; }
+.edu-live { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: live-blink 1.4s ease-in-out infinite; }
+.edu-live::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid #22c55e; animation: live-ring 1.4s ease-out infinite; }
+:root[data-theme='light'] .edu-live { background: #16a34a; box-shadow: 0 0 6px #16a34a; }
+:root[data-theme='light'] .edu-live::after { border-color: #16a34a; }
+@keyframes live-blink { 50% { opacity: 0.35; box-shadow: 0 0 2px #22c55e; } }
+@keyframes live-ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.8); opacity: 0; } }
 .edu-item h3 { font-size: clamp(24px, 3vw, 38px); }
-.edu-where { color: var(--muted); margin-top: 6px; }
+.edu-main { display: flex; align-items: flex-start; gap: 18px; }
+.edu-logo { flex: none; width: 52px; height: 52px; border-radius: 50%; margin-top: 2px; box-shadow: 0 0 0 1px var(--line); transition: transform 0.4s var(--ease); }
+.edu-where { color: var(--muted); margin-top: 6px; transition: color 0.3s ease; }
+@media (hover: hover) {
+  .edu-item:hover .edu-where { color: var(--brand-dark, var(--muted)); }
+  :root[data-theme='light'] .edu-item:hover .edu-where { color: var(--brand-light, var(--muted)); }
+  .edu-item:hover .edu-logo { transform: scale(1.08) rotate(-4deg); }
+}
 
 /* Contact */
 .contact { margin-top: clamp(96px, 14vw, 180px); padding: clamp(80px, 10vw, 140px) 0 110px; background: var(--bg-2); border-top: 1px solid var(--line); border-radius: 40px 40px 0 0; }
@@ -595,7 +608,7 @@ html.cursor-out .cursor-dot, html.cursor-out .cursor-ring { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
-  .marquee-track, .pulse, .now-pill i, .scroll-hint .arrow, .typer .caret, .grain, .hero-glow, .route-dash { animation: none !important; }
+  .marquee-track, .pulse, .now-pill i, .scroll-hint .arrow, .typer .caret, .edu-live, .edu-live::after, .grain, .hero-glow, .route-dash { animation: none !important; }
 }
 
 /* Social links take their brand colour on hover: LinkedIn blue, GitHub near-black.

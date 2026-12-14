@@ -1,5 +1,5 @@
 /* Shared look of every CV. One column, real text, standard headings: easy for ATS parsers. */
-@page { size: A4; margin: 34px 57px 40px; }
+@page { size: A4; margin: 34px 57px 30px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
@@ -17,7 +17,7 @@ h1 { font-size: 29px; font-weight: 700; line-height: 1.2; margin: 0 0 4px; lette
 .headline { font-size: 15.3px; color: #333; margin-bottom: 6px; }
 .contact { font-size: 12.25px; color: #444; margin: 0; }
 
-h2 { font-size: 12.8px; font-weight: 700; letter-spacing: 0.06em; font-kerning: none; text-transform: uppercase; margin: 12px 0 6px; padding-bottom: 1px; border-bottom: 1px solid #999; }
+h2 { font-size: 12.8px; font-weight: 700; letter-spacing: 0.06em; font-kerning: none; text-transform: uppercase; margin: 11px 0 6px; padding-bottom: 1px; border-bottom: 1px solid #999; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .row h3, .row h4 { margin: 0; }
 h3 { font-size: 13.6px; font-weight: 700; }

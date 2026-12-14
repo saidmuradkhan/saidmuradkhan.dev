@@ -51,7 +51,7 @@ export const content = {
     index: '01',
     title: 'About',
     big: 'I write code not just to work, but to keep working <em>for years</em>.',
-    p1: 'I\'m a Computer Science student at Khazar University, a Full-Stack Developer at Leops and a Software Engineer at Campass. I work on systems that run real company operations — from refactoring legacy code to building new products from scratch.',
+    p1: 'I\'m a Computer Science student at Khazar University, a Full-Stack Developer at Leops and a Software Engineer at Campass. I also won a 100% scholarship to study Full Stack Web Development at Holberton School Azerbaijan. I work on systems that run real company operations — from refactoring legacy code to building new products from scratch.',
     p2: 'At Leops I work with PHP, Laravel, React and MySQL; at Campass with Next.js, TypeScript, Fastify and PostgreSQL. Outside work I build and deploy back-end services in Python (Django, FastAPI) and Go — tested, with CI on GitHub Actions and live in production. Server configuration and deployment are part of the job too.',
     stats: [
       { n: 10, s: '', label: 'real projects' },
@@ -287,10 +287,12 @@ export const content = {
   edu: {
     index: '05',
     title: 'Education',
+    // logo: public/edu-dakı nişan. brand: [qaranlıq tema, işıqlı tema] — hover-də adın rəngi, rəsmi loqolardan götürülüb.
     items: [
-      { when: '2024 — Now', what: 'Computer Science', where: 'Khazar University', note: 'Bachelor\'s (EQF 6)' },
-      { when: '2025 — Now', what: 'Full Stack Web Development', where: 'Div Academy', note: 'React, Tailwind CSS, Node.js/Express, REST API design · Grade: 98/100' },
-      { when: '2026 — Now', what: 'Mechatronics, Robotics, Automation & Artificial Intelligence', where: 'Defence Industry Research & Innovation Center (MSTİM)', note: 'Bachelor of Engineering · Engineer Training & Defence Industry Ecosystem Development Program' },
+      { when: '2024 — Now', what: 'Computer Science', where: 'Khazar University', logo: '/edu/khazar.png', brand: ['#5b8fd9', '#002f6c'], note: 'Bachelor\'s (EQF 6)' },
+      { when: '2025 — Now', what: 'Full Stack Web Development', where: 'Div Academy', logo: '/edu/div.png', brand: ['#c8f040', '#557000'], note: 'React, Tailwind CSS, Node.js/Express, REST API design · Grade: 98/100' },
+      { when: '2026 — Now', what: 'Mechatronics, Robotics, Automation & Artificial Intelligence', where: 'Defence Industry Research & Innovation Center (MSTİM)', logo: '/edu/mstim.png', brand: ['#7fa6e0', '#002d66'], note: 'Bachelor of Engineering · Engineer Training & Defence Industry Ecosystem Development Program' },
+      { when: '2026 — Now', what: 'Full Stack Web Development', where: 'Holberton School Azerbaijan', logo: '/edu/holberton.png', brand: ['#f0304e', '#d0102f'], note: '100% scholarship · selected from thousands of applicants · supported by the Innovation and Digital Development Agency, sponsored by PASHA Holding' },
     ],
   },
   contact: {
