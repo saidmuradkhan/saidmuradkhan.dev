@@ -12,21 +12,22 @@ export const links = {
 export const cvs = [
   { key: 'fullstack', label: 'Full-Stack', note: 'Recommended', file: '/cv/Said_Muradkhan_CV_FullStack.pdf' },
   { key: 'react', label: 'React / Front-end', file: '/cv/Said_Muradkhan_CV_React_Frontend.pdf' },
+  { key: 'ux', label: 'UI / UX Designer', file: '/cv/Said_Muradkhan_CV_UI_UX_Designer.pdf' },
   { key: 'laravel', label: 'PHP / Laravel', file: '/cv/Said_Muradkhan_CV_PHP_Laravel.pdf' },
   { key: 'python', label: 'Python / Django', file: '/cv/Said_Muradkhan_CV_Python_Django.pdf' },
   { key: 'go', label: 'Go / Back-end', file: '/cv/Said_Muradkhan_CV_Go_Backend.pdf' },
   { key: 'ml', label: 'ML / Data', file: '/cv/Said_Muradkhan_CV_ML_Data.pdf' },
-  { key: 'ux', label: 'UI / UX Designer', file: '/cv/Said_Muradkhan_CV_UI_UX_Designer.pdf' },
 ]
 
 export const marquee = [
   'PHP', 'Laravel', 'React', 'JavaScript', 'Python', 'Django', 'FastAPI', 'Go',
-  'Node.js', 'Next.js', 'TypeScript', 'MySQL', 'PostgreSQL', 'REST API', 'Tailwind CSS', 'Docker', 'GitHub Actions',
+  'Node.js', 'Next.js', 'TypeScript', 'MySQL', 'PostgreSQL', 'REST API', 'Tailwind CSS', 'Figma', 'UI/UX', 'Docker', 'GitHub Actions',
 ]
 
 export const skillGroups = [
   { key: 'backend', items: ['PHP', 'Laravel', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'Go', 'Node.js', 'Express', 'Fastify', 'REST APIs', 'JWT'] },
   { key: 'frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'i18next', 'Vite'] },
+  { key: 'design', items: ['Figma', 'Wireframes', 'Prototyping', 'Design systems', 'User interviews', 'User flows', 'Dashboard UI', 'Responsive design', 'Accessibility', 'Print layouts'] },
   { key: 'data', items: ['MySQL', 'PostgreSQL', 'SQL', 'SQLAlchemy', 'Alembic', 'Django ORM'] },
   { key: 'devops', items: ['Git', 'GitHub', 'GitLab', 'GitHub Actions', 'GitLab CI', 'Docker', 'Vercel', 'pytest', 'Vitest', 'Composer', 'npm'] },
   { key: 'other', items: ['C#', '.NET (WPF)', 'C++', 'Java'] },
@@ -39,7 +40,7 @@ export const content = {
   skip: 'Skip to content',
   hero: {
     eyebrow: 'Full-Stack Developer · Baku',
-    roles: ['Full-Stack Developer', 'Next.js & TypeScript', 'Laravel & React', 'Python & Django', 'Go services'],
+    roles: ['Full-Stack Developer', 'Next.js & TypeScript', 'UI/UX Design', 'Laravel & React', 'Python & Django', 'Go services'],
     lead: 'I build web applications and internal systems that make a company\'s day-to-day work easier. I work across the front end and back end with one goal: software that is simple, fast and reliable.',
     ctaWork: 'See my work',
     ctaCv: 'Download CV',
@@ -53,7 +54,7 @@ export const content = {
     title: 'About',
     big: 'I write code not just to work, but to keep working <em>for years</em>.',
     p1: 'I\'m a Computer Science student at Khazar University, a Full-Stack Developer at Leops and a Software Engineer at Campass. I also won a 100% scholarship to study Full Stack Web Development at Holberton School Azerbaijan. I work on systems that run real company operations — from refactoring legacy code to building new products from scratch.',
-    p2: 'At Leops I work with PHP, Laravel, React and MySQL; at Campass with Next.js, TypeScript, Fastify and PostgreSQL. Outside work I build and deploy back-end services in Python (Django, FastAPI) and Go — tested, with CI on GitHub Actions and live in production. Server configuration and deployment are part of the job too.',
+    p2: 'At Leops I work with PHP, Laravel, React and MySQL; at Campass with Next.js, TypeScript, Fastify and PostgreSQL. Outside work I build and deploy back-end services in Python (Django, FastAPI) and Go — tested, with CI on GitHub Actions and live in production. Server configuration and deployment are part of the job too. I also design: I talk to the people who use a system, design the screens in Figma and then build them myself.',
     stats: [
       { n: 10, s: '', label: 'real projects' },
       { n: 2, s: '', label: 'systems in production' },
@@ -81,9 +82,10 @@ export const content = {
             url: 'https://db.spec.taxi',
             date: 'Jun 2026 — Present',
             points: [
-              'Worked with the engineering team to design, build and release the new version of the platform.',
-              'Developed front-end and back-end features based on requirements from the operations team.',
-              'Refactored legacy code and fixed critical bugs, making the system faster and more reliable.',
+              'Led the UX of version 2: interviewed the operations staff who use the system all day to find where the old version slowed them down.',
+              'Designed v2 around their feedback (simpler navigation, consistent forms and tables, collapsible filters, modals, realtime search), presented it to management and iterated until it was approved.',
+              'Built it with the engineering team (670+ commits) and added new modules for inventory, sales, cash register and statistics.',
+              'Extended the shared UI kit with reusable form and table patterns, refactored legacy code and fixed critical bugs.',
             ],
           },
           {
@@ -92,7 +94,17 @@ export const content = {
             date: 'Jul 2026 — Present',
             points: [
               'A new inventory management product for the company — React front end, Laravel back end.',
+              'Built the dashboard: navigation, a shared modal with keyboard access, empty states and responsive Tailwind CSS layouts.',
               'Team project, in active development.',
+            ],
+          },
+          {
+            name: 'Driver analytics',
+            tag: 'Map-based fleet dashboard',
+            date: 'Jan 2026 — May 2026',
+            points: [
+              'Main contributor to the front end of an internal tool for fleet managers: a canvas heatmap of about 10,000 cells, trajectory playback and split-view comparison of two periods.',
+              'KPI cards and charts, role-based views, CSV and PDF export, four languages and light and dark themes (React, TypeScript, MUI, Leaflet, Recharts).',
             ],
           },
           {
@@ -121,6 +133,37 @@ export const content = {
             points: [
               'Responsible for development of Campass, a platform where university students in Baku find housing and roommates.',
               'Next.js and TypeScript on the front end, a Node.js (Fastify) API and PostgreSQL on the back end.',
+            ],
+          },
+        ],
+      },
+      {
+        company: 'Khazar University',
+        badge: 'K',
+        role: 'UI/UX design work',
+        period: '2026',
+        place: 'Baku · Figma',
+        items: [
+          {
+            name: 'Dormitory page',
+            tag: 'Website redesign · in review',
+            url: 'https://www.figma.com/design/oRWquOB5bC2b3MzFI9lmVo',
+            urlLabel: 'Figma design',
+            date: 'Oct 2026 — in review',
+            points: [
+              'Redesign concept for the University Dormitory page of the International Affairs Office site (international.khazar.org), now in testing.',
+              'Turned a long text page into one students can scan: a hero with the monthly price and two calls to action, quick facts, and separate price cards for international and local students.',
+              'Added a three-step "how to get a room" flow, safety and location cards and a contact block, kept the university\'s brand, and presented it as a before / after.',
+            ],
+          },
+          {
+            name: 'Roll-up banner',
+            tag: 'Print design',
+            url: 'https://www.figma.com/proto/eeD7NJawmgs2CBulFek0gJ/Khazar-University-Roll-up-Banner?node-id=1-2',
+            urlLabel: 'Figma prototype',
+            date: '2026',
+            points: [
+              'Roll-up banner for the university\'s international audience: a "Your future starts here" headline, a short pitch and four value pillars with custom illustrations and icons.',
             ],
           },
         ],
@@ -276,7 +319,7 @@ export const content = {
   skills: {
     index: '04',
     title: 'Tools & skills',
-    groups: { backend: 'Backend', frontend: 'Frontend', data: 'Databases', devops: 'DevOps & tools', other: 'Other languages' },
+    groups: { backend: 'Backend', frontend: 'Frontend', design: 'UI/UX design', data: 'Databases', devops: 'DevOps & tools', other: 'Other languages' },
     langTitle: 'Languages I speak',
     langs: [
       { name: 'Azerbaijani', level: 'Native', v: 100 },
@@ -314,8 +357,8 @@ export const content = {
     welcome: 'said@portfolio:~$ Welcome! Type "help" to see the commands.',
     help: 'Commands: whoami · skills · projects · contact · hire · clear',
     whoami: 'Said Muradkhan — Full-Stack Developer @ Leops, Software Engineer @ Campass. Baku. Loves Laravel + React, now Next.js too.',
-    skills: 'PHP, Laravel, JavaScript, React, Python, Django, FastAPI, Go, Node.js, MySQL, PostgreSQL, Docker, Git',
-    projects: 'Spec-Taxi · Assetra · leops.az · Campass · az-job-radar · cbar-rates · jobtrack · iTicket · Carify · Zenvolt · Amber Lounge · PassIn · PocketDesk · gpt-from-scratch · FOURNADO (co-op game, in progress)',
+    skills: 'Figma, UI/UX, PHP, Laravel, JavaScript, React, Python, Django, FastAPI, Go, Node.js, MySQL, PostgreSQL, Docker, Git',
+    projects: 'Spec-Taxi · Assetra · Driver analytics · leops.az · Khazar dormitory page (Figma) · Campass · az-job-radar · cbar-rates · jobtrack · iTicket · Carify · Zenvolt · Amber Lounge · PassIn · PocketDesk · gpt-from-scratch · FOURNADO (co-op game, in progress)',
     contact: 'saidmuradkhan414@gmail.com',
     hire: 'Great choice 😄 Taking you to the contact section...',
     unknown: 'Command not found: ',
