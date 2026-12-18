@@ -16,6 +16,7 @@ export const cvs = [
   { key: 'python', label: 'Python / Django', file: '/cv/Said_Muradkhan_CV_Python_Django.pdf' },
   { key: 'go', label: 'Go / Back-end', file: '/cv/Said_Muradkhan_CV_Go_Backend.pdf' },
   { key: 'ml', label: 'ML / Data', file: '/cv/Said_Muradkhan_CV_ML_Data.pdf' },
+  { key: 'ux', label: 'UI / UX Designer', file: '/cv/Said_Muradkhan_CV_UI_UX_Designer.pdf' },
 ]
 
 export const marquee = [

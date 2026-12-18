@@ -13,7 +13,7 @@ from pypdf import PdfReader, PdfWriter
 
 HERE = pathlib.Path(__file__).resolve().parent
 PUBLIC = HERE.parent / 'public'
-VERSIONS = ['fullstack', 'react', 'laravel', 'python', 'go', 'ml']
+VERSIONS = ['fullstack', 'react', 'laravel', 'python', 'go', 'ml', 'ux']
 CHROME = os.environ.get('CHROME') or next(
     (p for p in [r'C:\Program Files\Google\Chrome\Application\chrome.exe',
                  r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
