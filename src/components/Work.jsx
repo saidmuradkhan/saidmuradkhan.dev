@@ -62,7 +62,7 @@ export default function Work({ t }) {
                       <div className="work-body">
                         <div>
                           <p className="mono muted date">{it.date}
-                            {it.url && <> · <a href={it.url} target="_blank" rel="noreferrer" className="ulink">{it.url.replace('https://', '')} ↗</a></>}
+                            {it.url && <> · <a href={it.url} target="_blank" rel="noreferrer" className="ulink">{it.urlLabel || it.url.replace('https://', '')} ↗</a></>}
                           </p>
                           <ul>
                             {it.points.map((p) => <li key={p}>{p}</li>)}
