@@ -20,6 +20,10 @@
     {
       "source": "/hotel",
       "destination": "/hotel/index.html"
+    },
+    {
+      "source": "/hotel/olculer",
+      "destination": "/hotel/olculer/index.html"
     }
   ],
   "headers": [
