@@ -21,6 +21,12 @@ function MessageForm({ t }) {
   const [status, setStatus] = useState('idle') // idle | sending | sent | failed | tooMany | opened
   const [copied, setCopied] = useState(null)
   const form = useRef(null)
+  // the confirmation is a notice, not a state to stay in: it gives way to the normal hint
+  useEffect(() => {
+    if (status !== 'sent') return
+    const id = setTimeout(() => setStatus('idle'), 6000)
+    return () => clearTimeout(id)
+  }, [status])
   const body = `${values.message.trim()}\n\n${values.name.trim()}`
 
   const openMail = () => {

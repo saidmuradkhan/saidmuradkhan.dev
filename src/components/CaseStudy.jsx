@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getContent, links, localePath } from '../data.js'
-import { useMagnetic, useTheme } from '../hooks.jsx'
+import { useMagnetic, useNoSelect, useTheme } from '../hooks.jsx'
 import { TopActions } from './Header.jsx'
 import Cursor from './Cursor.jsx'
 
@@ -77,6 +77,7 @@ export default function CaseStudy({ lang = 'en' }) {
   const [theme, setTheme] = useTheme()
   const home = localePath(lang, '/')
   useMagnetic()
+  useNoSelect()
 
   return (
     <>

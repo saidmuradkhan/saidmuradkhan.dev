@@ -73,6 +73,35 @@ export function useMagnetic() {
   }, [])
 }
 
+// Page text can be highlighted while the mouse button is down, but the highlight goes away on release
+// and nothing is copied. Form fields keep working. Touch screens get `user-select: none` in the CSS.
+const isField = (el) => !!el?.closest?.('input, textarea, [contenteditable]')
+
+export function useNoSelect() {
+  useEffect(() => {
+    let down = false
+    const clear = () => { if (!isField(document.activeElement)) window.getSelection()?.removeAllRanges() }
+    const onDown = () => { down = true }
+    const onUp = () => { down = false; clear() }
+    const onChange = () => { if (!down) clear() } // Ctrl+A and other keyboard selections
+    const block = (e) => { if (!isField(e.target)) e.preventDefault() }
+    document.addEventListener('mousedown', onDown)
+    window.addEventListener('mouseup', onUp)
+    window.addEventListener('blur', onUp)
+    document.addEventListener('dragend', onUp) // dragging a link ends without a mouseup
+    document.addEventListener('selectionchange', onChange)
+    document.addEventListener('copy', block)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      window.removeEventListener('mouseup', onUp)
+      window.removeEventListener('blur', onUp)
+      document.removeEventListener('dragend', onUp)
+      document.removeEventListener('selectionchange', onChange)
+      document.removeEventListener('copy', block)
+    }
+  }, [])
+}
+
 export function useInView(threshold = 0.4) {
   const ref = useRef(null)
   const [seen, setSeen] = useState(false)

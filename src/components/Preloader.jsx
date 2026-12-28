@@ -24,7 +24,7 @@ export default function Preloader({ label, name, lang, onDone }) {
       setPhase('gone')
       return
     }
-    const dur = reducedMotion() ? 1 : 1500
+    const dur = reducedMotion() ? 1 : 450
     const start = performance.now()
     let raf, doneTimer
     let finished = false
@@ -33,7 +33,7 @@ export default function Preloader({ label, name, lang, onDone }) {
       finished = true
       cancelAnimationFrame(raf)
       setN(100)
-      doneTimer = setTimeout(() => { setPhase('leave'); onDone() }, 250)
+      doneTimer = setTimeout(() => { setPhase('leave'); onDone() }, 80)
     }
     const tick = (t) => {
       const p = Math.min((t - start) / dur, 1)
@@ -42,13 +42,13 @@ export default function Preloader({ label, name, lang, onDone }) {
       else finish()
     }
     raf = requestAnimationFrame(tick)
-    const fallback = setTimeout(finish, dur + 1500)
+    const fallback = setTimeout(finish, dur + 1000)
     return () => { cancelAnimationFrame(raf); clearTimeout(fallback); clearTimeout(doneTimer) }
   }, [])
 
   useEffect(() => {
     if (phase !== 'leave') return
-    const id = setTimeout(() => setPhase('gone'), 1000)
+    const id = setTimeout(() => setPhase('gone'), 600)
     return () => clearTimeout(id)
   }, [phase])
 
@@ -57,7 +57,7 @@ export default function Preloader({ label, name, lang, onDone }) {
     <div className={`preloader ${phase === 'leave' ? 'leave' : ''}`} aria-hidden="true">
       <div className="pre-name">
         {`${name.first} ${name.last}`.toLocaleUpperCase(lang).split('').map((c, i) => (
-          <span key={i} style={{ animationDelay: `${i * 40}ms` }}>{c === ' ' ? ' ' : c}</span>
+          <span key={i} style={{ animationDelay: `${i * 15}ms` }}>{c === ' ' ? ' ' : c}</span>
         ))}
       </div>
       <div className="pre-bottom">
