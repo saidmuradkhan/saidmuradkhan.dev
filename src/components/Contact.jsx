@@ -8,52 +8,80 @@ function BakuClock() {
   return <span>{time}</span>
 }
 
-// There is no mail server behind the site: the form prepares the email and the visitor's own app sends it.
+/* global __SEND_FORM__ */
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+// With an email key in Vercel the form posts to api/message.js. Without one, or when sending fails,
+// it prepares the email and the visitor's own app sends it.
 function MessageForm({ t }) {
   const f = t.form
-  const [name, setName] = useState('')
-  const [message, setMessage] = useState('')
+  const direct = __SEND_FORM__
+  const [values, setValues] = useState({ name: '', email: '', message: '', website: '' })
   const [errors, setErrors] = useState({})
-  const [opened, setOpened] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | sent | failed | tooMany | opened
   const [copied, setCopied] = useState(null)
-  const nameRef = useRef(null)
-  const messageRef = useRef(null)
-  const body = `${message.trim()}\n\n${name.trim()}`
+  const form = useRef(null)
+  const body = `${values.message.trim()}\n\n${values.name.trim()}`
 
-  const submit = (e) => {
-    e.preventDefault()
-    const err = { name: !name.trim() && f.needName, message: !message.trim() && f.needMessage }
-    setErrors(err)
-    if (err.name) { nameRef.current.focus(); return }
-    if (err.message) { messageRef.current.focus(); return }
-    setOpened(true)
+  const openMail = () => {
+    setStatus('opened')
     setCopied(null)
-    window.location.href = `mailto:${links.email}?subject=${encodeURIComponent(`${f.subject} ${name.trim()}`)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`
+    window.location.href = `mailto:${links.email}?subject=${encodeURIComponent(`${f.subject} ${values.name.trim()}`)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`
+  }
+
+  const submit = async (e) => {
+    e.preventDefault()
+    if (status === 'sending') return
+    const err = {}
+    if (!values.name.trim()) err.name = f.needName
+    if (direct && !EMAIL.test(values.email.trim())) err.email = f.needEmail
+    if (!values.message.trim()) err.message = f.needMessage
+    setErrors(err)
+    const [first] = Object.keys(err)
+    if (first) { form.current.elements[first].focus(); return }
+    if (!direct) { openMail(); return }
+    setStatus('sending')
+    try {
+      const res = await fetch('/api/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values) })
+      if (res.ok) {
+        setValues({ name: '', email: '', message: '', website: '' })
+        setStatus('sent')
+      } else setStatus(res.status === 429 ? 'tooMany' : 'failed')
+    } catch { setStatus('failed') }
   }
   const copyMessage = async () => {
     try { await navigator.clipboard.writeText(body); setCopied(t.copied) } catch { setCopied(t.copyFailed) }
   }
 
+  const field = (key, Tag, props) => (
+    <div className="field">
+      <label htmlFor={`msg-${key}`}>{f[key]}</label>
+      <Tag id={`msg-${key}`} name={key} value={values[key]} onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
+        aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `msg-${key}-err` : undefined} {...props} />
+      {errors[key] && <p className="field-err" id={`msg-${key}-err`}>{errors[key]}</p>}
+    </div>
+  )
+  const problem = status === 'failed' || status === 'tooMany'
+
   return (
-    <form className="msg-form" onSubmit={submit} noValidate data-reveal>
+    <form className="msg-form" ref={form} onSubmit={submit} noValidate data-reveal>
       <h3>{f.title}</h3>
-      <div className="field">
-        <label htmlFor="msg-name">{f.name}</label>
-        <input id="msg-name" ref={nameRef} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80}
-          aria-invalid={!!errors.name} aria-describedby={errors.name ? 'msg-name-err' : undefined} />
-        {errors.name && <p className="field-err" id="msg-name-err">{errors.name}</p>}
-      </div>
-      <div className="field">
-        <label htmlFor="msg-text">{f.message}</label>
-        <textarea id="msg-text" ref={messageRef} rows={4} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={f.placeholder} maxLength={1500}
-          aria-invalid={!!errors.message} aria-describedby={errors.message ? 'msg-text-err' : undefined} />
-        {errors.message && <p className="field-err" id="msg-text-err">{errors.message}</p>}
-      </div>
+      {field('name', 'input', { autoComplete: 'name', maxLength: 80 })}
+      {direct && field('email', 'input', { type: 'email', autoComplete: 'email', maxLength: 200 })}
+      {field('message', 'textarea', { rows: 4, placeholder: f.placeholder, maxLength: 1500 })}
+      {direct && (
+        <div className="msg-trap" aria-hidden="true">
+          <input name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))} />
+        </div>
+      )}
       <div className="msg-actions">
-        <button className="btn btn-fill">{f.submit}</button>
-        {opened && <button type="button" className="btn" onClick={copyMessage}>{copied || f.copyMsg}</button>}
+        <button className="btn btn-fill" aria-disabled={status === 'sending'}>{direct ? (status === 'sending' ? f.sending : f.send) : f.submit}</button>
+        {problem && <button type="button" className="btn" onClick={openMail}>{f.submit}</button>}
+        {status === 'opened' && <button type="button" className="btn" onClick={copyMessage}>{copied || f.copyMsg}</button>}
       </div>
-      <p className="msg-hint" role="status">{opened ? f.opened : f.hint}</p>
+      <p className={`msg-hint${problem ? ' is-err' : status === 'sent' ? ' is-ok' : ''}`} role="status">
+        {{ sent: f.sent, failed: f.failed, tooMany: f.tooMany, opened: f.opened }[status] || (direct ? f.sendHint : f.hint)}
+      </p>
     </form>
   )
 }
