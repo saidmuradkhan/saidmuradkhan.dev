@@ -78,7 +78,7 @@ export default function Hero({ t, name, ready, go }) {
       </div>
       <div className="wrap hero-foot mono">
         <a href="#contact" className="avail" onClick={(e) => { e.preventDefault(); go('contact') }}><i /> {t.available}</a>
-        <span className="coords">40.3777° N, 49.892° E</span>
+        <span className="coords">40.9389° N, 47.9641° E</span>
         <button className="scroll-hint" onClick={() => go('about')}>{t.scroll} <span className="arrow">↓</span></button>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { localePath } from '../data.js'
 
-const SECTIONS = ['about', 'work', 'projects', 'skills', 'contact']
+const SECTIONS = ['about', 'work', 'projects', 'skills', 'education', 'services', 'contact']
 
 export function TopActions({ t, theme, setTheme, path }) {
   const { code, lang, label } = t.switchTo
@@ -27,7 +27,10 @@ export function TopActions({ t, theme, setTheme, path }) {
 export default function Header({ t, theme, setTheme, go }) {
   const [active, setActive] = useState('')
   const [hidden, setHidden] = useState(false)
+  const [open, setOpen] = useState(false)
   const bar = useRef(null)
+  const dock = useRef(null)
+  const toggle = useRef(null)
 
   useEffect(() => {
     let last = 0
@@ -49,7 +52,22 @@ export default function Header({ t, theme, setTheme, go }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const link = (e, id) => { e.preventDefault(); go(id) }
+  // The section list on small screens closes on Escape, on a tap outside and when focus leaves it.
+  useEffect(() => {
+    if (!open) return
+    const outside = (e) => { if (!dock.current?.contains(e.target)) setOpen(false) }
+    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); toggle.current?.focus() } }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const link = (e, id) => { e.preventDefault(); setOpen(false); go(id) }
 
   return (
     <>
@@ -61,12 +79,23 @@ export default function Header({ t, theme, setTheme, go }) {
         <TopActions t={t} theme={theme} setTheme={setTheme} path="/" />
       </header>
 
-      <nav className="dock" aria-label={t.sections}>
-        {SECTIONS.map((id) => (
-          <a key={id} href={`#${id}`} className={active === id ? 'on' : ''} onClick={(e) => link(e, id)}>
-            {t.nav[id]}
-          </a>
-        ))}
+      {/* Wide screens show every section in a row. Where the row cannot fit, the bar holds the
+          current section and the contact link, and the full list opens above it. */}
+      <nav className={`dock ${open ? 'open' : ''}`} aria-label={t.sections} ref={dock}>
+        <div className="dock-links" id="dock-links">
+          {SECTIONS.map((id) => (
+            <a key={id} href={`#${id}`} className={active === id ? 'on' : ''} aria-current={active === id ? 'true' : undefined} onClick={(e) => link(e, id)}>
+              {t.nav[id]}
+            </a>
+          ))}
+        </div>
+        <div className="dock-bar">
+          <button type="button" ref={toggle} className="dock-toggle" aria-expanded={open} aria-controls="dock-links" onClick={() => setOpen(!open)}>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg>
+            <span>{t.nav[active] || t.sections}</span>
+          </button>
+          <a href="#contact" className="dock-cta" onClick={(e) => link(e, 'contact')}>{t.nav.contact}</a>
+        </div>
       </nav>
     </>
   )

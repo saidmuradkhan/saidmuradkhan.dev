@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
+import { localePath } from '../data.js'
 import SectionHead from './SectionHead.jsx'
 
 // Mini, playable seat map — a nod to the iTicket clone.
@@ -197,15 +198,35 @@ function Terminal({ p }) {
 }
 
 // Real screenshot first; projects that also have a playable miniature get a switch between the two.
+// Several real screens of one project, one at a time.
+function Shots({ p, t }) {
+  const [n, setN] = useState(0)
+  return (
+    <>
+      <div className="vis shot">
+        {p.shots.map((s, i) => (
+          <img key={s.src} src={s.src} width={s.w} height={s.h} loading="lazy" decoding="async" hidden={i !== n} alt={`${p.name}: ${t.shotAlt} ${i + 1}`} />
+        ))}
+      </div>
+      <div className="shot-switch">
+        {p.shots.map((s, i) => (
+          <button key={s.src} type="button" aria-pressed={i === n} aria-label={`${t.shotNo} ${i + 1}`} onClick={() => setN(i)}>{i + 1}</button>
+        ))}
+      </div>
+    </>
+  )
+}
+
 function Preview({ p, t, Vis }) {
   const [play, setPlay] = useState(false)
   const playable = Vis && p.vis !== 'term'
+  if (p.shots) return <Shots p={p} t={t} />
   if (!p.shot) return <Vis l={t.vis} p={p} />
   return (
     <>
       {play ? <Vis l={t.vis} p={p} /> : (
         <div className="vis shot">
-          <img src={p.shot.src} width={p.shot.w} height={p.shot.h} loading="lazy" decoding="async" alt={`${p.name}: ${t.shotAlt}`} />
+          <img src={p.shot.src} style={p.shot.pos && { objectPosition: p.shot.pos }} width={p.shot.w} height={p.shot.h} loading="lazy" decoding="async" alt={`${p.name}: ${t.shotAlt}`} />
         </div>
       )}
       {playable && (
@@ -222,12 +243,14 @@ const visuals = { seatmap: SeatMap, route: RouteMap, cart: MiniCart, mixer: Mixe
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// Tile sizes follow the grid areas in styles.css (a0…a9): wide tiles put the visual
+// Tile sizes follow the grid areas in styles.css (a0…a13): wide tiles put the visual
 // beside the text, tall ones above it, small ones skip it.
-const sizes = ['wide', 'small', 'small', 'tall', 'tall', 'wide', 'wide', 'tall', 'wide', 'wide']
+const sizes = ['wide', 'wide', 'tall', 'tall', 'wide', 'wide', 'wide', 'tall', 'wide', 'wide', 'tall', 'wide', 'small', 'wide']
+// Projects with a screenshot come first; the one in progress has none yet, so it follows them.
+const NOW_AFTER = 11
 
-// `now` is the project currently in the works: a full-width tile above the numbered grid.
-function Tile({ p, i, t, now }) {
+// `now` is the project currently in the works: a full-width tile between the numbered ones.
+function Tile({ p, i, t, lang, now }) {
   const ref = useRef(null)
   const size = now ? 'wide' : sizes[i] || 'small'
   const Vis = size === 'small' ? null : visuals[p.vis]
@@ -240,11 +263,11 @@ function Tile({ p, i, t, now }) {
 
   return (
     <article ref={ref} className={`tile tile-${size}${now ? ' tile-now' : ''}`} style={{ gridArea: now ? 'now' : `a${i}` }} onPointerMove={onMove} data-reveal>
-      {Vis && <div className="tile-vis"><Preview p={p} t={t} Vis={Vis} /></div>}
+      {(Vis || p.shot || p.shots) && <div className="tile-vis"><Preview p={p} t={t} Vis={Vis} /></div>}
       <div className="tile-body">
         <div className="tile-meta mono">
           <span>{now ? p.label : pad(i + 1)} / {p.kind}</span>
-          {p.live && <span className="tile-live"><i className="live-dot" /> {t.liveTag}</span>}
+          {(p.live || p.site || p.store) && <span className="tile-live"><i className="live-dot" /> {t.liveTag}</span>}
           {p.status && <span className="tile-live"><i className="live-dot pulse" /> {p.status}</span>}
         </div>
         <h3>{p.name}{p.clone && <span className="clone"> {t.clone}</span>}{p.wip && <span className="clone wip"> in progress</span>}</h3>
@@ -266,6 +289,12 @@ function Tile({ p, i, t, now }) {
                 {t.live} <span aria-hidden="true">↗</span>
               </a>
             )}
+            {(p.site || p.store) && (
+              <a href={p.site || p.store} target="_blank" rel="noreferrer" className={`btn${p.page ? '' : ' btn-fill'}`} data-cursor="↗">
+                {p.site ? t.site : t.store} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {p.page && <a href={localePath(lang, p.page)} className="btn btn-fill">{t.page} <span aria-hidden="true">→</span></a>}
             {p.url && (
               <a href={p.url} target="_blank" rel="noreferrer" className={`btn${p.live || p.download ? '' : ' btn-fill'}`} data-cursor="↗">
                 {t.view} <span aria-hidden="true">↗</span>
@@ -281,14 +310,18 @@ function Tile({ p, i, t, now }) {
   )
 }
 
-export default function Projects({ t }) {
+export default function Projects({ t, lang }) {
   return (
     <section id="projects" className="section">
       <div className="wrap">
         <SectionHead index={t.index} title={t.title} sub={t.sub} />
         <div className="bento">
-          {t.now && <Tile p={t.now} t={t} now />}
-          {t.items.map((p, i) => <Tile key={p.name} p={p} i={i} t={t} />)}
+          {t.items.map((p, i) => (
+            <Fragment key={p.name}>
+              <Tile p={p} i={i} t={t} lang={lang} />
+              {i === NOW_AFTER && t.now && <Tile p={t.now} t={t} lang={lang} now />}
+            </Fragment>
+          ))}
         </div>
       </div>
     </section>

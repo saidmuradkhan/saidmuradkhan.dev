@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { getContent } from './data.js'
-import { useMagnetic, useReveal, useTheme, reducedMotion } from './hooks.jsx'
+import { useMagnetic, useNoSelect, useReveal, useTheme, reducedMotion } from './hooks.jsx'
 import Preloader from './components/Preloader.jsx'
 import Cursor from './components/Cursor.jsx'
 import Header from './components/Header.jsx'
@@ -59,6 +59,7 @@ export default function App({ lang = 'en' }) {
 
   useReveal([loaded])
   useMagnetic()
+  useNoSelect()
 
   // Move focus past the header nav; Lenis owns the scroll, so the jump goes through go().
   const skipToMain = (e) => {
@@ -79,7 +80,7 @@ export default function App({ lang = 'en' }) {
         <Marquee />
         <About t={t.about} term={t.term} go={go} />
         <Work t={t.work} lang={lang} />
-        <Projects t={t.projects} />
+        <Projects t={t.projects} lang={lang} />
         <Skills t={t.skills} />
         <Education t={t.edu} />
         <Services t={t.services} />
