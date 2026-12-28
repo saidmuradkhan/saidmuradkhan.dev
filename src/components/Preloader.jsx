@@ -14,7 +14,7 @@ function seenBefore() {
   return decided
 }
 
-export default function Preloader({ label, name, onDone }) {
+export default function Preloader({ label, name, lang, onDone }) {
   const [n, setN] = useState(0)
   const [phase, setPhase] = useState('count')
 
@@ -56,7 +56,7 @@ export default function Preloader({ label, name, onDone }) {
   return (
     <div className={`preloader ${phase === 'leave' ? 'leave' : ''}`} aria-hidden="true">
       <div className="pre-name">
-        {`${name.first} ${name.last}`.toUpperCase().split('').map((c, i) => (
+        {`${name.first} ${name.last}`.toLocaleUpperCase(lang).split('').map((c, i) => (
           <span key={i} style={{ animationDelay: `${i * 40}ms` }}>{c === ' ' ? ' ' : c}</span>
         ))}
       </div>

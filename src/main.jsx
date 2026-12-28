@@ -1,6 +1,7 @@
 import { Component, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
+import { Route, routes } from './routes.jsx'
+import { getContent } from './data.js'
 import NotFound from './components/NotFound.jsx'
 import './fonts.css'
 import './styles.css'
@@ -24,13 +25,18 @@ class ErrorBoundary extends Component {
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
 const path = window.location.pathname.replace(/[/]index[.]html$/, '/').replace(/[/]+$/, '') || '/'
-const isHome = path === '/'
+const route = routes.find((r) => r.path === path)
+if (route) {
+  // already set in the prerendered files; needed for the dev server
+  document.documentElement.lang = route.lang
+  document.title = getContent(route.lang).meta[route.page].title
+}
 
 // index.html is prerendered (SSR) for crawlers only; the client discards it and re-renders from scratch.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ErrorBoundary>
-      {isHome ? <App /> : <NotFound />}
+      {route ? <Route route={route} /> : <NotFound />}
     </ErrorBoundary>
   </StrictMode>,
 )

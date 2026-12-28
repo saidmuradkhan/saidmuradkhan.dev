@@ -24,6 +24,18 @@
     {
       "source": "/hotel/olculer",
       "destination": "/hotel/olculer/index.html"
+    },
+    {
+      "source": "/az",
+      "destination": "/az/index.html"
+    },
+    {
+      "source": "/work/spec-taxi",
+      "destination": "/work/spec-taxi/index.html"
+    },
+    {
+      "source": "/az/work/spec-taxi",
+      "destination": "/az/work/spec-taxi/index.html"
     }
   ],
   "headers": [

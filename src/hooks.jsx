@@ -107,3 +107,25 @@ export function Counter({ to, suffix = '' }) {
   }, [seen, to])
   return <span ref={ref}>{n}{suffix}</span>
 }
+
+const read = (k, fallback) => { try { return localStorage.getItem(k) || fallback } catch { return fallback } }
+const save = (k, v) => { try { localStorage.setItem(k, v) } catch { /* private mode */ } }
+const THEME_COLOR = { dark: '#0a0a0b', light: '#f2eee7' }
+// Same order as public/theme.js: saved choice, otherwise the OS preference.
+const initialTheme = () => {
+  const stored = read('theme', '')
+  if (stored === 'light' || stored === 'dark') return stored
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'
+  return 'dark'
+}
+
+export function useTheme() {
+  const [theme, setTheme] = useState(initialTheme)
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', THEME_COLOR[theme]))
+  }, [theme])
+  // persist only an explicit choice, so first-time visitors keep following the OS setting
+  const choose = (v) => { setTheme(v); save('theme', v) }
+  return [theme, choose]
+}

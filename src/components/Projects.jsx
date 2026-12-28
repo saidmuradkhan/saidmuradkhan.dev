@@ -18,7 +18,7 @@ function SeatMap({ l }) {
             key={i}
             className={`seat ${taken.has(i) ? 'taken' : ''} ${sel.has(i) ? 'sel' : ''}`}
             onClick={() => toggle(i)}
-            aria-label={`Seat ${i + 1}`}
+            aria-label={`${l.seat} ${i + 1}`}
             data-cursor={taken.has(i) ? '✕' : sel.has(i) ? '−' : '+'}
           />
         ))}
@@ -94,10 +94,7 @@ function MiniCart({ l }) {
 }
 
 function Mixer({ l }) {
-  const ings = [
-    { name: 'Rum', c: 55 }, { name: 'Lime', c: 35 }, { name: 'Mint', c: 75 },
-    { name: 'Sugar', c: 20 }, { name: 'Soda', c: 10 },
-  ]
+  const ings = [55, 35, 75, 20, 10].map((c, i) => ({ name: l.drinks[i], c }))
   const [on, setOn] = useState(new Set([0, 1]))
   const toggle = (i) => setOn((s) => { const n = new Set(s); n.has(i) ? n.delete(i) : n.add(i); return n })
   const layers = ings.filter((_, i) => on.has(i))
@@ -123,15 +120,8 @@ function Mixer({ l }) {
 }
 
 // A tappable phone deck — a nod to PocketDesk. Each button "sends" its action to the PC.
-function Deck() {
-  const keys = [
-    { k: 'Mic', out: 'Microphone muted' },
-    { k: 'Play', out: 'Media: play / pause' },
-    { k: 'Code', out: 'Opened VS Code' },
-    { k: 'Shot', out: 'Win + Shift + S' },
-    { k: 'Copy', out: 'PC clipboard → phone' },
-    { k: 'Lock', out: 'Win + L · PC locked' },
-  ]
+function Deck({ l }) {
+  const keys = ['Mic', 'Play', 'Code', 'Shot', 'Copy', 'Lock'].map((k, i) => ({ k, out: l.deckOut[i] }))
   const [on, setOn] = useState(null)
   const [cpu, setCpu] = useState(23)
   const press = (i) => {
@@ -150,9 +140,9 @@ function Deck() {
         </div>
       </div>
       <div className="deck-pc mono">
-        <p className="deck-out" aria-live="polite">{on === null ? '↑ Tap a button on the phone' : `PC ✓ ${keys[on].out}`}</p>
+        <p className="deck-out" aria-live="polite">{on === null ? l.deckHint : `PC ✓ ${keys[on].out}`}</p>
         <div className="deck-cpu"><span>CPU</span><div className="bar"><i style={{ width: `${cpu}%` }} /></div><b>{cpu}%</b></div>
-        <p className="deck-note"># E2E encrypted · no account</p>
+        <p className="deck-note">{l.deckNote}</p>
       </div>
     </div>
   )
@@ -161,11 +151,8 @@ function Deck() {
 // Four bodies, 1–4 players — a nod to the co-op game. Bodies nobody plays become clone statues.
 function Squad({ l }) {
   const bodies = [
-    { k: 'Tall', w: 22, h: 112, a: 'Long reach · lies across gaps as a bridge' },
-    { k: 'Heavy', w: 42, h: 84, a: 'Holds down plates · smashes cracked walls' },
-    { k: 'Small', w: 22, h: 52, a: 'Fits through tunnels · gets thrown by friends' },
-    { k: 'Agile', w: 26, h: 88, a: 'Longest jump · swings on a crafted hook' },
-  ]
+    { w: 22, h: 112 }, { w: 42, h: 84 }, { w: 22, h: 52 }, { w: 26, h: 88 },
+  ].map((b, i) => ({ ...b, ...l.bodies[i] }))
   const [players, setPlayers] = useState(2)
   const [sel, setSel] = useState(0)
   const clones = 4 - players
@@ -209,6 +196,28 @@ function Terminal({ p }) {
   )
 }
 
+// Real screenshot first; projects that also have a playable miniature get a switch between the two.
+function Preview({ p, t, Vis }) {
+  const [play, setPlay] = useState(false)
+  const playable = Vis && p.vis !== 'term'
+  if (!p.shot) return <Vis l={t.vis} p={p} />
+  return (
+    <>
+      {play ? <Vis l={t.vis} p={p} /> : (
+        <div className="vis shot">
+          <img src={p.shot.src} width={p.shot.w} height={p.shot.h} loading="lazy" decoding="async" alt={`${p.name}: ${t.shotAlt}`} />
+        </div>
+      )}
+      {playable && (
+        <div className="shot-switch">
+          <button type="button" aria-pressed={!play} onClick={() => setPlay(false)}>{t.screen}</button>
+          <button type="button" aria-pressed={play} onClick={() => setPlay(true)}>{t.tryIt}</button>
+        </div>
+      )}
+    </>
+  )
+}
+
 const visuals = { seatmap: SeatMap, route: RouteMap, cart: MiniCart, mixer: Mixer, term: Terminal, deck: Deck, squad: Squad }
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -231,14 +240,14 @@ function Tile({ p, i, t, now }) {
 
   return (
     <article ref={ref} className={`tile tile-${size}${now ? ' tile-now' : ''}`} style={{ gridArea: now ? 'now' : `a${i}` }} onPointerMove={onMove} data-reveal>
-      {Vis && <div className="tile-vis"><Vis l={t.vis} p={p} /></div>}
+      {Vis && <div className="tile-vis"><Preview p={p} t={t} Vis={Vis} /></div>}
       <div className="tile-body">
         <div className="tile-meta mono">
           <span>{now ? p.label : pad(i + 1)} / {p.kind}</span>
-          {p.live && <span className="tile-live"><i className="live-dot" /> live</span>}
+          {p.live && <span className="tile-live"><i className="live-dot" /> {t.liveTag}</span>}
           {p.status && <span className="tile-live"><i className="live-dot pulse" /> {p.status}</span>}
         </div>
-        <h3>{p.name}{p.clone && <span className="clone"> clone</span>}{p.wip && <span className="clone wip"> in progress</span>}</h3>
+        <h3>{p.name}{p.clone && <span className="clone"> {t.clone}</span>}{p.wip && <span className="clone wip"> in progress</span>}</h3>
         <div className="features">
           {p.features.map((f) => <span key={f}>{f}</span>)}
         </div>
