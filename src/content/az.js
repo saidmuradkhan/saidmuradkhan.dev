@@ -217,7 +217,7 @@ export const az = {
       },
       {
         kind: 'Vakansiya toplayıcı',
-        desc: '10 Azərbaycan iş saytından hər 3 saatdan bir vakansiyaları PostgreSQL-ə yığan asinxron scraper və data pipeline. Hər elanın kateqoriyası, bacarıqları, dilləri, təcrübə tələbi və maaşı təhlil olunur, bir neçə saytda paylaşılan eyni iş isə bir dəfə göstərilir. FastAPI tətbiqi filtrli panel, JSON API, bacarıq və maaş statistikası verir. robots.txt-yə əməl edir, saxlanmış səhifələr üzərində test olunur və test əhatəsi 98%-dir.',
+        desc: '10 Azərbaycan iş saytından hər 3 saatdan bir vakansiyaları SQL bazasına yığan asinxron scraper və data pipeline. Hər elanın kateqoriyası, bacarıqları, dilləri, təcrübə tələbi və maaşı təhlil olunur, bir neçə saytda paylaşılan eyni iş isə bir dəfə göstərilir. FastAPI tətbiqi filtrli panel, JSON API, bacarıq və maaş statistikası verir. robots.txt-yə əməl edir, saxlanmış səhifələr üzərində test olunur və test əhatəsi 98%-dir.',
         features: ['10 iş saytı', 'Bacarıq və maaş statistikası', 'Təkrarların birləşməsi'],
       },
       {
