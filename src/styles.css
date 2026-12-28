@@ -732,6 +732,9 @@ html.cursor-out .cursor-dot, html.cursor-out .cursor-ring { opacity: 0; }
 .field-err { color: var(--err); font-size: 14px; }
 .msg-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .msg-hint, .wa-hint { color: var(--muted); font-size: 14px; }
+.msg-hint.is-err { color: var(--err); }
+.msg-hint.is-ok { color: var(--accent); font-weight: 500; }
+.msg-trap { position: absolute; left: -9999px; }
 .wa-hint { margin-top: 16px; }
 .wa-hint strong { color: var(--fg); }
 .socials { grid-template-columns: repeat(5, 1fr); }
