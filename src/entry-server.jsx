@@ -1,4 +1,6 @@
 import { renderToString } from 'react-dom/server'
-import App from './App.jsx'
+import { Route, routes } from './routes.jsx'
 
-export const render = () => renderToString(<App />)
+export { routes }
+export { cvs, getContent } from './data.js'
+export const render = (route) => renderToString(<Route route={route} />)

@@ -9,7 +9,7 @@ export default function Education({ t }) {
           {t.items.map((e) => (
             <div key={e.where} className="edu-item" data-reveal>
               <span className="mono edu-when">
-                {/now/i.test(e.when) && <i className="edu-live" aria-hidden="true" />}
+                {/now|indi/i.test(e.when) && <i className="edu-live" aria-hidden="true" />}
                 {e.when}
               </span>
               <div

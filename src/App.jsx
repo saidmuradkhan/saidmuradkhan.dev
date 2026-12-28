@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
-import { content } from './data.js'
-import { useMagnetic, useReveal, reducedMotion } from './hooks.jsx'
+import { getContent } from './data.js'
+import { useMagnetic, useReveal, useTheme, reducedMotion } from './hooks.jsx'
 import Preloader from './components/Preloader.jsx'
 import Cursor from './components/Cursor.jsx'
 import Header from './components/Header.jsx'
@@ -12,39 +12,22 @@ import Work from './components/Work.jsx'
 import Projects from './components/Projects.jsx'
 import Skills from './components/Skills.jsx'
 import Education from './components/Education.jsx'
+import Services from './components/Services.jsx'
 import Contact from './components/Contact.jsx'
 
-const read = (k, fallback) => { try { return localStorage.getItem(k) || fallback } catch { return fallback } }
-const save = (k, v) => { try { localStorage.setItem(k, v) } catch { /* private mode */ } }
-const THEME_COLOR = { dark: '#0a0a0b', light: '#f2eee7' }
-// Same order as public/theme.js: saved choice, otherwise the OS preference.
-const initialTheme = () => {
-  const stored = read('theme', '')
-  if (stored === 'light' || stored === 'dark') return stored
-  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'
-  return 'dark'
-}
-
-export default function App() {
-  const [theme, setTheme] = useState(initialTheme)
+export default function App({ lang = 'en' }) {
+  const [theme, chooseTheme] = useTheme()
   const [loaded, setLoaded] = useState(false)
   const lenis = useRef(null)
-  const t = content
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', THEME_COLOR[theme]))
-  }, [theme])
-  // persist only an explicit choice, so first-time visitors keep following the OS setting
-  const chooseTheme = (v) => { setTheme(v); save('theme', v) }
+  const t = getContent(lang)
 
   useEffect(() => {
     if (reducedMotion()) return
     const l = new Lenis({
       lerp: 0.09,
-      // Let the terminal scroll natively, but only once it actually has overflowing output;
+      // Let the terminal and the message box scroll natively, but only once it actually has overflowing output;
       // otherwise the wheel/touch belongs to the page.
-      prevent: (node) => node.classList?.contains('term-body') && node.scrollHeight > node.clientHeight + 1,
+      prevent: (node) => (node.classList?.contains('term-body') || node.tagName === 'TEXTAREA') && node.scrollHeight > node.clientHeight + 1,
     })
     lenis.current = l
     let raf
@@ -87,7 +70,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="skip-link" onClick={skipToMain}>{t.skip}</a>
-      <Preloader label={t.loading} name={t.name} onDone={() => setLoaded(true)} />
+      <Preloader label={t.loading} name={t.name} lang={lang} onDone={() => setLoaded(true)} />
       <Cursor />
       <div className="grain" aria-hidden="true" />
       <Header t={t} theme={theme} setTheme={chooseTheme} go={go} />
@@ -95,10 +78,11 @@ export default function App() {
         <Hero t={t.hero} name={t.name} ready={loaded} go={go} />
         <Marquee />
         <About t={t.about} term={t.term} go={go} />
-        <Work t={t.work} />
+        <Work t={t.work} lang={lang} />
         <Projects t={t.projects} />
         <Skills t={t.skills} />
         <Education t={t.edu} />
+        <Services t={t.services} />
       </main>
       <Contact t={t.contact} name={t.name} go={go} />
     </>

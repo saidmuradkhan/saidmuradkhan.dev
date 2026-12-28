@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import SectionHead from './SectionHead.jsx'
+import { localePath } from '../data.js'
 
-export default function Work({ t }) {
+export default function Work({ t, lang }) {
   // Opens the first project of the current (first) job; keys are "job-item".
   const [open, setOpen] = useState('0-0')
   let n = 0
@@ -20,7 +21,7 @@ export default function Work({ t }) {
                 <p className="role">{job.role}</p>
                 <p className="mono muted">{job.period}{job.type && ` · ${job.type}`}</p>
                 <p className="mono muted">{job.place}</p>
-                {!j && <span className="now-pill mono"><i /> NOW</span>}
+                {!j && <span className="now-pill mono"><i /> {t.now}</span>}
               </div>
             </aside>
           ))}
@@ -67,6 +68,7 @@ export default function Work({ t }) {
                           <ul>
                             {it.points.map((p) => <li key={p}>{p}</li>)}
                           </ul>
+                          {it.caseStudy && <a href={localePath(lang, it.caseStudy)} className="btn work-case">{t.caseLink} <span aria-hidden="true">→</span></a>}
                         </div>
                       </div>
                     </article>

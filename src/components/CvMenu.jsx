@@ -38,7 +38,7 @@ export default function CvMenu({ t }) {
           {cvs.map((cv) => (
             <a key={cv.key} href={cv.file} download className="cv-item" onClick={() => setOpen(false)}>
               <span>{cv.label}</span>
-              <span className="mono">{cv.note || 'PDF'} ↓</span>
+              <span className="mono">{cv.best ? t.cvBest : 'PDF'} ↓</span>
             </a>
           ))}
         </div>

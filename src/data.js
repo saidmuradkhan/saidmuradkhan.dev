@@ -1,16 +1,20 @@
 // Bütün məzmun burada — saytı yeniləmək üçün yalnız bu faylı redaktə et.
 
+import { az } from './content/az.js'
+
 export const links = {
   email: 'saidmuradkhan414@gmail.com',
   github: 'https://github.com/saidmuradkhan',
   gitlab: 'https://gitlab.com/saidmuradkhan414',
   linkedin: 'https://www.linkedin.com/in/said-muradkhan-0103a2350/',
+  whatsapp: 'https://wa.me/muradkhansaid',
+  whatsappUser: '@muradkhansaid',
   cv: '/cv/Said_Muradkhan_CV_FullStack.pdf',
 }
 
 // CV versiyaları — birincisi əsasdır (düymənin özü onu yükləyir), qalanları menyudadır.
 export const cvs = [
-  { key: 'fullstack', label: 'Full-Stack', note: 'Recommended', file: '/cv/Said_Muradkhan_CV_FullStack.pdf' },
+  { key: 'fullstack', label: 'Full-Stack', best: true, file: '/cv/Said_Muradkhan_CV_FullStack.pdf' },
   { key: 'react', label: 'React / Front-end', file: '/cv/Said_Muradkhan_CV_React_Frontend.pdf' },
   { key: 'ux', label: 'UI / UX Designer', file: '/cv/Said_Muradkhan_CV_UI_UX_Designer.pdf' },
   { key: 'laravel', label: 'PHP / Laravel', file: '/cv/Said_Muradkhan_CV_PHP_Laravel.pdf' },
@@ -33,10 +37,68 @@ export const skillGroups = [
   { key: 'other', items: ['C#', '.NET (WPF)', 'C++', 'Java'] },
 ]
 
+// Case study səhifəsi: /work/spec-taxi (Azərbaycan dilində: /az/work/spec-taxi)
+const specTaxi = {
+  back: 'Back to experience',
+  title: 'Spec-Taxi v2',
+  lead: 'Redesigning the internal system that Leops runs its taxi fleet on, starting with the people who use it all day.',
+  facts: [
+    ['Company', 'Leops'],
+    ['My part', 'Research, UX and full-stack development'],
+    ['When', 'June 2026 to present'],
+    ['Built with', 'Laravel, MySQL, Blade, Tailwind CSS, Alpine.js'],
+  ],
+  parts: [
+    { title: 'The system', text: ['Spec-Taxi holds the daily work of the fleet: drivers, cars, contracts, payments, inventory and reports. The operations staff keep it open from morning to evening, so one extra click is repeated many times a day.'] },
+    { title: 'I asked before I drew', text: ['I interviewed the operations staff and asked where the old version slowed them down. Their answers became the brief for version 2.'] },
+  ],
+  changesTitle: 'What changed',
+  changes: [
+    ['Simpler navigation', 'Fewer places to look for the screen you need.'],
+    ['Consistent forms and tables', 'Learn one module and you know how the others work.'],
+    ['Collapsible filters', 'Filters are there when needed and leave room for the data when not.'],
+    ['Modals', 'Open a record, check or edit it, and return to the same place in the list.'],
+    ['Realtime search', 'Results narrow as you type.'],
+  ],
+  demoTitle: 'Try the pattern',
+  demoText: 'A small sketch of how search, filters and modals work together. It uses made-up sample data and is not the real Spec-Taxi interface, which is internal to Leops.',
+  demo: {
+    search: 'Search parts', filters: 'Filters', all: 'All', inStock: 'In stock', low: 'Low', out: 'Out of stock',
+    part: 'Part', qty: 'Quantity', status: 'Status', empty: 'No parts match. Clear the search or the filter.', reset: 'Clear', close: 'Close', shown: 'shown',
+    rows: ['Brake pads', 'Oil filter', 'Front tyre', 'Car battery', 'Wiper blades', 'Air filter'],
+  },
+  after: [
+    { title: 'Approval', text: ['I presented the design to management and kept revising it until it was approved.'] },
+    { title: 'The build', text: [
+      'I built it with the engineering team and am one of the main contributors, with more than 670 commits. I extended the shared UI kit with reusable form and table patterns, and refactored legacy code along the way.',
+      'I also added new modules: inventory with stock reservation, sales, statistics, and a cash register that is reconciled against bank statements.',
+      'Data from outside services such as the Bolt API and Wialon GPS arrives through queued jobs and scheduled commands, made safe against retries, overlapping runs and provider downtime.',
+    ] },
+    { title: 'Now', text: ['I still work on Spec-Taxi: new modules, fixes and improvements for the same people I interviewed at the start.'] },
+  ],
+  cta: 'Have a system your team struggles with?',
+  ctaButton: 'Write to me',
+}
+
 export const content = {
+  lang: 'en',
+  meta: {
+    home: {
+      title: 'Said Muradkhan (Səid Muradxan) — Full-Stack Developer in Baku',
+      description: 'Said Muradkhan (Səid Muradxan) — Full-Stack Developer in Baku. I build web applications and internal systems with PHP, Laravel and React, and back-end services in Python (Django, FastAPI) and Go.',
+    },
+    specTaxi: {
+      title: 'Spec-Taxi v2 case study — Said Muradkhan',
+      description: 'How I redesigned the internal fleet management system at Leops: interviews with the operations staff, a new interface, approval by management and the build.',
+    },
+  },
+  specTaxi,
   name: { first: 'Said', last: 'Muradkhan', az: 'Səid Muradxan' },
   nav: { about: 'About', work: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact' },
   loading: 'Loading',
+  theme: 'Toggle theme',
+  sections: 'Sections',
+  switchTo: { code: 'AZ', lang: 'az', label: 'Azərbaycan dilinə keç' },
   skip: 'Skip to content',
   hero: {
     eyebrow: 'Full-Stack Developer · Baku',
@@ -46,8 +108,10 @@ export const content = {
     ctaCv: 'Download CV',
     cvMenu: 'Choose a CV version',
     cvPick: 'Pick the version for the role',
+    cvBest: 'Recommended',
     available: 'Open to new opportunities',
     scroll: 'Scroll down',
+    place: 'Baku, Azerbaijan',
   },
   about: {
     index: '01',
@@ -59,7 +123,7 @@ export const content = {
       { n: 10, s: '', label: 'real projects' },
       { n: 2, s: '', label: 'systems in production' },
       { n: 20, s: '+', label: 'technologies' },
-      { n: 5, s: '', label: 'languages' },
+      { n: 4, s: '', label: 'languages' },
     ],
     terminalHint: 'Try the terminal — type "help"',
   },
@@ -80,6 +144,7 @@ export const content = {
             name: 'Spec-Taxi',
             tag: 'Internal management system',
             url: 'https://db.spec.taxi',
+            caseStudy: '/work/spec-taxi',
             date: 'Jun 2026 — Present',
             points: [
               'Led the UX of version 2: interviewed the operations staff who use the system all day to find where the old version slowed them down.',
@@ -169,6 +234,8 @@ export const content = {
         ],
       },
     ],
+    now: 'Now',
+    caseLink: 'Read the case study',
     across: 'Across projects: REST API integrations, slow SQL query optimization, server deployments, environment configuration and production troubleshooting.',
   },
   projects: {
@@ -179,9 +246,23 @@ export const content = {
     live: 'Live demo',
     download: 'Download',
     previewNote: 'Private preview · login required',
+    screen: 'Screenshot',
+    tryIt: 'Try it',
+    shotAlt: 'screenshot',
+    clone: 'clone',
+    liveTag: 'live',
     prev: 'Previous project',
     next: 'Next project',
-    vis: { stage: 'STAGE', car: 'Car', ship: 'shipping', baku: 'Baku', less: 'Remove one', more: 'Add one', freeShip: 'Free delivery ✓', toFree: 'to free delivery', ingredients: 'ingredients', players: 'Players', clones: 'clone statues', player: 'player', playersN: 'players' },
+    vis: { stage: 'STAGE', car: 'Car', ship: 'shipping', baku: 'Baku', less: 'Remove one', more: 'Add one', freeShip: 'Free delivery ✓', toFree: 'to free delivery', ingredients: 'ingredients', players: 'Players', clones: 'clone statues', player: 'player', playersN: 'players',
+      bodies: [
+        { k: 'Tall', a: 'Long reach · lies across gaps as a bridge' },
+        { k: 'Heavy', a: 'Holds down plates · smashes cracked walls' },
+        { k: 'Small', a: 'Fits through tunnels · gets thrown by friends' },
+        { k: 'Agile', a: 'Longest jump · swings on a crafted hook' },
+      ],
+      deckHint: '↑ Tap a button on the phone', deckNote: '# E2E encrypted · no account',
+      deckOut: ['Microphone muted', 'Media: play / pause', 'Opened VS Code', 'Win + Shift + S', 'PC clipboard → phone', 'Win + L · PC locked'],
+      drinks: ['Rum', 'Lime', 'Mint', 'Sugar', 'Soda'], seat: 'Seat' },
     // Hazırda üzərində işlədiyim layihə — bölmənin ən yuxarısında tam enli kart kimi çıxır.
     now: {
       label: 'Now building',
@@ -234,6 +315,7 @@ export const content = {
       },
       {
         name: 'jobtrack',
+        shot: { src: '/shots/jobtrack.webp', w: 1120, h: 718 },
         vis: 'term',
         kind: 'Full-stack app',
         year: '2026',
@@ -246,6 +328,7 @@ export const content = {
       },
       {
         name: 'iTicket',
+        shot: { src: '/shots/iticket.webp', w: 1120, h: 700 },
         clone: true,
         vis: 'seatmap',
         kind: 'Ticketing platform',
@@ -258,6 +341,7 @@ export const content = {
       },
       {
         name: 'Carify',
+        shot: { src: '/shots/carify.webp', w: 1120, h: 700 },
         clone: true,
         vis: 'route',
         kind: 'Car import',
@@ -270,6 +354,7 @@ export const content = {
       },
       {
         name: 'Zenvolt',
+        shot: { src: '/shots/zenvolt.webp', w: 1120, h: 700 },
         vis: 'cart',
         kind: 'E-commerce store',
         year: '2026',
@@ -281,6 +366,7 @@ export const content = {
       },
       {
         name: 'Amber Lounge',
+        shot: { src: '/shots/amber-lounge.webp', w: 1120, h: 700 },
         vis: 'mixer',
         kind: 'Cocktail discovery',
         year: '2026',
@@ -292,6 +378,7 @@ export const content = {
       },
       {
         name: 'PassIn',
+        shot: { src: '/shots/passin.webp', w: 1080, h: 680 },
         vis: 'term',
         kind: 'Desktop app',
         year: '2026',
@@ -339,15 +426,46 @@ export const content = {
       { when: '2026 — Now', what: 'Full Stack Web Development', where: 'Holberton School Azerbaijan', logo: '/edu/holberton.png', brand: ['#f0304e', '#d0102f'], note: '100% scholarship · selected from thousands of applicants · supported by the Innovation and Digital Development Agency, sponsored by PASHA Holding' },
     ],
   },
-  contact: {
+  services: {
     index: '06',
+    title: 'Work with me',
+    sub: 'Three kinds of work I take on, alone or alongside your team.',
+    items: [
+      { name: 'Web applications', text: 'A product or website built end to end: interface, back end, database and deployment. Laravel, Next.js, Django or Go, depending on what fits.' },
+      { name: 'Internal systems and dashboards', text: 'Tools for the people who run your operations: inventory, sales, reports, roles and permissions. I can also take over and improve a system you already have.' },
+      { name: 'UI/UX design', text: 'Interviews with your users, screens and prototypes in Figma, then a hand-off to your developers. Or I build it myself.' },
+    ],
+    how: 'How it goes',
+    steps: [
+      { name: 'Talk', text: 'You describe the problem. I ask who uses it and what slows them down.' },
+      { name: 'Design', text: 'You see the screens and agree on the scope before I write code.' },
+      { name: 'Build', text: 'I build in small parts, so you can try each one as it is ready.' },
+      { name: 'Launch', text: 'I deploy it, fix what real use brings up and hand over the code.' },
+    ],
+  },
+  contact: {
+    index: '07',
     kicker: 'Next project',
     title1: 'Let\'s build',
     title2: 'something.',
     text: 'A job offer, a project idea or just a hello — your message won\'t go unanswered.',
     copy: 'Copy',
     copied: 'Copied!',
-    send: 'Write an email',
+    copyFailed: 'Copy failed',
+    form: {
+      title: 'Write me a message',
+      name: 'Your name',
+      message: 'Message',
+      placeholder: 'What are you working on?',
+      submit: 'Open in email app',
+      hint: 'This opens a ready email in your own email app. You press send there.',
+      needName: 'Enter your name.',
+      needMessage: 'Write a message first.',
+      subject: 'Message from',
+      opened: 'Your email app should be open now. If nothing happened, copy the message and send it to the address above.',
+      copyMsg: 'Copy the message',
+    },
+    waHint: 'If the WhatsApp link does not open a chat, search for this username in WhatsApp:',
     cvOther: 'Other CV versions',
     local: 'Baku time',
     built: 'Built with love and lots of coffee',
@@ -365,3 +483,16 @@ export const content = {
   },
 }
 
+
+// Azərbaycan versiyası yalnız fərqli mətnləri saxlayır; qalan hər şey (linklər, texnologiyalar) yuxarıdakından gəlir.
+const merge = (base, over) => {
+  if (over === undefined) return base
+  if (Array.isArray(base)) return base.map((v, i) => merge(v, over[i]))
+  if (base && typeof base === 'object') return Object.fromEntries(Object.keys(base).map((k) => [k, merge(base[k], over[k])]))
+  return over
+}
+
+const all = { en: content, az: merge(content, az) }
+export const getContent = (lang) => all[lang] || content
+// '/work/spec-taxi' → '/az/work/spec-taxi'
+export const localePath = (lang, path) => (lang === 'en' ? path : path === '/' ? `/${lang}` : `/${lang}${path}`)
