@@ -196,7 +196,7 @@ export const content = {
   work: {
     index: '02',
     title: 'Experience',
-    also: { label: 'Also', name: 'Memorise', role: 'Developer', note: 'Team member', url: 'https://memorise.az/team' },
+    also: { label: 'Also', name: 'Memorise', role: 'Developer', note: 'Team member', url: 'https://memorise.az', logo: '/logos/memorise.webp' },
     // Hər iş yeri: soldakı kart + sağdakı açılan siyahıda öz başlığı altında layihələri.
     jobs: [
       {
@@ -288,9 +288,9 @@ export const content = {
         company: 'Khazar University',
         badge: 'K',
         logo: { src: '/edu/khazar.png', w: 128, h: 128 },
-        role: 'Small design project',
+        role: 'Small design work',
         // Not a job: shown as a quieter card with this note instead of dates and a place.
-        note: 'A small design project from my time as a student here. I was not employed by the university.',
+        note: 'Done at the request of the university\'s International Affairs Office. Not my own project, and not a job there.',
         period: '2026',
         place: 'Baku · Figma',
         items: [

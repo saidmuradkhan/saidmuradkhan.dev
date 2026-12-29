@@ -32,7 +32,7 @@ export default function Work({ t, lang }) {
           <a href={t.also.url} target="_blank" rel="noreferrer" className="work-also" data-reveal>
             <span className="mono muted">{t.also.label}</span>
             <span className="also-row">
-              <span className="also-badge">M</span>
+              <img className="also-badge" src={t.also.logo} alt="" width="40" height="40" />
               <span>
                 <strong>{t.also.name}</strong>
                 <span className="also-role">{t.also.role} · {t.also.note}</span>
