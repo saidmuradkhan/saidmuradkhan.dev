@@ -2,6 +2,8 @@ import { Component, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Route, routes } from './routes.jsx'
 import { getContent } from './data.js'
+import { currentRole } from './role.js'
+import { startStats } from './stats.js'
 import NotFound from './components/NotFound.jsx'
 import './fonts.css'
 import './styles.css'
@@ -31,6 +33,8 @@ if (route) {
   document.documentElement.lang = route.lang
   document.title = getContent(route.lang).meta[route.page].title
 }
+
+startStats({ role: currentRole() })
 
 // index.html is prerendered (SSR) for crawlers only; the client discards it and re-renders from scratch.
 createRoot(document.getElementById('root')).render(

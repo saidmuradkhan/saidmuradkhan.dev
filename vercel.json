@@ -30,6 +30,14 @@
       "destination": "/az/index.html"
     },
     {
+      "source": "/work/jobtrack",
+      "destination": "/work/jobtrack/index.html"
+    },
+    {
+      "source": "/az/work/jobtrack",
+      "destination": "/az/work/jobtrack/index.html"
+    },
+    {
       "source": "/work/spec-taxi",
       "destination": "/work/spec-taxi/index.html"
     },
@@ -109,6 +117,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/video/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
         }
       ]
     },

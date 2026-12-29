@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { getContent } from './data.js'
+import { currentRole } from './role.js'
 import { useMagnetic, useNoSelect, useReveal, useTheme, reducedMotion } from './hooks.jsx'
 import Preloader from './components/Preloader.jsx'
 import Cursor from './components/Cursor.jsx'
@@ -20,6 +21,7 @@ export default function App({ lang = 'en' }) {
   const [loaded, setLoaded] = useState(false)
   const lenis = useRef(null)
   const t = getContent(lang)
+  const [role] = useState(currentRole)
 
   useEffect(() => {
     if (reducedMotion()) return
@@ -76,11 +78,11 @@ export default function App({ lang = 'en' }) {
       <div className="grain" aria-hidden="true" />
       <Header t={t} theme={theme} setTheme={chooseTheme} go={go} />
       <main id="main" tabIndex={-1}>
-        <Hero t={t.hero} name={t.name} ready={loaded} go={go} />
+        <Hero t={t.hero} name={t.name} ready={loaded} go={go} role={role} />
         <Marquee />
         <About t={t.about} term={t.term} go={go} />
         <Work t={t.work} lang={lang} />
-        <Projects t={t.projects} lang={lang} />
+        <Projects t={t.projects} lang={lang} role={role} />
         <Skills t={t.skills} />
         <Education t={t.edu} />
         <Services t={t.services} />

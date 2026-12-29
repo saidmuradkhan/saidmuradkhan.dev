@@ -8,6 +8,10 @@ export const az = {
       title: 'Səid Muradxan (Said Muradkhan) — Bakıda full-stack proqramçı',
       description: 'Səid Muradxan (Said Muradkhan), Bakıda full-stack proqramçı. Laravel, React və Next.js ilə veb tətbiqlər və daxili sistemlər, Python və Go ilə servislər, AI alətləri ilə Android tətbiqləri.',
     },
+    jobtrack: {
+      title: 'jobtrack: layihənin təhlili — Səid Muradxan',
+      description: 'jobtrack-ı necə qurdum: Django və React ilə iş müraciətlərini izləyən, üç dildə məktubları oxuyan və daha iki servisimlə işləyən tətbiq.',
+    },
     specTaxi: {
       title: 'Spec-Taxi v2: layihənin təhlili — Səid Muradxan',
       description: 'Leops-un daxili taksi parkı sistemini necə yenidən dizayn etdim: əməliyyat komandası ilə müsahibələr, yeni interfeys, rəhbərliyin təsdiqi və hazırlanma.',
@@ -23,7 +27,7 @@ export const az = {
       ['Texnologiyalar', 'Laravel, MySQL, Blade, Tailwind CSS, Alpine.js'],
     ],
     parts: [
-      { title: 'Sistem', text: ['Parkın gündəlik işi Spec-Taxi-dədir: sürücülər, avtomobillər, müqavilələr, ödənişlər, anbar və hesabatlar. Əməliyyat komandası onu səhərdən axşama qədər açıq saxlayır, ona görə artıq bir klik gün ərzində dəfələrlə təkrarlanır.'] },
+      { title: 'Sistem', text: ['Parkın gündəlik işi Spec-Taxi-dədir: sürücülər, avtomobillər, müqavilələr, ödənişlər, anbar və hesabatlar. Əməliyyat komandası onu səhərdən axşama qədər açıq saxlayır, ona görə artıq bir klik gün ərzində dəfələrlə təkrarlanır.', 'Sistemdən hər gün 50-dən çox əməkdaş istifadə edir və 25 000-dən çox aktiv sürücünün idarə edilməsi onun üzərində qurulub.'] },
       { title: 'Əvvəl soruşdum, sonra çəkdim', text: ['Əməliyyat komandası ilə müsahibə apardım və köhnə versiyanın onları harada ləngitdiyini soruşdum. İkinci versiyanın tapşırığı onların cavablarından yarandı.'] },
     ],
     changesTitle: 'Nə dəyişdi',
@@ -44,13 +48,46 @@ export const az = {
     after: [
       { title: 'Təsdiq', text: ['Dizaynı rəhbərliyə təqdim etdim və təsdiqlənənə qədər üzərində düzəlişlər etdim.'] },
       { title: 'Hazırlanma', text: [
-        'Sistemi komanda ilə birlikdə qurdum: 670-dən çox commit ilə əsas töhfə verənlərdən biriyəm. Ortaq UI kitinə təkrar istifadə olunan forma və cədvəl şablonları əlavə etdim, köhnə kodu da yol boyu səliqəyə saldım.',
+        'Sistemi komanda ilə birlikdə qurdum və əsas töhfə verənlərdən biriyəm. Ortaq UI kitinə təkrar istifadə olunan forma və cədvəl şablonları əlavə etdim, köhnə kodu da yol boyu səliqəyə saldım.',
         'Yeni modullar da hazırladım: rezervasiyalı anbar, satış, statistika və bank çıxarışları ilə tutuşdurulan kassa.',
         'Bolt API və Wialon GPS kimi xarici servislərdən məlumat növbəli tapşırıqlar və cədvəl üzrə işləyən əmrlərlə gəlir. Onlar təkrar cəhdlərə, üst-üstə düşən işlərə və servisin dayanmasına davamlıdır.',
       ] },
       { title: 'İndi', text: ['Spec-Taxi üzərində işim davam edir: əvvəldə müsahibə apardığım həmin insanlar üçün yeni modullar, düzəlişlər və təkmilləşdirmələr.'] },
     ],
     cta: 'Komandanızı ləngidən bir sistem var?',
+    ctaButton: 'Mənə yazın',
+  },
+  jobtrack: {
+    back: 'Layihələrə qayıt',
+    lead: 'Şirkətlərin göndərdiyi məktubları oxuyub iş müraciətlərinin statusunu özü dəyişən tətbiq.',
+    facts: [
+      ['Növü', 'Öz layihəm'],
+      ['Mənim işim', 'Dizayn və full-stack proqramlaşdırma'],
+      ['Tarix', '2026'],
+      ['Texnologiyalar', 'Django REST Framework, PostgreSQL, React, Cloudflare Workers'],
+    ],
+    parts: [
+      { title: 'Problem', text: ['Bakıda iş axtaranda çoxlu sayta baxırsınız, cavablar isə e-poçta Azərbaycan, ingilis və ya rus dilində gəlir. Bunları cədvəldə saxlamaq olar, amma hər məktubdan sonra onu yeniləmək yadınızda qalmalıdır.', 'Vakansiyanın bir kliklə düşdüyü, statusun isə özü dəyişdiyi bir lövhə istəyirdim.'] },
+      { title: 'Necə qurulub', text: ['jobtrack yazdığım üç servisdən biridir. az-job-radar (Python) vakansiyaları toplayır, cbar-rates (Go) rəsmi məzənnəni verir, jobtrack (Django və React) isə insanların istifadə etdiyi hissədir.', 'Brauzer yalnız jobtrack API-si ilə danışır. Digər iki servisə API özü serverdən müraciət edir.'] },
+    ],
+    changesTitle: 'Qərarlar',
+    changes: [
+      ['Poçta giriş əvəzinə yönləndirmə ünvanı', 'Hər istifadəçinin şəxsi ünvanı var, Gmail filtri işlə bağlı məktubları ora göndərir. Heç kim bütün poçtunu qoşmalı olmur.'],
+      ['Dil modeli əvəzinə qaydalar', 'Məktubları üç dildə sadə qaydalar ayırır. Pulsuz işləyir, həmişə eyni cavabı verir və saxlanmış məktublarla test olunur.'],
+      ['Əmin deyilsə, soruşur', 'Tanımadığı şirkətdən gələn təklif və ya eyni şirkətə iki müraciət istifadəçi təsdiqləyənə qədər "Please check" bölməsində gözləyir.'],
+      ['Az məlumat saxlayır', 'Yalnız göndərən, mövzu və ilk 280 simvol saxlanır, tam məktub heç vaxt.'],
+    ],
+    after: [
+      { title: 'Çətin olan', text: [
+        'Məktubu düzgün müraciətlə uyğunlaşdırmaq. Şirkətlər məktubu fərqli imzalayır: "ACME BANK LLC" ilə "Acme Bank" eyni sayılmalıdır, Greenhouse kimi servislər isə şirkətin yerinə yazır.',
+        'Məktublar qarışıq ardıcıllıqla da gəlir. Gecikmiş "müraciətiniz üçün təşəkkürlər" məktubu müsahibəni ləğv etməməlidir, ona görə status yalnız irəli gedir.',
+      ] },
+      { title: 'Nəticə', text: ['Onlayndır və vakansiyadan təklifə qədər bütün yolu əhatə edir. CI-da 156 avtomatik test işləyir: 118-i backend, 38-i frontend üçün.'] },
+      { title: 'Nə öyrəndim', text: ['Ekran şəkli çəkəndə gördüm ki, telefonda cədvəl statusu və maaşı gizlədir. İndi kiçik ekranda hər sətir karta çevrilir.'] },
+    ],
+    video: { title: 'Necə işləyir', text: 'Nümunə məlumatlarla qısa video: siyahı, lövhə, vakansiyalar və e-poçt yenilənmələri.' },
+    links: [['Canlı demo'], ['GitHub']],
+    cta: 'Necə qurulduğu barədə danışaq?',
     ctaButton: 'Mənə yazın',
   },
   name: { first: 'Səid', last: 'Muradxan', az: 'Said Muradkhan' },
@@ -61,9 +98,18 @@ export const az = {
   switchTo: { code: 'EN', lang: 'en', label: 'Switch to English' },
   skip: 'Məzmuna keç',
   hero: {
-    eyebrow: 'Full-stack proqramçı · Bakı',
-    roles: ['Full-stack proqramçı', 'Next.js və TypeScript', 'UI/UX dizayn', 'Laravel və React', 'Python və Django', 'Go servisləri', 'AI alətləri ilə mobil tətbiqlər'],
-    lead: 'Leops-da taksi parkının bütün günü içində işlədiyi sistemi, Campass-da isə tələbələrin ev tapdığı saytı qururam. Əvvəl ekranı çəkirəm, sonra frontend və backend-ini yazıram.',
+    eyebrow: 'Proqram mühəndisi · Bakı',
+    role: {
+      fullstack: 'Full-stack proqramçı: Laravel, React, Next.js',
+      react: 'Frontend proqramçı: React, Next.js, TypeScript',
+      ux: 'UI/UX dizayner: Figma, müsahibələr, prototiplər',
+      laravel: 'Backend proqramçı: PHP, Laravel, MySQL',
+      python: 'Backend proqramçı: Python, Django, FastAPI',
+      go: 'Backend proqramçı: Go, REST API, Docker',
+      ml: 'ML və data: Python, PyTorch, SQL',
+    },
+    roles: ['Daxili sistemlər', 'UI/UX dizayn', 'Python və Django', 'Go servisləri', 'Android tətbiqləri', 'Unity oyunları'],
+    lead: 'Leops-da 50-dən çox əməkdaşın hər gün 25 000-dən çox aktiv sürücünü idarə etdiyi sistemi, Campass-da isə tələbələrin ev tapdığı saytı qururam. Əvvəl ekranı çəkirəm, sonra frontend və backend-ini yazıram.',
     ctaWork: 'İşlərimə baxın',
     ctaCv: 'CV-ni yüklə',
     cvMenu: 'CV versiyasını seçin',
@@ -77,8 +123,9 @@ export const az = {
     title: 'Haqqımda',
     big: 'Qurduğum sistemləri insanlar səhər açır, <em>axşam bağlayır</em>.',
     p1: 'Xəzər Universitetində kompüter elmləri oxuyuram və iki yerdə işləyirəm: Leops-da full-stack proqramçı, Campass-da proqram mühəndisi. Holberton School Azerbaijan-da da 100% təqaüdlə oxuyuram. Bəzi günlər şirkətin işini daşıyan köhnə kodu səliqəyə salıram, bəzi günlər yeni məhsula boş qovluqdan başlayıram.',
-    p2: 'Leops-da PHP, Laravel, React və MySQL, Campass-da Next.js, TypeScript, Fastify və PostgreSQL ilə işləyirəm. Öz servislərim Python və Go-dadır, testləri var və onlayn işləyir. Hər gün yazmadığım dil lazım olanda AI alətlərindən istifadə edirəm: Leops-un Kotlin-də yazılmış Android tətbiqi üzərində belə işləyirəm. Dizayna başlamazdan əvvəl onu işlədəcək adamlarla danışıram.',
-    stats: [{ label: 'layihə' }, { label: 'istifadədə olan məhsul' }, { label: 'texnologiya' }, { label: 'dil' }],
+    p2: 'Leops-da PHP, Laravel, React və MySQL, Campass-da Next.js, TypeScript, Fastify və PostgreSQL ilə işləyirəm. Öz servislərim Python və Go-dadır, testləri var və onlayn işləyir. Hər gün yazmadığım dil lazım olanda AI alətləri ilə işləyirəm, kodu isə özüm yoxlayıram: Leops-un Kotlin-də yazılmış Android tətbiqi üzərində belə işləyirəm. Dizayna başlamazdan əvvəl onu işlədəcək adamlarla danışıram.',
+    sep: ' ',
+    stats: [{ label: 'aktiv sürücü Spec-Taxi ilə idarə olunur' }, { label: 'əməkdaş hər gün istifadə edir' }, { label: 'istifadədə olan məhsul' }, { label: 'layihə' }],
     terminalHint: 'Bu, işləyən terminaldır: "help" yazın',
   },
   work: {
@@ -98,7 +145,8 @@ export const az = {
             points: [
               'Bütün günü sistemdə oturan əməliyyat komandasından köhnə versiyanın onları harada ləngitdiyini soruşdum.',
               'İkinci versiyanı onların cavabları ilə çəkdim: daha az menyu, hamısı eyni qaydada işləyən forma və cədvəllər, yığılan filtrlər, yazdıqca işləyən axtarış. Rəhbərlik bir neçə düzəlişdən sonra təsdiqlədi.',
-              'Komanda ilə birlikdə qururam: indiyə qədər 670-dən çox commit, anbar, satış, kassa və statistika üçün yeni modullar.',
+              'Sistemdən hər gün 50-dən çox əməkdaş istifadə edir və 25 000-dən çox aktiv sürücünün idarə edilməsi onun üzərində qurulub.',
+              'Komanda ilə birlikdə qururam: anbar, satış, kassa və statistika üçün yeni modullar.',
               'Ortaq UI kitinə forma və cədvəl şablonları əlavə etdim, əl dəydiyim köhnə kodu səliqəyə saldım.',
             ],
           },
@@ -108,7 +156,7 @@ export const az = {
             date: 'Dekabr 2026',
             points: [
               'Sürücülər balansına bu tətbiqdə baxır, pulunu çıxarır, kampaniya və lizinqini izləyir. Kotlin-də yazılmış komanda layihəsidir.',
-              'Kotlin əsas dilim deyil, ona görə AI alətləri ilə işləyirəm: iki günə 17 commit.',
+              'Kotlin əsas dilim deyil, ona görə AI alətləri ilə işləyirəm, kodu özüm yoxlayıram.',
               'Pul çıxaranda komissiya göndərməzdən əvvəl görünür və sorğu iki dəfə getmir. Filtrləri, səhifələməni, girişi, mətn ölçülərini və klaviaturanın altında qalan formaları da düzəltdim.',
             ],
           },
@@ -187,7 +235,11 @@ export const az = {
   },
   projects: {
     title: 'Seçilmiş layihələr',
-    sub: 'İlk dördü şirkət məhsullarıdır, hazırda yayımdadır. Qalanları öz layihələrimdir, bir neçəsi real məhsullar əsasındadır.',
+    sub: 'Başlamaq üçün beşi. Spec-Taxi, Campass və Leops məhsulları şirkət işidir, qalanları öz layihələrimdir.',
+    all: 'Bütün layihələr',
+    fewer: 'Daha az göstər',
+    video: 'Video',
+    videoOf: 'video təqdimat',
     live: 'Canlı demo',
     site: 'Sayta keç',
     page: 'Layihənin təhlili',
@@ -229,15 +281,15 @@ export const az = {
       },
       {
         kind: 'Taksi parkının idarəsi',
-        desc: 'Leops taksi parkını bu sistemlə idarə edir: sürücülər, avtomobillər, müqavilələr, ödənişlər, anbar və kassa. Əməliyyat komandası ilə danışdım, ikinci versiyanı çəkdim, indi komanda ilə birlikdə qururam.',
-        features: ['670+ commit', 'İstifadəçilərlə birgə dizayn', 'İstifadədədir'],
+        desc: 'Leops taksi parkını bu sistemlə idarə edir: sürücülər, avtomobillər, müqavilələr, ödənişlər, anbar və kassa. 50-dən çox əməkdaş hər gün bu sistemdə 25 000-dən çox aktiv sürücünü idarə edir. Əməliyyat komandası ilə danışdım, ikinci versiyanı çəkdim, indi komanda ilə birlikdə qururam.',
+        features: ['Gündə 50+ istifadəçi', '25 000+ aktiv sürücü', 'İstifadədədir'],
         note: 'Daxili sistemdir: ekranlar bulanıqdır, məlumatlar nümunədir',
       },
       {
         name: 'Leops Android',
         kind: 'Mobil tətbiq, AI ilə',
-        desc: 'Leops sürücüləri balansına bu tətbiqdə baxır, pulunu çıxarır, kampaniya və lizinqini izləyir. Komanda layihəsidir, Kotlin-də yazılıb. Kotlin əsas dilim deyil, ona görə AI alətləri ilə işləyirəm. Bu yolla iki günə bir sıra düzəliş etdim: pul çıxarışı, əməliyyat filtrləri, giriş, mətn ölçüləri və klaviaturanın altında qalan formalar.',
-        features: ['Vibe coding', 'Kotlin', 'Google Play-də'],
+        desc: 'Leops sürücüləri balansına bu tətbiqdə baxır, pulunu çıxarır, kampaniya və lizinqini izləyir. Komanda layihəsidir, Kotlin-də yazılıb. Kotlin əsas dilim deyil, ona görə AI alətləri ilə işləyirəm, kodu özüm yoxlayıram. İndiyə qədər düzəltdiklərim: pul çıxarışı, əməliyyat filtrləri, giriş, mətn ölçüləri və klaviaturanın altında qalan formalar.',
+        features: ['Sürücü balansı', 'Pul çıxarışı', 'Google Play-də'],
       },
       {
         kind: 'Tələbə evləri',
@@ -246,8 +298,9 @@ export const az = {
       },
       {
         kind: 'Full-stack tətbiq',
-        desc: 'İş müraciətlərini izləmək üçündür. az-job-radar-ın yığdığı vakansiyanı saxlayırsınız və lövhədə "müraciət edildi"dən "təklif"ə qədər çəkirsiniz. İşlə bağlı məktubu ingilis, Azərbaycan və ya rus dilində ona yönləndirəndə status özü dəyişir. Maaşlar cbar-rates vasitəsilə AZN və USD ilə görünür. CI-da 170 test işləyir.',
+        desc: 'İş müraciətlərini izləmək üçündür. az-job-radar-ın yığdığı vakansiyanı saxlayırsınız və lövhədə "müraciət edildi"dən "təklif"ə qədər çəkirsiniz. İşlə bağlı məktubu ingilis, Azərbaycan və ya rus dilində ona yönləndirəndə status özü dəyişir. Maaşlar cbar-rates vasitəsilə AZN və USD ilə görünür. CI-da 156 test işləyir.',
         features: ['Kanban lövhəsi', 'E-poçtla yenilənmə', '3 servis'],
+        note: 'Demo bir kliklə açılır, qeydiyyat lazım deyil',
       },
       {
         kind: 'Bilet platforması',
@@ -301,7 +354,7 @@ export const az = {
   },
   skills: {
     title: 'Alətlər və bacarıqlar',
-    groups: { design: 'UI/UX dizayn', data: 'Verilənlər bazaları', devops: 'DevOps və alətlər', mobile: 'Mobil və oyun, AI ilə', other: 'Digər dillər' },
+    groups: { design: 'UI/UX dizayn', data: 'Verilənlər bazaları', devops: 'DevOps və alətlər', mobile: 'Mobil', games: 'Oyunlar', other: 'Digər dillər' },
     langTitle: 'Danışdığım dillər',
     langs: [
       { name: 'Azərbaycan', level: 'Ana dili' },
@@ -312,15 +365,19 @@ export const az = {
   },
   edu: {
     title: 'Təhsil',
+    close: 'Bağla',
+    full: 'Tam ölçüdə',
     items: [
       { when: '2024 — indi', what: 'Kompüter elmləri', where: 'Xəzər Universiteti', note: 'Bakalavr (EQF 6)' },
+      { when: '2026 — indi', what: 'Mexatronika, robototexnika, avtomatlaşdırma və süni intellekt', where: 'Müdafiə Sənayesi Tədqiqat və İnnovasiya Mərkəzi (MSTİM)', note: 'Mühəndislik bakalavrı · Mühəndis hazırlığı və müdafiə sənayesi ekosisteminin inkişafı proqramı' },
+      { when: '2026 — indi', what: 'Full-stack veb proqramlaşdırma', note: '100% təqaüd, minlərlə müraciət arasından seçilmişəm. İnnovasiya və Rəqəmsal İnkişaf Agentliyinin dəstəyi, PAŞA Holdinqin sponsorluğu ilə.' },
+      { when: 'Dekabr 2026', note: 'Kursu bitirmişəm: şəbəkə modelləri, Ethernet, IP ünvanlama, subnetting, switch və router-lərin ilkin konfiqurasiyası.',
+        diploma: { alt: 'Cisco Networking Academy-nin CCNA: Introduction to Networks sertifikatı, Said Muradkhan', open: 'Sertifikatı aç' } },
       { when: '2025 — indi', what: 'Full-stack veb proqramlaşdırma', note: 'Qiymət: 98/100',
         tracks: [
           { when: 'Noyabr 2025 — iyul 2026', note: 'React, Tailwind CSS. Diplomla bitirmişəm.', diploma: { alt: 'Div Academy-nin Frontend Development diplomu, Said Muradkhan', open: 'Diplomu aç' } },
           { when: 'Davam edir', note: 'Node.js, Express, REST API dizaynı.' },
         ] },
-      { when: '2026 — indi', what: 'Mexatronika, robototexnika, avtomatlaşdırma və süni intellekt', where: 'Müdafiə Sənayesi Tədqiqat və İnnovasiya Mərkəzi (MSTİM)', note: 'Mühəndislik bakalavrı · Mühəndis hazırlığı və müdafiə sənayesi ekosisteminin inkişafı proqramı' },
-      { when: '2026 — indi', what: 'Full-stack veb proqramlaşdırma', note: '100% təqaüd, minlərlə müraciət arasından seçilmişəm. İnnovasiya və Rəqəmsal İnkişaf Agentliyinin dəstəyi, PAŞA Holdinqin sponsorluğu ilə.' },
     ],
   },
   services: {
@@ -330,7 +387,8 @@ export const az = {
       { name: 'Veb tətbiqlər', text: 'İlk ekrandan işlədiyi serverə qədər sayt və ya məhsul. Laravel, Next.js, Django və ya Go: sonra komandanıza hansı ilə rahat olacaqsa, onu seçirəm.' },
       { name: 'Daxili sistemlər və panellər', text: 'Anbar, satış, hesabat, kimin nəyi görə bildiyi: əməkdaşlarınızın bütün günü açıq saxladığı alətlər. Belə sisteminiz artıq var, amma yavaş və qarışıqdırsa, onu da götürə bilərəm.' },
       { name: 'UI/UX dizayn', text: 'Sistemi işlədəcək adamlarla danışıram, sonra ekranları Figma-da klikləyib yoxlaya biləcəyiniz hala gətirirəm. Proqramçılarınız qurur, istəsəniz, mən.' },
-      { name: 'Mobil tətbiqlər və oyunlar', text: 'Kotlin-də Android tətbiqləri və Unity-də oyunlar, vibe coding ilə: kodun çoxunu AI alətləri yazır, necə qurulacağına mən qərar verirəm və çıxanı yoxlayıram. İlk versiyanı tez əlinizə almaq istəyirsinizsə, uyğundur.' },
+      { name: 'Mobil tətbiqlər', text: 'Kotlin-də Android tətbiqləri. Burada AI alətləri ilə işləyirəm: tətbiqin necə qurulacağına mən qərar verirəm, kodu özüm yoxlayıram. İlk versiyanı tez əlinizə almaq istəyirsinizsə, uyğundur.' },
+      { name: 'Oyunlar', text: 'Unity və C# ilə oyunlar. 1–4 nəfərlik kooperativ oyun olan FOURNADO-nun texniki rəhbəriyəm: arxitektura, şəbəkə, lobbilər və səsli söhbət.' },
     ],
     how: 'İş necə gedir',
     steps: [
@@ -378,7 +436,7 @@ export const az = {
   term: {
     welcome: 'said@portfolio:~$ Xoş gəlmisiniz! Əmrləri görmək üçün "help" yazın.',
     help: 'Əmrlər: whoami · skills · projects · contact · hire · clear',
-    whoami: 'Səid Muradxan. Leops-da full-stack proqramçı, Campass-da proqram mühəndisi. Bakı. Əsasən Laravel və React, son vaxtlar Next.js, AI alətləri ilə Kotlin və Unity.',
+    whoami: 'Səid Muradxan. Leops-da full-stack proqramçı, Campass-da proqram mühəndisi. Bakı. Əsasən Laravel və React, son vaxtlar Next.js, həm də Kotlin və Unity.',
     projects: 'Spec-Taxi · Leops Android · Assetra · Sürücü analitikası · leops.az · Xəzər yataqxana səhifəsi (Figma) · Campass · az-job-radar · cbar-rates · jobtrack · iTicket · Carify · Zenvolt · Amber Lounge · PassIn · PocketDesk · gpt-from-scratch · FOURNADO (kooperativ oyun, hazırlanır)',
     hire: 'Əla seçim 😄 Sizi əlaqə bölməsinə aparıram...',
     unknown: 'Əmr tapılmadı: ',

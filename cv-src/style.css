@@ -17,12 +17,12 @@ h1 { font-size: 29px; font-weight: 700; line-height: 1.2; margin: 0 0 4px; lette
 .headline { font-size: 15.3px; color: #333; margin-bottom: 6px; }
 .contact { font-size: 12.25px; color: #444; margin: 0; }
 
-h2 { font-size: 12.8px; font-weight: 700; letter-spacing: 0.06em; font-kerning: none; text-transform: uppercase; margin: 11px 0 6px; padding-bottom: 1px; border-bottom: 1px solid #999; }
+h2 { font-size: 12.8px; font-weight: 700; letter-spacing: 0.06em; font-kerning: none; text-transform: uppercase; margin: 9px 0 5px; padding-bottom: 1px; border-bottom: 1px solid #999; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .row h3, .row h4 { margin: 0; }
 h3 { font-size: 13.6px; font-weight: 700; }
 h4 { font-size: 12.8px; font-weight: 600; }
-.row.h3 { margin-top: 8px; margin-bottom: 2px; }
+.row.h3 { margin-top: 7px; margin-bottom: 2px; }
 .row.h4 { margin-top: 6px; margin-bottom: 1px; }
 h2 + .row { margin-top: 0; }
 .date { font-size: 12px; color: #555; white-space: nowrap; flex: none; }

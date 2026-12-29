@@ -1,5 +1,5 @@
-import { Fragment, useRef, useState } from 'react'
-import { localePath } from '../data.js'
+import { useEffect, useRef, useState } from 'react'
+import { localePath, roles } from '../data.js'
 import SectionHead from './SectionHead.jsx'
 
 // Mini, playable seat map — a nod to the iTicket clone.
@@ -197,42 +197,29 @@ function Terminal({ p }) {
   )
 }
 
-// Real screenshot first; projects that also have a playable miniature get a switch between the two.
-// Several real screens of one project, one at a time.
-function Shots({ p, t }) {
-  const [n, setN] = useState(0)
-  return (
-    <>
-      <div className="vis shot">
-        {p.shots.map((s, i) => (
-          <img key={s.src} src={s.src} width={s.w} height={s.h} loading="lazy" decoding="async" hidden={i !== n} alt={`${p.name}: ${t.shotAlt} ${i + 1}`} />
-        ))}
-      </div>
-      <div className="shot-switch">
-        {p.shots.map((s, i) => (
-          <button key={s.src} type="button" aria-pressed={i === n} aria-label={`${t.shotNo} ${i + 1}`} onClick={() => setN(i)}>{i + 1}</button>
-        ))}
-      </div>
-    </>
-  )
-}
-
+// What a tile can show: real screenshots first, then a video, then the playable miniature.
+// With more than one of them, a switch appears in the corner.
 function Preview({ p, t, Vis }) {
-  const [play, setPlay] = useState(false)
-  const playable = Vis && p.vis !== 'term'
-  if (p.shots) return <Shots p={p} t={t} />
-  if (!p.shot) return <Vis l={t.vis} p={p} />
+  const [n, setN] = useState(0)
+  const shots = p.shots || (p.shot ? [p.shot] : [])
+  const views = [
+    ...shots.map((s, i) => ({
+      label: shots.length > 1 ? i + 1 : t.screen,
+      name: shots.length > 1 ? `${t.shotNo} ${i + 1}` : undefined,
+      el: <div className="vis shot"><img src={s.src} style={s.pos && { objectPosition: s.pos }} width={s.w} height={s.h} loading="lazy" decoding="async" alt={`${p.name}: ${t.shotAlt}${shots.length > 1 ? ` ${i + 1}` : ''}`} /></div>,
+    })),
+    ...(Vis && (!shots.length || p.vis !== 'term') ? [{ label: t.tryIt, el: <Vis l={t.vis} p={p} /> }] : []),
+    // The video only downloads after its button is pressed.
+    ...(p.video ? [{ label: `▶ ${t.video}`, name: `${p.name}: ${t.videoOf}`, video: true, el: <div className="vis shot"><video src={p.video} controls autoPlay muted playsInline aria-label={`${p.name}: ${t.videoOf}`} /></div> }] : []),
+  ]
   return (
     <>
-      {play ? <Vis l={t.vis} p={p} /> : (
-        <div className="vis shot">
-          <img src={p.shot.src} style={p.shot.pos && { objectPosition: p.shot.pos }} width={p.shot.w} height={p.shot.h} loading="lazy" decoding="async" alt={`${p.name}: ${t.shotAlt}`} />
-        </div>
-      )}
-      {playable && (
-        <div className="shot-switch">
-          <button type="button" aria-pressed={!play} onClick={() => setPlay(false)}>{t.screen}</button>
-          <button type="button" aria-pressed={play} onClick={() => setPlay(true)}>{t.tryIt}</button>
+      {views[n].el}
+      {views.length > 1 && (
+        <div className={`shot-switch${views[n].video ? ' on-video' : ''}`}>
+          {views.map((v, i) => (
+            <button key={v.label} type="button" aria-pressed={i === n} aria-label={v.name} data-video={v.video ? p.id : undefined} onClick={() => setN(i)}>{v.label}</button>
+          ))}
         </div>
       )}
     </>
@@ -243,17 +230,11 @@ const visuals = { seatmap: SeatMap, route: RouteMap, cart: MiniCart, mixer: Mixe
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// Tile sizes follow the grid areas in styles.css (a0…a13): wide tiles put the visual
-// beside the text, tall ones above it, small ones skip it.
-const sizes = ['wide', 'wide', 'tall', 'tall', 'wide', 'wide', 'wide', 'tall', 'wide', 'wide', 'tall', 'wide', 'small', 'wide']
-// Projects with a screenshot come first; the one in progress has none yet, so it follows them.
-const NOW_AFTER = 11
-
-// `now` is the project currently in the works: a full-width tile between the numbered ones.
+// The first project spans the row with its visual beside the text; the others put it above.
 function Tile({ p, i, t, lang, now }) {
   const ref = useRef(null)
-  const size = now ? 'wide' : sizes[i] || 'small'
-  const Vis = size === 'small' ? null : visuals[p.vis]
+  const size = now || i === 0 ? 'wide' : 'tall'
+  const Vis = visuals[p.vis]
 
   const onMove = (e) => {
     const r = ref.current.getBoundingClientRect()
@@ -262,7 +243,7 @@ function Tile({ p, i, t, lang, now }) {
   }
 
   return (
-    <article ref={ref} className={`tile tile-${size}${now ? ' tile-now' : ''}`} style={{ gridArea: now ? 'now' : `a${i}` }} onPointerMove={onMove} data-reveal>
+    <article ref={ref} className={`tile tile-${size}${now ? ' tile-now' : ''}`} data-project={p.id || p.name} onPointerMove={onMove} data-reveal>
       {(Vis || p.shot || p.shots) && <div className="tile-vis"><Preview p={p} t={t} Vis={Vis} /></div>}
       <div className="tile-body">
         <div className="tile-meta mono">
@@ -310,18 +291,36 @@ function Tile({ p, i, t, lang, now }) {
   )
 }
 
-export default function Projects({ t, lang }) {
+export default function Projects({ t, lang, role }) {
+  const [all, setAll] = useState(false)
+  const more = useRef(null)
+  const closed = useRef(false)
+  const featured = roles[role].map((id) => t.items.find((p) => p.id === id))
+  const rest = t.items.filter((p) => !featured.includes(p))
+
+  // Closing the list shortens the page by several screens: bring its button back into view.
+  useEffect(() => {
+    if (closed.current) more.current.scrollIntoView({ block: 'center', behavior: 'instant' })
+    closed.current = false
+  }, [all])
+  const toggle = () => { closed.current = all; setAll(!all) }
+
   return (
     <section id="projects" className="section">
       <div className="wrap">
         <SectionHead index={t.index} title={t.title} sub={t.sub} />
         <div className="bento">
-          {t.items.map((p, i) => (
-            <Fragment key={p.name}>
-              <Tile p={p} i={i} t={t} lang={lang} />
-              {i === NOW_AFTER && t.now && <Tile p={t.now} t={t} lang={lang} now />}
-            </Fragment>
-          ))}
+          {featured.map((p, i) => <Tile key={p.id} p={p} i={i} t={t} lang={lang} />)}
+        </div>
+        {/* Always in the HTML, so search engines still see every project. */}
+        <div className="bento bento-rest" id="more-projects" hidden={!all}>
+          {rest.map((p, i) => <Tile key={p.id} p={p} i={featured.length + i} t={t} lang={lang} />)}
+          {t.now && <Tile p={t.now} t={t} lang={lang} now />}
+        </div>
+        <div className="bento-more" ref={more}>
+          <button type="button" className="btn" aria-expanded={all} aria-controls="more-projects" onClick={toggle}>
+            {all ? t.fewer : `${t.all} (${t.items.length + (t.now ? 1 : 0)})`} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
+          </button>
         </div>
       </div>
     </section>

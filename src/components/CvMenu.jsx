@@ -1,14 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { cvs } from '../data.js'
 
-// Split button: the main part downloads the default (Full-Stack) CV, the arrow opens the other versions.
-export default function CvMenu({ t }) {
+// Split button: the main part downloads the CV for the current role (Full-Stack by default), the arrow opens the other versions.
+export default function CvMenu({ t, role }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   const toggleRef = useRef(null)
   const viaKeyboard = useRef(false)
   const menuId = useId()
-  const [main] = cvs
+  const main = cvs.find((cv) => cv.key === role) || cvs[0]
+  const list = [main, ...cvs.filter((cv) => cv !== main)]
 
   // disclosure opened from the keyboard: move focus to the first link
   useEffect(() => {
@@ -35,10 +36,10 @@ export default function CvMenu({ t }) {
       {open && (
         <div className="cv-menu" id={menuId}>
           <p className="cv-menu-head mono">{t.cvPick}</p>
-          {cvs.map((cv) => (
+          {list.map((cv) => (
             <a key={cv.key} href={cv.file} download className="cv-item" onClick={() => setOpen(false)}>
               <span>{cv.label}</span>
-              <span className="mono">{cv.best ? t.cvBest : 'PDF'} ↓</span>
+              <span className="mono">{cv === main ? t.cvBest : 'PDF'} ↓</span>
             </a>
           ))}
         </div>
