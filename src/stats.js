@@ -1,4 +1,4 @@
-// Visitor statistics through Vercel Web Analytics: no cookies, and only the site owner sees them in the
+// Visitor statistics through Vercel Web Analytics and Speed Insights: no cookies, and only the site owner sees them in the
 // Vercel dashboard. Named events need a paid plan, so clicks are sent as page views under /click/...
 // and appear in the same "Pages" list (/click/cv/React_Frontend, /click/project/jobtrack/live).
 const HOST = 'saidmuradkhan.dev'
@@ -27,6 +27,14 @@ export function clickPath(href, project) {
   return `/click/link/${url.hostname.replace(/^www\./, '')}`
 }
 
+function loadScript(src, data) {
+  const script = document.createElement('script')
+  script.src = src
+  script.defer = true
+  Object.assign(script.dataset, data)
+  document.head.append(script)
+}
+
 export function startStats({ role }) {
   if (location.hostname !== HOST || optedOut(location.search)) return
   window.va = window.va || ((...args) => { (window.vaq = window.vaq || []).push(args) })
@@ -35,11 +43,9 @@ export function startStats({ role }) {
   view(page)
   if (role && role !== 'fullstack') view(`/click/role/${role}`)
 
-  const script = document.createElement('script')
-  script.src = '/_vercel/insights/script.js'
-  script.defer = true
-  script.dataset.disableAutoTrack = '1'
-  document.head.append(script)
+  loadScript('/_vercel/insights/script.js', { disableAutoTrack: '1' })
+  // Speed Insights: real loading times, reported per page.
+  loadScript('/_vercel/speed-insights/script.js', { route: page })
 
   // Capture phase: some handlers stop the event before it reaches the document.
   const onClick = (e) => {
