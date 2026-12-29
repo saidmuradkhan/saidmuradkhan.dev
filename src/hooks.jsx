@@ -115,7 +115,7 @@ export function useInView(threshold = 0.4) {
   return [ref, seen]
 }
 
-export function Counter({ to, suffix = '' }) {
+export function Counter({ to, suffix = '', sep = '' }) {
   const [ref, seen] = useInView(0.6)
   const [n, setN] = useState(to) // final value in SSR/initial markup so crawlers see real numbers
   // reset to 0 before the first paint on the client, so the count-up never flashes the final value first
@@ -134,7 +134,7 @@ export function Counter({ to, suffix = '' }) {
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
   }, [seen, to])
-  return <span ref={ref}>{n}{suffix}</span>
+  return <span ref={ref}>{String(n).replace(/\B(?=(\d{3})+$)/g, sep)}{suffix}</span>
 }
 
 const read = (k, fallback) => { try { return localStorage.getItem(k) || fallback } catch { return fallback } }

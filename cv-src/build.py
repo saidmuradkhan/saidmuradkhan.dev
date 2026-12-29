@@ -28,7 +28,7 @@ def assemble(name):
     m = re.match(r'\s*<!--(.*?)-->', src, re.S)
     meta = json.loads(m.group(1))
     body = src[m.end():]
-    header = (HERE / 'partials/header.html').read_text(encoding='utf-8').replace('{{headline}}', meta['headline'])
+    header = (HERE / 'partials/header.html').read_text(encoding='utf-8').replace('{{headline}}', meta['headline']).replace('{{role}}', name)  # the site opens on the matching role
     body = body.replace('{{header}}', header).replace('{{education}}', (HERE / 'partials/education.html').read_text(encoding='utf-8'))
     css = (HERE / 'style.css').read_text(encoding='utf-8')
     html = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{meta["title"]}</title>'

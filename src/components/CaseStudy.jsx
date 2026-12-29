@@ -71,9 +71,13 @@ const Part = ({ title, children }) => (
   </section>
 )
 
-export default function CaseStudy({ lang = 'en' }) {
+// Which part of the home page the back link returns to, and the page's own path.
+const PLACES = { specTaxi: ['work', '/work/spec-taxi'], jobtrack: ['projects', '/work/jobtrack'] }
+
+export default function CaseStudy({ lang = 'en', page = 'specTaxi' }) {
   const t = getContent(lang)
-  const c = t.specTaxi
+  const c = t[page]
+  const [section, path] = PLACES[page]
   const [theme, setTheme] = useTheme()
   const home = localePath(lang, '/')
   useMagnetic()
@@ -85,10 +89,10 @@ export default function CaseStudy({ lang = 'en' }) {
       <Cursor />
       <header className="topbar">
         <a href={home} className="logo" aria-label={`${t.name.first} ${t.name.last}`} data-magnetic>SM<span aria-hidden="true">{'{ }'}</span></a>
-        <TopActions t={t} theme={theme} setTheme={setTheme} path="/work/spec-taxi" />
+        <TopActions t={t} theme={theme} setTheme={setTheme} path={path} />
       </header>
       <main id="main" tabIndex={-1} className="wrap case">
-        <a href={`${home}#work`} className="ulink case-back"><span aria-hidden="true">←</span> {c.back}</a>
+        <a href={`${home}#${section}`} className="ulink case-back"><span aria-hidden="true">←</span> {c.back}</a>
         <h1>{c.title}</h1>
         <p className="case-lead">{c.lead}</p>
         <dl className="case-facts">
@@ -100,13 +104,27 @@ export default function CaseStudy({ lang = 'en' }) {
             {c.changes.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
         </Part>
-        <section className="case-demo">
-          <div>
-            <h2>{c.demoTitle}</h2>
-            <p>{c.demoText}</p>
-          </div>
-          <PatternDemo t={c.demo} lang={lang} />
-        </section>
+        {c.video && (
+          <section className="case-demo">
+            <div>
+              <h2>{c.video.title}</h2>
+              <p>{c.video.text}</p>
+              <p className="case-links">
+                {c.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noreferrer" className="ulink">{label} ↗</a>)}
+              </p>
+            </div>
+            <video className="case-video" src={c.video.src} poster={c.video.poster} width="1280" height="800" controls muted playsInline preload="none" aria-label={`${c.title}: ${c.video.title}`} />
+          </section>
+        )}
+        {c.demo && (
+          <section className="case-demo">
+            <div>
+              <h2>{c.demoTitle}</h2>
+              <p>{c.demoText}</p>
+            </div>
+            <PatternDemo t={c.demo} lang={lang} />
+          </section>
+        )}
         {c.after.map((p) => <Part key={p.title} title={p.title}>{p.text.map((x) => <p key={x}>{x}</p>)}</Part>)}
       </main>
       <footer className="case-foot">

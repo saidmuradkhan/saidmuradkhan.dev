@@ -120,7 +120,7 @@ export default function About({ t, term, go }) {
             <div className="stats">
               {t.stats.map((s) => (
                 <div key={s.label} className="stat">
-                  <strong><Counter to={s.n} suffix={s.s} /></strong>
+                  <strong><Counter to={s.n} suffix={s.s} sep={t.sep} /></strong>
                   <span>{s.label}</span>
                 </div>
               ))}

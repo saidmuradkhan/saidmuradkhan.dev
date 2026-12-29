@@ -14,7 +14,7 @@ export const links = {
 
 // CV versiyaları — birincisi əsasdır (düymənin özü onu yükləyir), qalanları menyudadır.
 export const cvs = [
-  { key: 'fullstack', label: 'Full-Stack', best: true, file: '/cv/Said_Muradkhan_CV_FullStack.pdf' },
+  { key: 'fullstack', label: 'Full-Stack', file: '/cv/Said_Muradkhan_CV_FullStack.pdf' },
   { key: 'react', label: 'React / Front-end', file: '/cv/Said_Muradkhan_CV_React_Frontend.pdf' },
   { key: 'ux', label: 'UI / UX Designer', file: '/cv/Said_Muradkhan_CV_UI_UX_Designer.pdf' },
   { key: 'laravel', label: 'PHP / Laravel', file: '/cv/Said_Muradkhan_CV_PHP_Laravel.pdf' },
@@ -22,6 +22,18 @@ export const cvs = [
   { key: 'go', label: 'Go / Back-end', file: '/cv/Said_Muradkhan_CV_Go_Backend.pdf' },
   { key: 'ml', label: 'ML / Data', file: '/cv/Said_Muradkhan_CV_ML_Data.pdf' },
 ]
+
+// Vakansiyaya uyğun linklər: saidmuradkhan.dev/?role=react — ilk ekrandakı rolu, CV düyməsini və
+// böyük göstərilən beş layihəni dəyişir. Açarlar yuxarıdakı CV-lərlə eynidir, `projects` layihə id-ləridir.
+export const roles = {
+  fullstack: ['spec-taxi', 'campass', 'jobtrack', 'az-job-radar', 'pocketdesk'],
+  react: ['jobtrack', 'campass', 'zenvolt', 'pocketdesk', 'spec-taxi'],
+  ux: ['spec-taxi', 'leops-android', 'campass', 'jobtrack', 'pocketdesk'],
+  laravel: ['spec-taxi', 'leops', 'jobtrack', 'campass', 'az-job-radar'],
+  python: ['jobtrack', 'az-job-radar', 'gpt-from-scratch', 'spec-taxi', 'campass'],
+  go: ['cbar-rates', 'az-job-radar', 'pocketdesk', 'spec-taxi', 'jobtrack'],
+  ml: ['gpt-from-scratch', 'az-job-radar', 'jobtrack', 'spec-taxi', 'cbar-rates'],
+}
 
 export const marquee = [
   'PHP', 'Laravel', 'React', 'JavaScript', 'Python', 'Django', 'FastAPI', 'Go',
@@ -33,9 +45,10 @@ export const skillGroups = [
   { key: 'frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'i18next', 'Vite'] },
   { key: 'design', items: ['Figma', 'Wireframes', 'Prototyping', 'Design systems', 'User interviews', 'User flows', 'Dashboard UI', 'Responsive design', 'Accessibility', 'Print layouts'] },
   { key: 'data', items: ['MySQL', 'PostgreSQL', 'SQL', 'SQLAlchemy', 'Alembic', 'Django ORM'] },
-  { key: 'devops', items: ['Git', 'GitHub', 'GitLab', 'GitHub Actions', 'GitLab CI', 'Docker', 'Vercel', 'pytest', 'Vitest', 'Composer', 'npm'] },
-  { key: 'mobile', items: ['Kotlin', 'Android SDK', 'Unity 6', 'Netcode for GameObjects', 'AI coding tools', 'Vibe coding'] },
-  { key: 'other', items: ['C#', '.NET (WPF)', 'C++', 'Java'] },
+  { key: 'devops', items: ['Git', 'GitHub', 'GitLab', 'GitHub Actions', 'GitLab CI', 'Docker', 'Vercel', 'pytest', 'Vitest', 'Composer', 'npm', 'AI coding tools'] },
+  { key: 'mobile', items: ['Kotlin', 'Android SDK'] },
+  { key: 'games', items: ['Unity 6', 'C#', 'Netcode for GameObjects', 'Steamworks'] },
+  { key: 'other', items: ['.NET (WPF)', 'C++', 'Java'] },
 ]
 
 // Case study səhifəsi: /work/spec-taxi (Azərbaycan dilində: /az/work/spec-taxi)
@@ -50,7 +63,7 @@ const specTaxi = {
     ['Built with', 'Laravel, MySQL, Blade, Tailwind CSS, Alpine.js'],
   ],
   parts: [
-    { title: 'The system', text: ['Spec-Taxi holds the daily work of the fleet: drivers, cars, contracts, payments, inventory and reports. The operations staff keep it open from morning to evening, so one extra click is repeated many times a day.'] },
+    { title: 'The system', text: ['Spec-Taxi holds the daily work of the fleet: drivers, cars, contracts, payments, inventory and reports. The operations staff keep it open from morning to evening, so one extra click is repeated many times a day.', 'More than 50 staff use it every day, and it is the base behind managing over 25,000 active drivers.'] },
     { title: 'I asked before I drew', text: ['I interviewed the operations staff and asked where the old version slowed them down. Their answers became the brief for version 2.'] },
   ],
   changesTitle: 'What changed',
@@ -71,13 +84,49 @@ const specTaxi = {
   after: [
     { title: 'Approval', text: ['I presented the design to management and kept revising it until it was approved.'] },
     { title: 'The build', text: [
-      'I built it with the engineering team and am one of the main contributors, with more than 670 commits. I extended the shared UI kit with reusable form and table patterns, and refactored legacy code along the way.',
+      'I built it with the engineering team and am one of the main contributors. I extended the shared UI kit with reusable form and table patterns, and refactored legacy code along the way.',
       'I also added new modules: inventory with stock reservation, sales, statistics, and a cash register that is reconciled against bank statements.',
       'Data from outside services such as the Bolt API and Wialon GPS arrives through queued jobs and scheduled commands, made safe against retries, overlapping runs and provider downtime.',
     ] },
     { title: 'Now', text: ['I still work on Spec-Taxi: new modules, fixes and improvements for the same people I interviewed at the start.'] },
   ],
   cta: 'Have a system your team struggles with?',
+  ctaButton: 'Write to me',
+}
+
+// Case study səhifəsi: /work/jobtrack
+const jobtrackCase = {
+  back: 'Back to projects',
+  title: 'jobtrack',
+  lead: 'A tracker for job applications that moves them forward by itself, by reading the emails companies send.',
+  facts: [
+    ['Type', 'My own project'],
+    ['My part', 'Design and full-stack development'],
+    ['When', '2026'],
+    ['Built with', 'Django REST Framework, PostgreSQL, React, Cloudflare Workers'],
+  ],
+  parts: [
+    { title: 'The problem', text: ['Applying for jobs in Baku means many sites, and replies that arrive by email in Azerbaijani, English or Russian. A spreadsheet can hold all that, but only if you remember to update it after every email.', 'I wanted a board where vacancies come in with one click and the status changes without me.'] },
+    { title: 'How it fits together', text: ['jobtrack is one of three services I wrote. az-job-radar (Python) collects the vacancies, cbar-rates (Go) gives the official exchange rates, and jobtrack (Django and React) is the part people use.', 'The browser talks only to the jobtrack API. The API calls the other two from the server.'] },
+  ],
+  changesTitle: 'Decisions',
+  changes: [
+    ['A forwarding address instead of mailbox access', 'Each user gets a private address and a Gmail filter sends job emails to it. Nobody has to connect their whole mailbox.'],
+    ['Rules instead of a language model', 'Emails are sorted by plain rules in three languages. They are free to run, give the same answer every time and can be tested with saved emails.'],
+    ['When unsure, ask', 'An offer from an unknown company, or two applications at the same one, waits under "Please check" until the user confirms it.'],
+    ['Keep little', 'Only the sender, the subject and the first 280 characters are stored, never the full email.'],
+  ],
+  after: [
+    { title: 'What was hard', text: [
+      'Matching an email to the right application. Companies sign their emails differently, so "ACME BANK LLC" has to match "Acme Bank", and recruiting services such as Greenhouse write in the company\'s place.',
+      'Emails also arrive in the wrong order. A late "thank you for applying" must not undo an interview, so a status can only move forward.',
+    ] },
+    { title: 'Result', text: ['It is online and works from vacancy to offer. 156 automated tests, 118 on the back end and 38 on the front end, run in CI.'] },
+    { title: 'What I learned', text: ['While taking screenshots I saw that on a phone the table hid the status and the salary. Now every row turns into a card on small screens.'] },
+  ],
+  video: { src: '/video/jobtrack.mp4', poster: '/video/jobtrack.webp', title: 'See it work', text: 'A short recording with sample data: the list, the board, vacancies and email updates.' },
+  links: [['Live demo', 'https://jobs.saidmuradkhan.dev'], ['GitHub', 'https://github.com/saidmuradkhan/jobtrack']],
+  cta: 'Want to talk about how it was built?',
   ctaButton: 'Write to me',
 }
 
@@ -88,12 +137,17 @@ export const content = {
       title: 'Said Muradkhan (Səid Muradxan) — Full-Stack Developer in Baku',
       description: 'Said Muradkhan (Səid Muradxan), full-stack developer in Baku. Web applications and internal systems in Laravel, React and Next.js, services in Python and Go, Android apps with AI coding tools.',
     },
+    jobtrack: {
+      title: 'jobtrack case study — Said Muradkhan',
+      description: 'How I built jobtrack: a job application tracker in Django and React that reads job emails in three languages and works with two other services of mine.',
+    },
     specTaxi: {
       title: 'Spec-Taxi v2 case study — Said Muradkhan',
       description: 'How I redesigned the internal fleet management system at Leops: interviews with the operations staff, a new interface, approval by management and the build.',
     },
   },
   specTaxi,
+  jobtrack: jobtrackCase,
   name: { first: 'Said', last: 'Muradkhan', az: 'Səid Muradxan' },
   nav: { about: 'About', work: 'Experience', projects: 'Projects', skills: 'Skills', education: 'Education', services: 'Services', contact: 'Contact' },
   loading: 'Loading',
@@ -102,9 +156,19 @@ export const content = {
   switchTo: { code: 'AZ', lang: 'az', label: 'Azərbaycan dilinə keç' },
   skip: 'Skip to content',
   hero: {
-    eyebrow: 'Full-Stack Developer · Baku',
-    roles: ['Full-Stack Developer', 'Next.js & TypeScript', 'UI/UX Design', 'Laravel & React', 'Python & Django', 'Go services', 'Mobile apps with AI tools'],
-    lead: 'I build the system a Baku taxi fleet works in all day at Leops, and a site where students find a flat at Campass. I design the screens, then write the front end and the back end behind them.',
+    eyebrow: 'Software engineer · Baku',
+    // İlk ekrandakı sabit rol; ?role= linkində uyğun olanı görünür.
+    role: {
+      fullstack: 'Full-Stack Developer: Laravel, React, Next.js',
+      react: 'Front-End Developer: React, Next.js, TypeScript',
+      ux: 'UI/UX Designer: Figma, interviews, prototypes',
+      laravel: 'Back-End Developer: PHP, Laravel, MySQL',
+      python: 'Back-End Developer: Python, Django, FastAPI',
+      go: 'Back-End Developer: Go, REST APIs, Docker',
+      ml: 'ML & Data: Python, PyTorch, SQL',
+    },
+    roles: ['Internal systems', 'UI/UX design', 'Python & Django', 'Go services', 'Android apps', 'Unity games'],
+    lead: 'At Leops I build the system 50+ staff use every day to manage 25,000+ active drivers, and at Campass a site where students find a flat. I design the screens, then write the front end and the back end behind them.',
     ctaWork: 'See my work',
     ctaCv: 'Download CV',
     cvMenu: 'Choose a CV version',
@@ -116,15 +180,16 @@ export const content = {
   },
   about: {
     index: '01',
+    sep: ',',
     title: 'About',
     big: 'People open the systems I build in the morning and close them <em>in the evening</em>.',
     p1: 'I study Computer Science at Khazar University and work at two companies: full-stack developer at Leops, software engineer at Campass. I am also at Holberton School Azerbaijan on a 100% scholarship. Some days I clean up old code that a company depends on, other days I start a new product from an empty folder.',
-    p2: 'At Leops I use PHP, Laravel, React and MySQL; at Campass Next.js, TypeScript, Fastify and PostgreSQL. My own services are in Python and Go, with tests, and they are online. When a job needs a language I do not write every day, I lean on AI coding tools: that is how I work on the Leops Android app in Kotlin. Before I design anything I talk to the people who will use it.',
+    p2: 'At Leops I use PHP, Laravel, React and MySQL; at Campass Next.js, TypeScript, Fastify and PostgreSQL. My own services are in Python and Go, with tests, and they are online. When a job needs a language I do not write every day, I work with AI coding tools and check the code myself: that is how I work on the Leops Android app in Kotlin. Before I design anything I talk to the people who will use it.',
     stats: [
-      { n: 14, s: '', label: 'projects' },
+      { n: 25000, s: '+', label: 'active drivers managed with Spec-Taxi' },
+      { n: 50, s: '+', label: 'staff using it every day' },
       { n: 4, s: '', label: 'products in production' },
-      { n: 20, s: '+', label: 'technologies' },
-      { n: 4, s: '', label: 'languages' },
+      { n: 14, s: '', label: 'projects' },
     ],
     terminalHint: 'It works: type "help"',
   },
@@ -150,7 +215,8 @@ export const content = {
             points: [
               'Asked the operations staff, who sit in the system all day, where the old version slowed them down.',
               'Designed version 2 from their answers: fewer menus, forms and tables that all work the same way, filters that fold away, search that reacts as you type. Management approved it after a few rounds.',
-              'Building it with the team: 670+ commits so far, with new modules for stock, sales, the cash register and statistics.',
+              'More than 50 staff use it every day, and it is the base behind managing over 25,000 active drivers.',
+              'Building it with the team: new modules for stock, sales, the cash register and statistics.',
               'Added form and table patterns to the shared UI kit and cleaned up the old code I touched.',
             ],
           },
@@ -162,7 +228,7 @@ export const content = {
             date: 'Dec 2026',
             points: [
               'The app drivers use for their balance, withdrawals, campaigns and leasing. A team project in Kotlin.',
-              'Kotlin is not my main language, so I work with AI coding tools: 17 commits in two days.',
+              'Kotlin is not my main language, so I work with AI coding tools and review the code myself.',
               'Withdrawals now show the commission before sending and cannot be sent twice; filters, paging, sign-in, text sizes and forms hidden by the keyboard were fixed too.',
             ],
           },
@@ -255,7 +321,11 @@ export const content = {
   projects: {
     index: '03',
     title: 'Selected projects',
-    sub: 'The first four are company products, live now. The rest are my own, a few of them modelled on real products.',
+    sub: 'Five to start with. Spec-Taxi, Campass and the Leops products are company work; the rest are my own.',
+    all: 'All projects',
+    fewer: 'Show fewer',
+    video: 'Video',
+    videoOf: 'video walkthrough',
     view: 'GitHub',
     live: 'Live demo',
     site: 'Open the site',
@@ -296,6 +366,7 @@ export const content = {
     },
     items: [
       {
+        id: 'leops',
         name: 'leops.az',
         shots: [{ src: '/shots/leops-web.webp', w: 1120, h: 700 }, { src: '/shots/leops-web-2.webp', w: 1120, h: 700 }],
         kind: 'Company website',
@@ -306,28 +377,31 @@ export const content = {
         features: ['Driver sign-up', 'Admin panel', 'In production'],
       },
       {
+        id: 'spec-taxi',
         name: 'Spec-Taxi',
         shots: [{ src: '/shots/spec-taxi.webp', w: 1120, h: 700 }, { src: '/shots/spec-taxi-2.webp', w: 1120, h: 700 }, { src: '/shots/spec-taxi-3.webp', w: 1120, h: 700 }],
         kind: 'Fleet management system',
         year: '2026',
-        desc: 'The system Leops runs its taxi fleet on: drivers, cars, contracts, payments, stock and the cash register. I interviewed the operations staff, designed version 2 and am building it with the team.',
+        desc: 'The system Leops runs its taxi fleet on: drivers, cars, contracts, payments, stock and the cash register. More than 50 staff use it every day to manage over 25,000 active drivers. I interviewed the operations staff, designed version 2 and am building it with the team.',
         stack: ['Laravel', 'MySQL', 'Blade', 'Tailwind CSS', 'Alpine.js', 'Bolt API', 'Wialon GPS'],
         site: 'https://db.spec.taxi',
         page: '/work/spec-taxi',
-        features: ['670+ commits', 'Designed with its users', 'In production'],
+        features: ['50+ daily users', '25,000+ active drivers', 'In production'],
         note: 'Internal system: blurred screens with sample data',
       },
       {
+        id: 'leops-android',
         name: 'Leops for Android',
         shot: { src: '/shots/leops-android.webp', w: 1120, h: 700, pos: '64% 0' },
         kind: 'Mobile app, AI-assisted',
         year: '2026',
-        desc: 'The app Leops drivers use to see their balance, withdraw money and follow campaigns and leasing. It is a team project in Kotlin, which is not my main language, so I work on it with AI coding tools. That way I got through a round of fixes in two days: withdrawals, transaction filters, sign-in, text sizes and forms hidden by the keyboard.',
+        desc: 'The app Leops drivers use to see their balance, withdraw money and follow campaigns and leasing. It is a team project in Kotlin, which is not my main language, so I work on it with AI coding tools and check the code myself. My fixes so far: withdrawals, transaction filters, sign-in, text sizes and forms hidden by the keyboard.',
         stack: ['Kotlin', 'Android SDK', 'Hilt', 'Coroutines', 'Retrofit', 'Firebase', 'AI coding tools'],
         store: 'https://play.google.com/store/apps/details?id=az.spec.taxi',
-        features: ['Vibe coding', 'Kotlin', 'On Google Play'],
+        features: ['Driver balance', 'Withdrawals', 'On Google Play'],
       },
       {
+        id: 'campass',
         name: 'Campass',
         shot: { src: '/shots/campass.webp', w: 1120, h: 700 },
         kind: 'Student housing',
@@ -335,22 +409,28 @@ export const content = {
         desc: 'Students in Baku use it to find a flat or a roommate, and owners rent to them directly. Listings show the full rent and each person\'s share up front. I joined the team in December 2026.',
         stack: ['Next.js', 'TypeScript', 'Fastify', 'PostgreSQL'],
         site: 'https://campass.az',
+        video: '/video/campass.mp4',
         features: ['Verified students', '3 languages', 'In production'],
       },
       {
+        id: 'jobtrack',
         name: 'jobtrack',
         shot: { src: '/shots/jobtrack.webp', w: 1120, h: 718 },
         vis: 'term',
         kind: 'Full-stack app',
         year: '2026',
-        desc: 'Keeps track of job applications. Pick a vacancy collected by az-job-radar, save it and drag it across a board from "applied" to "offer". Forward it a job email in English, Azerbaijani or Russian and the status changes by itself. Salaries are shown in AZN and USD through cbar-rates. 170 tests run in CI.',
+        desc: 'Keeps track of job applications. Pick a vacancy collected by az-job-radar, save it and drag it across a board from "applied" to "offer". Forward it a job email in English, Azerbaijani or Russian and the status changes by itself. Salaries are shown in AZN and USD through cbar-rates. 156 tests run in CI.',
         stack: ['Django', 'Django REST Framework', 'JWT', 'PostgreSQL', 'React', 'pytest', 'Vitest', 'GitHub Actions'],
         url: 'https://github.com/saidmuradkhan/jobtrack',
         live: 'https://jobs.saidmuradkhan.dev',
+        page: '/work/jobtrack',
+        video: '/video/jobtrack.mp4',
+        note: 'The demo opens in one click, no sign-up',
         features: ['Kanban board', 'Email updates', '3 services'],
         terminal: ['# applications', 'Applied     ■ ■ ■ ■', 'Interview   ■ ■', 'Offer       ■'],
       },
       {
+        id: 'iticket',
         name: 'iTicket',
         shot: { src: '/shots/iticket.webp', w: 1120, h: 700 },
         clone: true,
@@ -364,6 +444,7 @@ export const content = {
         features: ['Seat map', 'Payriff payments', 'Google Auth'],
       },
       {
+        id: 'carify',
         name: 'Carify',
         shot: { src: '/shots/carify.webp', w: 1120, h: 700 },
         clone: true,
@@ -377,6 +458,7 @@ export const content = {
         features: ['Cost calculator', 'Live tracking', 'i18n'],
       },
       {
+        id: 'zenvolt',
         name: 'Zenvolt',
         shot: { src: '/shots/zenvolt.webp', w: 1120, h: 700 },
         vis: 'cart',
@@ -389,6 +471,7 @@ export const content = {
         features: ['Persistent cart', 'URL-synced filters', 'Form validation'],
       },
       {
+        id: 'amber-lounge',
         name: 'Amber Lounge',
         shot: { src: '/shots/amber-lounge.webp', w: 1120, h: 700 },
         vis: 'mixer',
@@ -401,6 +484,7 @@ export const content = {
         features: ['Live search', 'Favorites', 'Public API'],
       },
       {
+        id: 'passin',
         name: 'PassIn',
         shot: { src: '/shots/passin.webp', w: 1080, h: 680 },
         vis: 'term',
@@ -415,6 +499,7 @@ export const content = {
         terminal: ['$ Win + ~  →  git', 'GitHub · password copied', '# clipboard clears in 20s', '# key never leaves the C++ core'],
       },
       {
+        id: 'pocketdesk',
         name: 'PocketDesk',
         vis: 'deck',
         kind: 'Desktop + mobile app',
@@ -423,11 +508,14 @@ export const content = {
         stack: ['TypeScript', 'Electron', 'Node.js', 'WebSocket', 'Web Crypto', 'Cloudflare Workers', 'Kotlin', 'Android', 'Vite', 'GitHub Actions'],
         url: 'https://github.com/saidmuradkhan/pocketdesk',
         download: '/pocketdesk',
+        video: '/video/pocketdesk.mp4',
         downloadNote: 'Windows · macOS · Linux · Android · iPhone (web) · free',
         features: ['Phone ⇄ PC', 'E2E encrypted relay', 'AI agent prompts'],
       },
       {
+        id: 'az-job-radar',
         name: 'az-job-radar',
+        shot: { src: '/shots/az-job-radar.webp', w: 1120, h: 700 },
         vis: 'term',
         kind: 'Job market scraper',
         year: '2026',
@@ -435,10 +523,12 @@ export const content = {
         stack: ['Python', 'asyncio', 'httpx', 'BeautifulSoup', 'FastAPI', 'SQLAlchemy', 'SQLite / PostgreSQL', 'GitHub Actions', 'pytest'],
         url: 'https://github.com/saidmuradkhan/az-job-radar',
         live: 'https://radar.saidmuradkhan.dev',
+        video: '/video/az-job-radar.mp4',
         features: ['12 job sites', 'Skill & salary stats', 'Cross-site dedup'],
         terminal: ['$ az-job-radar scrape', '12 sites · 990 vacancies', '683 new · 85 duplicates merged', '# every 3 hours · GitHub Actions'],
       },
       {
+        id: 'cbar-rates',
         name: 'cbar-rates',
         vis: 'term',
         kind: 'Go microservice',
@@ -451,6 +541,7 @@ export const content = {
         terminal: ['$ GET /rates/USD', '{ "value": 1.7, "base": "AZN" }', '$ GET /convert?from=USD&amount=1500', '# 2550 AZN · cached 1h'],
       },
       {
+        id: 'gpt-from-scratch',
         name: 'gpt-from-scratch',
         vis: 'term',
         kind: 'Language model',
@@ -466,7 +557,7 @@ export const content = {
   skills: {
     index: '04',
     title: 'Tools & skills',
-    groups: { backend: 'Backend', frontend: 'Frontend', design: 'UI/UX design', data: 'Databases', devops: 'DevOps & tools', mobile: 'Mobile & games, with AI', other: 'Other languages' },
+    groups: { backend: 'Backend', frontend: 'Frontend', design: 'UI/UX design', data: 'Databases', devops: 'DevOps & tools', mobile: 'Mobile', games: 'Games', other: 'Other languages' },
     langTitle: 'Languages I speak',
     langs: [
       { name: 'Azerbaijani', level: 'Native', v: 100 },
@@ -478,16 +569,20 @@ export const content = {
   edu: {
     index: '05',
     title: 'Education',
+    close: 'Close',
+    full: 'Full size',
     // logo: public/edu-dakı nişan. brand: [qaranlıq tema, işıqlı tema] — hover-də adın rəngi, rəsmi loqolardan götürülüb.
     items: [
       { when: '2024 — Now', what: 'Computer Science', where: 'Khazar University', logo: '/edu/khazar.png', brand: ['#5b8fd9', '#002f6c'], note: 'Bachelor\'s (EQF 6)' },
+      { when: '2026 — Now', what: 'Mechatronics, Robotics, Automation & Artificial Intelligence', where: 'Defence Industry Research & Innovation Center (MSTİM)', logo: '/edu/mstim.png', brand: ['#7fa6e0', '#002d66'], note: 'Bachelor of Engineering · Engineer Training & Defence Industry Ecosystem Development Program' },
+      { when: '2026 — Now', what: 'Full Stack Web Development', where: 'Holberton School Azerbaijan', logo: '/edu/holberton.png', brand: ['#f0304e', '#d0102f'], note: '100% scholarship, chosen from thousands of applicants. Supported by the Innovation and Digital Development Agency, sponsored by PASHA Holding.' },
+      { when: 'Dec 2026', what: 'CCNA: Introduction to Networks', where: 'Nexora Academy · Cisco Networking Academy', logo: '/edu/cisco.svg', brand: ['#049fd9', '#00688f'], note: 'Course completed: network models, Ethernet, IP addressing, subnetting, basic switch and router configuration.',
+        diploma: { src: '/edu/ccna-itn-certificate.webp', w: 1600, h: 1084, alt: 'Cisco Networking Academy certificate for CCNA: Introduction to Networks, Said Muradkhan', open: 'Open the certificate' } },
       { when: '2025 — Now', what: 'Full Stack Web Development', where: 'Div Academy', logo: '/edu/div.png', brand: ['#c8f040', '#557000'], note: 'Grade: 98/100',
         tracks: [
           { name: 'Frontend', when: 'Nov 2025 — Jul 2026', note: 'React, Tailwind CSS. Finished with a diploma.', diploma: { src: '/edu/div-diploma.webp', w: 900, h: 1273, alt: 'Div Academy diploma in Frontend Development, Said Muradkhan', open: 'Open the diploma' } },
           { name: 'Backend', when: 'Ongoing', live: true, note: 'Node.js, Express, REST API design.' },
         ] },
-      { when: '2026 — Now', what: 'Mechatronics, Robotics, Automation & Artificial Intelligence', where: 'Defence Industry Research & Innovation Center (MSTİM)', logo: '/edu/mstim.png', brand: ['#7fa6e0', '#002d66'], note: 'Bachelor of Engineering · Engineer Training & Defence Industry Ecosystem Development Program' },
-      { when: '2026 — Now', what: 'Full Stack Web Development', where: 'Holberton School Azerbaijan', logo: '/edu/holberton.png', brand: ['#f0304e', '#d0102f'], note: '100% scholarship, chosen from thousands of applicants. Supported by the Innovation and Digital Development Agency, sponsored by PASHA Holding.' },
     ],
   },
   services: {
@@ -498,7 +593,8 @@ export const content = {
       { name: 'Web applications', text: 'A site or product from the first screen to the server it runs on. Laravel, Next.js, Django or Go: I pick what your team can live with later.' },
       { name: 'Internal systems and dashboards', text: 'Stock, sales, reports, who may see what: the tools your staff keep open all day. If you already have such a system and it is slow or messy, I can take that over too.' },
       { name: 'UI/UX design', text: 'I talk to the people who will use it, then draw the screens in Figma until they can click through them. Your developers build it, or I do.' },
-      { name: 'Mobile apps and games', text: 'Android apps in Kotlin and games in Unity, made by vibe coding: AI tools write much of the code, I decide how it is put together and check what comes out. Good for a first version you want to hold in your hand soon.' },
+      { name: 'Mobile apps', text: 'Android apps in Kotlin. I work with AI coding tools here: I decide how the app is put together, and I review the code. Good for a first version you want to hold in your hand soon.' },
+      { name: 'Games', text: 'Games in Unity and C#. I am the technical lead on FOURNADO, a co-op game for 1–4 players: architecture, networking, lobbies and voice.' },
     ],
     how: 'How it goes',
     steps: [
@@ -547,8 +643,8 @@ export const content = {
   term: {
     welcome: 'said@portfolio:~$ Welcome! Type "help" to see the commands.',
     help: 'Commands: whoami · skills · projects · contact · hire · clear',
-    whoami: 'Said Muradkhan. Full-stack developer at Leops, software engineer at Campass. Baku. Laravel and React by day, Next.js lately, Kotlin and Unity with AI tools.',
-    skills: 'Figma, UI/UX, PHP, Laravel, JavaScript, React, Python, Django, FastAPI, Go, Node.js, MySQL, PostgreSQL, Docker, Git, Kotlin/Android and Unity (AI-assisted)',
+    whoami: 'Said Muradkhan. Full-stack developer at Leops, software engineer at Campass. Baku. Laravel and React by day, Next.js lately, Kotlin and Unity too.',
+    skills: 'Figma, UI/UX, PHP, Laravel, JavaScript, React, Python, Django, FastAPI, Go, Node.js, MySQL, PostgreSQL, Docker, Git, Kotlin/Android, Unity',
     projects: 'Spec-Taxi · Leops for Android · Assetra · Driver analytics · leops.az · Khazar dormitory page (Figma) · Campass · az-job-radar · cbar-rates · jobtrack · iTicket · Carify · Zenvolt · Amber Lounge · PassIn · PocketDesk · gpt-from-scratch · FOURNADO (co-op game, in progress)',
     contact: 'saidmuradkhan414@gmail.com',
     hire: 'Great choice 😄 Taking you to the contact section...',
