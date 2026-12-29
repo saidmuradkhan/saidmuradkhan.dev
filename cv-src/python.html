@@ -9,17 +9,17 @@
 {{header}}
 
 <h2>Summary</h2>
-<p>Backend developer working with Python: REST APIs with Django REST Framework and FastAPI, PostgreSQL, async data pipelines, pytest and CI on GitHub Actions. Projects include a job tracker with 118 backend tests, an async scraper and analytics API with 98% coverage, and a GPT-style language model from scratch in PyTorch. At Leops I work on production backends in Laravel and MySQL, and at Campass I develop a student housing platform (Node.js / Fastify, PostgreSQL). CS student at Khazar University, 100% scholarship at Holberton School. English B2.</p>
+<p>Backend developer working with Python: REST APIs with Django REST Framework and FastAPI, PostgreSQL, async data pipelines, pytest and CI on GitHub Actions. Projects include a job tracker with 133 backend tests, an async scraper and analytics API with 98% coverage, and a GPT-style language model from scratch in PyTorch. At Leops I work on production backends in Laravel and MySQL, and at Campass I develop a student housing platform (Node.js / Fastify, PostgreSQL). CS student at Khazar University, 100% scholarship at Holberton School. English B2.</p>
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Languages</b>Python, PHP, Go, JavaScript (ES6+), TypeScript, C#, SQL</p>
-  <p><b>Python</b>Django, Django REST Framework, FastAPI, asyncio, httpx, SQLAlchemy, Alembic, BeautifulSoup, Ruff</p>
-  <p><b>Machine learning</b>PyTorch, NumPy, matplotlib, Transformer architecture, BPE tokenization, training and evaluation loops, ablation studies</p>
-  <p><b>Backend</b>REST API design, JWT authentication, webhooks, background jobs, caching, Laravel, Node.js (Express, Fastify)</p>
-  <p><b>Databases</b>PostgreSQL, MySQL, schema design, migrations, indexing and slow-query optimization</p>
-  <p><b>Testing</b>pytest, pytest-django, offline fixtures, coverage gates in CI, PHPUnit, Vitest</p>
-  <p><b>CI/CD and tools</b>Git, GitHub Actions, GitLab CI/CD, Docker, Vercel, Neon Postgres, Linux servers, server deployment</p>
+  <p><b>Languages:</b> Python, PHP, Go, JavaScript (ES6+), TypeScript, C#, SQL</p>
+  <p><b>Python:</b> Django, Django REST Framework, FastAPI, asyncio, httpx, SQLAlchemy, Alembic, BeautifulSoup, Ruff</p>
+  <p><b>Machine learning:</b> PyTorch, NumPy, matplotlib, Transformer architecture, BPE tokenization, training and evaluation loops, ablation studies</p>
+  <p><b>Backend:</b> REST API design, JWT authentication, webhooks, background jobs, caching, Laravel, Node.js (Express, Fastify)</p>
+  <p><b>Databases:</b> PostgreSQL, MySQL, schema design, migrations, indexing and slow-query optimization</p>
+  <p><b>Testing:</b> pytest, pytest-django, offline fixtures, coverage gates in CI, PHPUnit, Vitest</p>
+  <p><b>CI/CD and tools:</b> Git, GitHub Actions, GitLab CI/CD, Docker, Vercel, Neon Postgres, Linux servers, server deployment</p>
 </div>
 
 <h2>Experience</h2>
@@ -57,18 +57,18 @@
 <h2>Projects</h2>
 <p class="note">Built solo unless marked as a team project.</p>
 <div class="row h3"><h3>jobtrack | Job application tracker</h3><span class="date">Sep 2026 - Oct 2026</span></div>
-<p>Full-stack tracker for job applications: browse vacancies from 10 job sites, save them and move each application from "applied" to "offer" on a list or a drag-and-drop board.</p>
+<p>Full-stack tracker for job applications: browse vacancies from 12 job sites, save them and move each application from "applied" to "offer" on a list or a drag-and-drop board.</p>
 <ul>
   <li>Django REST Framework API with JWT refresh tokens, per-user data isolation, filtering, search and ordering.</li>
   <li>Email-driven status updates: a webhook (Cloudflare Email Routing) classifies forwarded emails in English, Azerbaijani and Russian and moves the matching application forward.</li>
-  <li>118 pytest-django and 38 Vitest tests run in GitHub Actions. PostgreSQL on Neon with automated migrations.</li>
+  <li>133 pytest-django and 37 Vitest tests run in GitHub Actions. PostgreSQL on Neon with automated migrations.</li>
 </ul>
 <p class="tech">Python, Django, Django REST Framework, JWT, PostgreSQL, React (Vite), pytest, Vitest, GitHub Actions, Vercel | <a href="https://github.com/saidmuradkhan/jobtrack">github.com/saidmuradkhan/jobtrack</a> | <a href="https://jobs.saidmuradkhan.dev/">jobs.saidmuradkhan.dev</a></p>
 
 <div class="row h3"><h3>az-job-radar | Job vacancy scraper and analytics API</h3><span class="date">Oct 2026</span></div>
-<p>Async scraper and data pipeline that collects vacancies from 10 Azerbaijani job sites every 3 hours, analyses each ad and serves the results through a FastAPI REST API and a dashboard.</p>
+<p>Async scraper and data pipeline that collects vacancies from 12 Azerbaijani job sites every 3 hours, analyses each ad and serves the results through a FastAPI REST API and a dashboard.</p>
 <ul>
-  <li>Scrapers read all ten sites concurrently with asyncio and httpx, respecting robots.txt and 1 request/second per site.</li>
+  <li>Scrapers read all twelve sites concurrently with asyncio and httpx, respecting robots.txt and 1 request/second per site.</li>
   <li>The pipeline cleans titles, strips emails and phone numbers from the stored text and extracts category, skills, languages, experience, seniority and work mode from each ad.</li>
   <li>The same ad posted on several sites is grouped by normalised company names and title similarity. One scheduled run read 926 vacancies and found 268 cross-site duplicates.</li>
   <li>A scheduled GitHub Actions job writes to PostgreSQL (SQLAlchemy, Alembic) and the FastAPI app only reads, with a <span class="nowrap">5-minute</span> cache. Offline tests against saved pages: 98% coverage.</li>

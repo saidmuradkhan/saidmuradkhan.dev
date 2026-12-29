@@ -5,7 +5,7 @@
 
 Needs Google Chrome (or set CHROME to another Chromium-based browser) and `pip install pypdf`.
 Each source file starts with a JSON comment holding its output name and PDF metadata.
-Every CV must come out at exactly two A4 pages; the build stops if one does not.
+Every CV must come out at exactly two A4 pages, or at the "pages" its JSON asks for; the build stops if one does not.
 """
 import datetime, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
@@ -45,8 +45,9 @@ def build(name, tmp):
                     f'--print-to-pdf={raw}', page.as_uri()], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
     reader = PdfReader(raw)
-    if len(reader.pages) != PAGES:
-        raise SystemExit(f'{name}: {len(reader.pages)} pages, expected {PAGES}; nothing written for it')
+    pages = meta.get('pages', PAGES)  # a CV may ask for its own page count
+    if len(reader.pages) != pages:
+        raise SystemExit(f'{name}: {len(reader.pages)} pages, expected {pages}; nothing written for it')
     writer = PdfWriter(clone_from=reader)
     now = datetime.datetime.now().strftime("D:%Y%m%d%H%M%S+04'00'")
     writer.metadata = None

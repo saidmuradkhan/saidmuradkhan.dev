@@ -12,12 +12,12 @@
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Languages</b>Python, SQL, TypeScript / JavaScript, Go, PHP, C#</p>
-  <p><b>Machine learning</b>PyTorch, Transformer architecture, BPE tokenization, AdamW, warmup and cosine LR schedules, dropout and weight decay, baselines, ablation studies, train / validation splits, checkpointing</p>
-  <p><b>Data</b>NumPy, pandas, matplotlib, data collection with asyncio and httpx, BeautifulSoup, text normalization, rule-based NLP for Azerbaijani, English and Russian, fuzzy matching and deduplication</p>
-  <p><b>Databases</b>PostgreSQL, MySQL, SQLAlchemy, Alembic, schema design, indexing and query optimization</p>
-  <p><b>Engineering</b>FastAPI, Django REST Framework, REST APIs, pytest, Git, GitHub Actions, Docker, Linux servers</p>
-  <p><b>AI tooling</b>Model Context Protocol (MCP) servers for Claude, LLM-assisted development</p>
+  <p><b>Languages:</b> Python, SQL, TypeScript / JavaScript, Go, PHP, C#</p>
+  <p><b>Machine learning:</b> PyTorch, Transformer architecture, BPE tokenization, AdamW, warmup and cosine LR schedules, dropout and weight decay, baselines, ablation studies, train / validation splits, checkpointing</p>
+  <p><b>Data:</b> NumPy, pandas, matplotlib, data collection with asyncio and httpx, BeautifulSoup, text normalization, rule-based NLP for Azerbaijani, English and Russian, fuzzy matching and deduplication</p>
+  <p><b>Databases:</b> PostgreSQL, MySQL, SQLAlchemy, Alembic, schema design, indexing and query optimization</p>
+  <p><b>Engineering:</b> FastAPI, Django REST Framework, REST APIs, pytest, Git, GitHub Actions, Docker, Linux servers</p>
+  <p><b>AI tooling:</b> Model Context Protocol (MCP) servers for Claude, LLM-assisted development</p>
 </div>
 
 <h2>Education</h2>
@@ -45,9 +45,9 @@
 <p class="tech">Python, PyTorch, NumPy, matplotlib, pytest</p>
 
 <div class="row h3"><h3>az-job-radar | Data pipeline and analytics for the Azerbaijani job market</h3><span class="date">Oct 2026</span></div>
-<p>Collects vacancies from 10 Azerbaijani job sites every 3 hours, turns each ad into structured data and serves the results through a FastAPI REST API and a dashboard.</p>
+<p>Collects vacancies from 12 Azerbaijani job sites every 3 hours, turns each ad into structured data and serves the results through a FastAPI REST API and a dashboard.</p>
 <ul>
-  <li>Async scrapers read all ten sites concurrently with asyncio and httpx, respecting robots.txt and 1 request/second per site.</li>
+  <li>Async scrapers read all twelve sites concurrently with asyncio and httpx, respecting robots.txt and 1 request/second per site.</li>
   <li>Cleaning and feature extraction: titles are normalised, emails and phone numbers are removed, and each ad gets a category, skills, languages, experience, seniority and work mode from rules written for Azerbaijani, English and Russian text.</li>
   <li>Entity resolution across sites: company names are normalised and titles compared with word overlap (Jaccard) and sequence similarity, with tuned thresholds and checks for branch towns and dates. One run read 926 vacancies and found 268 cross-site duplicates.</li>
   <li>Scheduled GitHub Actions job writes to PostgreSQL (SQLAlchemy, Alembic). Tests run offline against saved pages, with 98% coverage.</li>
@@ -59,7 +59,7 @@
 <p class="tech">JavaScript (Node.js), MCP, Wialon API | <a href="https://github.com/saidmuradkhan/wialon-mcp">github.com/saidmuradkhan/wialon-mcp</a></p>
 
 <div class="row h3"><h3>jobtrack | Job application tracker with email classification</h3><span class="date">Sep 2026 - Oct 2026</span></div>
-<p>Django REST and React app built on az-job-radar data. Forwarded emails are classified in English, Azerbaijani and Russian (applied, interview, offer, rejected) and the matching application moves forward. Unclear emails wait for the user's confirmation. 118 backend tests in CI.</p>
+<p>Django REST and React app built on az-job-radar data. Forwarded emails are classified in English, Azerbaijani and Russian (applied, interview, offer, rejected) and the matching application moves forward. Unclear emails wait for the user's confirmation. 133 backend tests in CI.</p>
 <p class="tech">Python, Django REST Framework, PostgreSQL, React | <a href="https://github.com/saidmuradkhan/jobtrack">github.com/saidmuradkhan/jobtrack</a></p>
 
 <h2>Experience</h2>
