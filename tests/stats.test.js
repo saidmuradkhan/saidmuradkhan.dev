@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { clickPath } from '../src/stats.js'
+import { clickPath, startStats } from '../src/stats.js'
 import { cvs, getContent, roles } from '../src/data.js'
 
 test('names clicks on CVs, projects and contacts', () => {
@@ -36,4 +36,23 @@ test('every CV links to its own version of the site', () => {
     assert.ok(meta.file.endsWith('.pdf'))
   }
   assert.match(readFileSync(new URL('../cv-src/partials/header.html', import.meta.url), 'utf8'), /\?role=\{\{role\}\}/)
+})
+
+test('loads both Vercel scripts on the live site only, and not after ?stats=off', () => {
+  const load = (hostname, search = '') => {
+    const added = []
+    const saved = new Map()
+    globalThis.location = { hostname, search, pathname: '/az' }
+    globalThis.localStorage = { getItem: (k) => saved.get(k) ?? null, setItem: (k, v) => saved.set(k, v), removeItem: (k) => saved.delete(k) }
+    globalThis.window = {}
+    globalThis.document = { createElement: () => ({ dataset: {} }), head: { append: (el) => added.push(el) }, addEventListener() {} }
+    try { startStats({}) } finally { for (const k of ['location', 'localStorage', 'window', 'document']) delete globalThis[k] }
+    return added.map((el) => [el.src, { ...el.dataset }])
+  }
+  assert.deepEqual(load('saidmuradkhan.dev'), [
+    ['/_vercel/insights/script.js', { disableAutoTrack: '1' }],
+    ['/_vercel/speed-insights/script.js', { route: '/az' }],
+  ])
+  assert.deepEqual(load('localhost'), [])
+  assert.deepEqual(load('saidmuradkhan.dev', '?stats=off'), [])
 })
