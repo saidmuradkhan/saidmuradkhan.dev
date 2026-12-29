@@ -206,7 +206,8 @@ export const az = {
       {
         company: 'Xəzər Universiteti',
         badge: 'X',
-        role: 'UI/UX dizayn işləri',
+        role: 'Kiçik dizayn işi',
+        note: 'Burada oxuyarkən gördüyüm kiçik dizayn işidir. Universitetdə işləməmişəm.',
         place: 'Bakı · Figma',
         items: [
           {
