@@ -14,13 +14,17 @@ export default function Work({ t, lang }) {
         <div className="work-grid">
           <div className="work-side">
           {t.jobs.map((job, j) => (
-            <aside key={job.company} className={`work-company${j ? ' work-company-sm' : ''}`} data-reveal>
-              <div className="company-badge">{job.badge}</div>
+            <aside key={job.company} className={`work-company${j ? ' work-company-sm' : ''}${job.note ? ' work-company-note' : ''}`} data-reveal>
+              {job.logo
+                ? <div className="company-badge has-logo"><img src={job.logo.src} alt="" width={job.logo.w} height={job.logo.h} /></div>
+                : <div className="company-badge">{job.badge}</div>}
               <div className="company-info">
                 <h3>{job.company}</h3>
                 <p className="role">{job.role}</p>
-                <p className="mono muted">{job.period}{job.type && ` · ${job.type}`}</p>
-                <p className="mono muted">{job.place}</p>
+                {job.note ? <p className="muted">{job.note}</p> : <>
+                  <p className="mono muted">{job.period}{job.type && ` · ${job.type}`}</p>
+                  <p className="mono muted">{job.place}</p>
+                </>}
                 {!j && <span className="now-pill mono"><i /> {t.now}</span>}
               </div>
             </aside>

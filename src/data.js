@@ -202,6 +202,7 @@ export const content = {
       {
         company: 'Leops',
         badge: 'L',
+        logo: { src: '/logos/leops.svg', w: 599, h: 240 },
         role: 'Full Stack Developer',
         period: 'Jan 2026 — Present',
         place: 'Baku · On-site',
@@ -266,6 +267,7 @@ export const content = {
       {
         company: 'Campass',
         badge: 'C',
+        logo: { src: '/logos/campass.webp', w: 192, h: 192 },
         role: 'Software Engineer',
         period: 'Dec 2026 — Present',
         place: 'Baku · Remote',
@@ -285,7 +287,10 @@ export const content = {
       {
         company: 'Khazar University',
         badge: 'K',
-        role: 'UI/UX design work',
+        logo: { src: '/edu/khazar.png', w: 128, h: 128 },
+        role: 'Small design project',
+        // Not a job: shown as a quieter card with this note instead of dates and a place.
+        note: 'A small design project from my time as a student here. I was not employed by the university.',
         period: '2026',
         place: 'Baku · Figma',
         items: [

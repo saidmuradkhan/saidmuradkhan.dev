@@ -316,6 +316,9 @@ html.cursor-out .cursor-dot, html.cursor-out .cursor-ring { opacity: 0; }
 .work-side { position: sticky; top: 100px; display: grid; gap: 12px; }
 .work-company { padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: var(--bg-2); }
 .company-badge { width: 64px; height: 64px; border-radius: 18px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 32px; margin-bottom: 22px; transform: rotate(-6deg); transition: transform 0.5s var(--ease); }
+/* Company logos keep their own colours, so the tile is white in both themes. */
+.work-company .company-badge.has-logo { background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.company-badge.has-logo img { width: 80%; height: auto; }
 @media (hover: hover) { .work-company:hover .company-badge { transform: rotate(6deg) scale(1.05); } }
 .work-company h3 { font-size: 40px; margin-bottom: 6px; }
 .work-company .role { font-weight: 600; margin-bottom: 14px; }
@@ -331,9 +334,13 @@ html.cursor-out .cursor-dot, html.cursor-out .cursor-ring { opacity: 0; }
 @media (hover: hover) { .work-also:hover .arr { transform: rotate(45deg); color: var(--accent); } }
 .work-company-sm { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; padding: 20px 22px; }
 .work-company-sm .company-badge { width: 48px; height: 48px; border-radius: 14px; font-size: 22px; margin: 2px 0 0; background: var(--bg-3); color: var(--fg); }
-@media (hover: hover) { .work-company-sm:hover .company-badge { background: var(--accent); color: var(--accent-ink); } }
+@media (hover: hover) { .work-company-sm:hover .company-badge:not(.has-logo) { background: var(--accent); color: var(--accent-ink); } }
 .work-company-sm h3 { font-size: 26px; margin-bottom: 4px; }
 .work-company-sm .role { margin-bottom: 8px; }
+.work-company-note { background: none; border-style: dashed; }
+.work-company-note h3 { font-size: 20px; }
+.work-company-note .company-info p { font-size: 14px; }
+.work-company-note .role { margin-bottom: 4px; }
 .work-group + .work-group { margin-top: 44px; }
 .work-group-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); text-transform: none; }
 .work-group-head span:first-child { color: var(--accent); }
