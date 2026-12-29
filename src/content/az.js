@@ -82,7 +82,7 @@ export const az = {
         'Məktubu düzgün müraciətlə uyğunlaşdırmaq. Şirkətlər məktubu fərqli imzalayır: "ACME BANK LLC" ilə "Acme Bank" eyni sayılmalıdır, Greenhouse kimi servislər isə şirkətin yerinə yazır.',
         'Məktublar qarışıq ardıcıllıqla da gəlir. Gecikmiş "müraciətiniz üçün təşəkkürlər" məktubu müsahibəni ləğv etməməlidir, ona görə status yalnız irəli gedir.',
       ] },
-      { title: 'Nəticə', text: ['Onlayndır və vakansiyadan təklifə qədər bütün yolu əhatə edir. CI-da 156 avtomatik test işləyir: 118-i backend, 38-i frontend üçün.'] },
+      { title: 'Nəticə', text: ['Onlayndır və vakansiyadan təklifə qədər bütün yolu əhatə edir. CI-da 170 avtomatik test işləyir: 133-ü backend, 37-si frontend üçün.'] },
       { title: 'Nə öyrəndim', text: ['Ekran şəkli çəkəndə gördüm ki, telefonda cədvəl statusu və maaşı gizlədir. İndi kiçik ekranda hər sətir karta çevrilir.'] },
     ],
     video: { title: 'Necə işləyir', text: 'Nümunə məlumatlarla qısa video: siyahı, lövhə, vakansiyalar və e-poçt yenilənmələri.' },
@@ -299,7 +299,7 @@ export const az = {
       },
       {
         kind: 'Full-stack tətbiq',
-        desc: 'İş müraciətlərini izləmək üçündür. az-job-radar-ın yığdığı vakansiyanı saxlayırsınız və lövhədə "müraciət edildi"dən "təklif"ə qədər çəkirsiniz. İşlə bağlı məktubu ingilis, Azərbaycan və ya rus dilində ona yönləndirəndə status özü dəyişir. Maaşlar cbar-rates vasitəsilə AZN və USD ilə görünür. CI-da 156 test işləyir.',
+        desc: 'İş müraciətlərini izləmək üçündür. az-job-radar-ın yığdığı vakansiyanı saxlayırsınız və lövhədə "müraciət edildi"dən "təklif"ə qədər çəkirsiniz. İşlə bağlı məktubu ingilis, Azərbaycan və ya rus dilində ona yönləndirəndə status özü dəyişir. Maaşlar cbar-rates vasitəsilə AZN və USD ilə görünür. CI-da 170 test işləyir.',
         features: ['Kanban lövhəsi', 'E-poçtla yenilənmə', '3 servis'],
         note: 'Demo bir kliklə açılır, qeydiyyat lazım deyil',
       },
