@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /sifaris/
+
+Sitemap: https://elshan.az/sitemap.xml
