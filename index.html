@@ -9,16 +9,15 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="l3_mUrk9alepjFHuD-ywNVyfdcawUcn4eHHVRx3EABY" />
     <meta name="msvalidate.01" content="988FA3625EB0F03CCC351824AE949919" />
-    <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f2eee7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1c1b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
     <link rel="canonical" href="%VITE_SITE_URL%/" />
-    <!--alternates-->
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Said Muradkhan" />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:title" content="Said Muradkhan — Full-Stack Developer" />
-    <meta property="og:description" content="Laravel · React · Next.js · Python · Go. Web applications, internal systems and mobile apps." />
-    <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg?v=2" />
+    <meta property="og:description" content="Laravel, React, Next.js, Python, Go. Web applications, internal systems and mobile apps." />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg?v=4" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Said Muradkhan — Full-Stack Developer portfolio" />
@@ -27,8 +26,8 @@
     <meta property="profile:last_name" content="Muradkhan" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Said Muradkhan — Full-Stack Developer" />
-    <meta name="twitter:description" content="Laravel · React · Next.js · Python · Go. Web applications, internal systems and mobile apps." />
-    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg?v=2" />
+    <meta name="twitter:description" content="Laravel, React, Next.js, Python, Go. Web applications, internal systems and mobile apps." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg?v=4" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json">
       {
@@ -42,7 +41,7 @@
             "familyName": "Muradkhan",
             "alternateName": ["Səid Muradxan", "Said Muradxan", "Seid Muradxan"],
             "url": "%VITE_SITE_URL%/",
-            "image": "%VITE_SITE_URL%/og-image.jpg?v=2",
+            "image": "%VITE_SITE_URL%/og-image.jpg?v=4",
             "jobTitle": "Full-Stack Developer",
             "worksFor": [{ "@type": "Organization", "name": "Leops" }, { "@type": "Organization", "name": "Campass" }],
             "alumniOf": [
@@ -71,41 +70,16 @@
         ]
       }
     </script>
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/commissioner-latin.woff2" crossorigin />
     <link rel="preload" as="image" href="/said-portrait.webp" fetchpriority="high" />
     <script src="/theme.js"></script>
     <style>
-      html, body { margin: 0; background: #0a0a0b; }
-      .boot { position: fixed; inset: 0; background: #1fce75; }
-      :root[data-theme='light'] .boot { background: #087f45; }
-      :root[data-theme='light'] .pre-mark { color: #fff; }
-      .pre-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 0.18em; color: #0a0a0b; font: 500 clamp(44px, 9vw, 110px)/1 'JetBrains Mono', ui-monospace, monospace; pointer-events: none; }
-      .pre-mark b { font-weight: 500; animation: pre-brace 1.2s ease-in-out infinite; }
-      .pre-mark b:first-child { --dir: -1; }
-      .pre-mark b:last-child { --dir: 1; }
-      .pre-mark i { width: 0.14em; height: 0.14em; border-radius: 50%; background: currentColor; animation: pre-dot 1.2s ease-in-out infinite; }
-      .pre-mark i:nth-of-type(2) { animation-delay: 0.15s; }
-      .pre-mark i:nth-of-type(3) { animation-delay: 0.3s; }
-      @keyframes pre-dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-0.28em); opacity: 1; } }
-      @keyframes pre-brace { 50% { transform: translateX(calc(var(--dir) * 0.12em)); } }
-      @media (prefers-reduced-motion: reduce) { .pre-mark b, .pre-mark i { animation: none; opacity: 1; } }
-      .boot-msg { position: absolute; left: 0; right: 0; bottom: 12vh; padding: 0 16px; text-align: center; color: #0a0a0b; font: 500 15px/1.6 Inter, system-ui, sans-serif; opacity: 0; visibility: hidden; animation: boot-show 0.6s ease 5s forwards; }
-      .boot-msg a { display: inline-block; margin-top: 14px; padding: 12px 26px; border-radius: 999px; background: #0a0a0b; color: #f3efe8; text-decoration: none; font-weight: 500; }
-      .boot-msg.now { animation-delay: 0s; }
-      :root[data-theme='light'] .boot-msg { color: #fff; }
-      @keyframes boot-show { to { opacity: 1; visibility: visible; } }
+      html, body { margin: 0; background: #1c1c1b; }
+      :root[data-theme='light'], :root[data-theme='light'] body { background: #fbfbfa; }
     </style>
   </head>
   <body>
-    <div id="root">
-      <div class="boot">
-        <div class="pre-mark" aria-hidden="true"><b>{</b><i></i><i></i><i></i><b>}</b></div>
-        <p class="boot-msg" role="status" data-nosnippet>This is taking longer than usual — check your connection.<br /><a href="/">Reload the page</a></p>
-        <noscript><p class="boot-msg now" data-nosnippet>This site needs JavaScript to run. Please enable it and reload.</p></noscript>
-      </div>
-      <!--app-html-->
-    </div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

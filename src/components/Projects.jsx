@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { localePath, roles } from '../data.js'
+import { Fragment, useEffect, useState } from 'react'
+import { roles } from '../data.js'
 import SectionHead from './SectionHead.jsx'
 
 // Mini, playable seat map — a nod to the iTicket clone.
@@ -12,7 +12,7 @@ function SeatMap({ l }) {
   }
   return (
     <div className="vis seatmap" role="presentation" onClick={(e) => e.stopPropagation()}>
-      <div className="stage mono">{l.stage}</div>
+      <div className="stage">{l.stage}</div>
       <div className="seats">
         {Array.from({ length: 40 }, (_, i) => (
           <button
@@ -20,11 +20,11 @@ function SeatMap({ l }) {
             className={`seat ${taken.has(i) ? 'taken' : ''} ${sel.has(i) ? 'sel' : ''}`}
             onClick={() => toggle(i)}
             aria-label={`${l.seat} ${i + 1}`}
-            data-cursor={taken.has(i) ? '✕' : sel.has(i) ? '−' : '+'}
+           
           />
         ))}
       </div>
-      <div className="seat-sum mono">
+      <div className="seat-sum">
         <span>{sel.size} × 25 ₼</span>
         <strong>{sel.size * 25} ₼</strong>
       </div>
@@ -50,7 +50,7 @@ function RouteMap({ l }) {
         <text x="180" y="96" className="route-label">Poti</text>
         <text x="278" y="26" className="route-label">{l.baku}</text>
       </svg>
-      <label className="calc mono">
+      <label className="calc">
         <span>{l.car} ${price.toLocaleString('en-US')}</span>
         <input type="range" min="5000" max="60000" step="500" value={price} onChange={(e) => setPrice(+e.target.value)}
           style={{ '--fill': `${((price - 5000) / 55000) * 100}%` }} aria-label={l.car} />
@@ -76,16 +76,16 @@ function MiniCart({ l }) {
         {items.map((it, i) => (
           <li key={it.name} className={qty[i] ? '' : 'off'}>
             <span>{it.name}</span>
-            <span className="qty mono">
-              <button onClick={() => change(i, -1)} aria-label={`${l.less} ${it.name}`} data-cursor="−">−</button>
+            <span className="qty">
+              <button onClick={() => change(i, -1)} aria-label={`${l.less} ${it.name}`}>−</button>
               <b>{qty[i]}</b>
-              <button onClick={() => change(i, 1)} aria-label={`${l.more} ${it.name}`} data-cursor="+">+</button>
+              <button onClick={() => change(i, 1)} aria-label={`${l.more} ${it.name}`}>+</button>
             </span>
-            <span className="mono">{it.price * qty[i]} ₼</span>
+            <span className="num">{it.price * qty[i]} ₼</span>
           </li>
         ))}
       </ul>
-      <div className="cart-foot mono">
+      <div className="cart-foot">
         <div className="bar"><i style={{ width: `${Math.min(100, (total / goal) * 100)}%` }} /></div>
         <span>{total >= goal ? l.freeShip : `${goal - total} ₼ ${l.toFree}`}</span>
         <strong>{total} ₼</strong>
@@ -109,12 +109,12 @@ function Mixer({ l }) {
       <div className="mix-side">
         <div className="chips">
           {ings.map((g, i) => (
-            <button key={g.name} className={on.has(i) ? 'on' : ''} onClick={() => toggle(i)} aria-pressed={on.has(i)} data-cursor={on.has(i) ? '−' : '+'}>
+            <button key={g.name} className={on.has(i) ? 'on' : ''} onClick={() => toggle(i)} aria-pressed={on.has(i)}>
               {g.name}
             </button>
           ))}
         </div>
-        <span className="mono">{on.size === ings.length ? `Mojito ✓` : `${on.size}/${ings.length} ${l.ingredients}`}</span>
+        <span className="num">{on.size === ings.length ? `Mojito ✓` : `${on.size}/${ings.length} ${l.ingredients}`}</span>
       </div>
     </div>
   )
@@ -134,13 +134,13 @@ function Deck({ l }) {
       <div className="deck-phone">
         <div className="deck-keys">
           {keys.map((b, i) => (
-            <button key={b.k} className={on === i ? 'on' : ''} onClick={() => press(i)} aria-label={b.out} data-cursor="↗">
+            <button key={b.k} className={on === i ? 'on' : ''} onClick={() => press(i)} aria-label={b.out}>
               {b.k}
             </button>
           ))}
         </div>
       </div>
-      <div className="deck-pc mono">
+      <div className="deck-pc">
         <p className="deck-out" aria-live="polite">{on === null ? l.deckHint : `PC ✓ ${keys[on].out}`}</p>
         <div className="deck-cpu"><span>CPU</span><div className="bar"><i style={{ width: `${cpu}%` }} /></div><b>{cpu}%</b></div>
         <p className="deck-note">{l.deckNote}</p>
@@ -159,11 +159,11 @@ function Squad({ l }) {
   const clones = 4 - players
   return (
     <div className="vis squad" role="presentation" onClick={(e) => e.stopPropagation()}>
-      <div className="squad-top mono">
+      <div className="squad-top">
         <span>{l.players}</span>
         <div className="squad-count">
           {[1, 2, 3, 4].map((n) => (
-            <button key={n} className={n === players ? 'on' : ''} onClick={() => setPlayers(n)} aria-pressed={n === players} data-cursor={n}>
+            <button key={n} className={n === players ? 'on' : ''} onClick={() => setPlayers(n)} aria-pressed={n === players}>
               {n}
             </button>
           ))}
@@ -172,14 +172,14 @@ function Squad({ l }) {
       <div className="squad-row">
         {bodies.map((b, i) => (
           <button key={b.k} className={`sq-body${i < players ? '' : ' statue'}${sel === i ? ' sel' : ''}`} onClick={() => setSel(i)}
-            aria-label={`${b.k}: ${b.a}`} aria-pressed={sel === i} data-cursor="?" style={{ '--w': `${b.w}px`, '--h': `${b.h}px` }}>
+            aria-label={`${b.k}: ${b.a}`} aria-pressed={sel === i} style={{ '--w': `${b.w}px`, '--h': `${b.h}px` }}>
             <i className="head" /><i className="torso" />
-            <span className="mono">{b.k}</span>
+            <span className="num">{b.k}</span>
           </button>
         ))}
       </div>
-      <div className="squad-foot mono" aria-live="polite">
-        <span>{players} {players === 1 ? l.player : l.playersN} · {clones} {l.clones}</span>
+      <div className="squad-foot" aria-live="polite">
+        <span>{players} {players === 1 ? l.player : l.playersN}, {clones} {l.clones}</span>
         <p>{bodies[sel].k}: {bodies[sel].a}</p>
       </div>
     </div>
@@ -189,7 +189,6 @@ function Squad({ l }) {
 function Terminal({ p }) {
   return (
     <div className="vis term" aria-hidden="true">
-      <div className="vis-bar mono"><i /><i /><i /><span>~/{p.name}</span></div>
       {p.terminal.map((line, i) => (
         <p key={i} className={line.startsWith('$') ? 'cmd' : line.startsWith('#') ? 'note' : ''}>{line}</p>
       ))}
@@ -210,11 +209,11 @@ function Preview({ p, t, Vis }) {
     })),
     ...(Vis && (!shots.length || p.vis !== 'term') ? [{ label: t.tryIt, el: <Vis l={t.vis} p={p} /> }] : []),
     // The video only downloads after its button is pressed.
-    ...(p.video ? [{ label: `▶ ${t.video}`, name: `${p.name}: ${t.videoOf}`, video: true, el: <div className="vis shot"><video src={p.video} controls autoPlay muted playsInline aria-label={`${p.name}: ${t.videoOf}`} /></div> }] : []),
+    ...(p.video ? [{ label: t.video, name: `${p.name}: ${t.videoOf}`, video: true, el: <div className="vis shot"><video src={p.video} controls autoPlay muted playsInline aria-label={`${p.name}: ${t.videoOf}`} /></div> }] : []),
   ]
   return (
     <>
-      {views[n].el}
+      <Fragment key={n}>{views[n].el}</Fragment>
       {views.length > 1 && (
         <div className={`shot-switch${views[n].video ? ' on-video' : ''}`}>
           {views.map((v, i) => (
@@ -228,101 +227,84 @@ function Preview({ p, t, Vis }) {
 
 const visuals = { seatmap: SeatMap, route: RouteMap, cart: MiniCart, mixer: Mixer, term: Terminal, deck: Deck, squad: Squad }
 
-const pad = (n) => String(n).padStart(2, '0')
+// The colour behind each project, taken from the product itself.
+const TONES = {
+  'spec-taxi': '#d9532f', leops: '#d9532f', 'leops-android': '#d9532f', campass: '#14765f', jobtrack: '#3563c9',
+  'az-job-radar': '#2b7fae', pocketdesk: '#5a4db0', zenvolt: '#3d6b8f', 'cbar-rates': '#2c6e7a', 'gpt-from-scratch': '#7a4a78',
+}
 
-// The first project spans the row with its visual beside the text; the others put it above.
-function Tile({ p, i, t, lang, now }) {
-  const ref = useRef(null)
-  const size = now || i === 0 ? 'wide' : 'tall'
-  const Vis = visuals[p.vis]
-
-  const onMove = (e) => {
-    const r = ref.current.getBoundingClientRect()
-    ref.current.style.setProperty('--mx', `${e.clientX - r.left}px`)
-    ref.current.style.setProperty('--my', `${e.clientY - r.top}px`)
-  }
-
+function Links({ p, t }) {
+  const out = (href, label) => <a href={href} target="_blank" rel="noreferrer" className="ulink">{label}</a>
   return (
-    <article ref={ref} className={`tile tile-${size}${now ? ' tile-now' : ''}`} data-project={p.id || p.name} onPointerMove={onMove} data-reveal>
-      {(Vis || p.shot || p.shots) && <div className="tile-vis"><Preview p={p} t={t} Vis={Vis} /></div>}
-      <div className="tile-body">
-        <div className="tile-meta mono">
-          <span>{now ? p.label : pad(i + 1)} / {p.kind}</span>
-          {(p.live || p.site || p.store) && <span className="tile-live"><i className="live-dot" /> {t.liveTag}</span>}
-          {p.status && <span className="tile-live"><i className="live-dot pulse" /> {p.status}</span>}
-        </div>
-        <h3>{p.name}{p.clone && <span className="clone"> {t.clone}</span>}{p.wip && <span className="clone wip"> in progress</span>}</h3>
-        <div className="features">
-          {p.features.map((f) => <span key={f}>{f}</span>)}
-        </div>
-        <p className="tile-desc">{p.desc}</p>
-        <div className="tile-stack mono">{p.stack.join(' · ')}</div>
-        <div className="tile-foot">
-          <div className="pcard-actions">
-            {p.download && (
-              <a href={p.download} className="btn btn-fill" data-cursor="↓">
-                {t.download} <span aria-hidden="true">↓</span>
-              </a>
-            )}
-            {p.live && (
-              <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-fill" data-cursor="↗"
-                title={p.preview ? t.previewNote : undefined}>
-                {t.live} <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {(p.site || p.store) && (
-              <a href={p.site || p.store} target="_blank" rel="noreferrer" className={`btn${p.page ? '' : ' btn-fill'}`} data-cursor="↗">
-                {p.site ? t.site : t.store} <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {p.page && <a href={localePath(lang, p.page)} className="btn btn-fill">{t.page} <span aria-hidden="true">→</span></a>}
-            {p.url && (
-              <a href={p.url} target="_blank" rel="noreferrer" className={`btn${p.live || p.download ? '' : ' btn-fill'}`} data-cursor="↗">
-                {t.view} <span aria-hidden="true">↗</span>
-              </a>
-            )}
-          </div>
-          {p.preview && <span className="pcard-note mono">{t.previewNote}</span>}
-          {p.downloadNote && <span className="pcard-note mono">{p.downloadNote}</span>}
-          {p.note && <span className="pcard-note mono">{p.note}</span>}
-        </div>
+    <p className="links">
+      {p.page && <a href={p.page} className="ulink">{t.page}</a>}
+      {p.download && <a href={p.download} className="ulink">{t.download}</a>}
+      {p.live && out(p.live, t.live)}
+      {(p.site || p.store) && out(p.site || p.store, p.site ? t.site : t.store)}
+      {p.url && out(p.url, t.view)}
+    </p>
+  )
+}
+
+function Facts({ p }) {
+  return (
+    <>
+      <p>{p.desc}</p>
+      <ul className="features">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
+      <p className="stack">{p.stack.join(', ')}</p>
+      {[p.downloadNote, p.note].filter(Boolean).map((n) => <p key={n} className="stack">{n}</p>)}
+    </>
+  )
+}
+
+const Title = ({ p, t }) => <>{p.name}{p.clone && <span className="clone"> {t.clone}</span>}</>
+const Visual = ({ p, t }) => <div className="tile-vis"><Preview p={p} t={t} Vis={visuals[p.vis]} /></div>
+
+function Featured({ p, t }) {
+  return (
+    <article className="project" data-project={p.id}>
+      <div className="project-panel" style={{ '--tone': TONES[p.id] }}><Visual p={p} t={t} /></div>
+      <div className="project-text">
+        <h3><Title p={p} t={t} /></h3>
+        <p className="project-kind">{p.kind}</p>
+        <Facts p={p} />
+        <Links p={p} t={t} />
       </div>
     </article>
   )
 }
 
-export default function Projects({ t, lang, role }) {
-  const [all, setAll] = useState(false)
-  const more = useRef(null)
-  const closed = useRef(false)
-  const featured = roles[role].map((id) => t.items.find((p) => p.id === id))
-  const rest = t.items.filter((p) => !featured.includes(p))
-
-  // Closing the list shortens the page by several screens: bring its button back into view.
+// The preview is only built once the row is opened.
+function Row({ p, t }) {
+  const [open, setOpen] = useState(false)
+  const [shown, setShown] = useState(false)
+  // A closed row drops its preview (a video would keep playing), but only after it has folded away.
   useEffect(() => {
-    if (closed.current) more.current.scrollIntoView({ block: 'center', behavior: 'instant' })
-    closed.current = false
-  }, [all])
-  const toggle = () => { closed.current = all; setAll(!all) }
-
+    if (open) return
+    const id = setTimeout(() => setShown(false), 400)
+    return () => clearTimeout(id)
+  }, [open])
   return (
-    <section id="projects" className="section">
-      <div className="wrap">
-        <SectionHead index={t.index} title={t.title} sub={t.sub} />
-        <div className="bento">
-          {featured.map((p, i) => <Tile key={p.id} p={p} i={i} t={t} lang={lang} />)}
-        </div>
-        {/* Always in the HTML, so search engines still see every project. */}
-        <div className="bento bento-rest" id="more-projects" hidden={!all}>
-          {rest.map((p, i) => <Tile key={p.id} p={p} i={featured.length + i} t={t} lang={lang} />)}
-          {t.now && <Tile p={t.now} t={t} lang={lang} now />}
-        </div>
-        <div className="bento-more" ref={more}>
-          <button type="button" className="btn" aria-expanded={all} aria-controls="more-projects" onClick={toggle}>
-            {all ? t.fewer : `${t.all} (${t.items.length + (t.now ? 1 : 0)})`} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
-          </button>
-        </div>
-      </div>
+    <article className="other" data-project={p.id || p.name}>
+      <details className="fold" onToggle={(e) => setOpen(e.currentTarget.open)}>
+        <summary onClick={() => setShown(true)}><b><Title p={p} t={t} /></b> <span>{p.label ? `${p.label}: ${p.kind}` : p.kind}</span></summary>
+        {shown && <Visual p={p} t={t} />}
+        <Facts p={p} />
+        <Links p={p} t={t} />
+      </details>
+    </article>
+  )
+}
+
+export default function Projects({ t, role }) {
+  const featured = roles[role].map((id) => t.items.find((p) => p.id === id))
+  const rest = [t.now, ...t.items.filter((p) => !featured.includes(p))]
+  return (
+    <section id="projects" className="section wrap">
+      <SectionHead title={t.title} sub={t.sub} />
+      {featured.map((p) => <Featured key={p.id} p={p} t={t} />)}
+      <h3 className="others">{t.all}</h3>
+      <div className="other-list">{rest.map((p) => <Row key={p.name} p={p} t={t} />)}</div>
     </section>
   )
 }

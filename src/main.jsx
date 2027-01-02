@@ -1,7 +1,7 @@
 import { Component, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Route, routes } from './routes.jsx'
-import { getContent } from './data.js'
+import { content } from './data.js'
 import { currentRole } from './role.js'
 import { startStats } from './stats.js'
 import NotFound from './components/NotFound.jsx'
@@ -16,7 +16,6 @@ class ErrorBoundary extends Component {
     if (!this.state.failed) return this.props.children
     return (
       <div className="boot-fail">
-        <p className="mono">Something went wrong</p>
         <h1>This page didn't load properly.</h1>
         <a className="btn btn-fill" href="/">Reload</a>
       </div>
@@ -28,13 +27,14 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
 const path = window.location.pathname.replace(/[/]index[.]html$/, '/').replace(/[/]+$/, '') || '/'
 const route = routes.find((r) => r.path === path)
-if (route) {
-  // already set in the prerendered files; needed for the dev server
-  document.documentElement.lang = route.lang
-  document.title = getContent(route.lang).meta[route.page].title
-}
+// already set in the prerendered files; needed for the dev server
+if (route) document.title = content.meta[route.page].title
 
 startStats({ role: currentRole() })
+
+// The opening animation starts on the prerendered page; the copy React draws carries on from the same moment.
+const opening = document.getAnimations?.().find((a) => a.animationName === 'rise')
+if (opening?.currentTime) document.documentElement.style.setProperty('--seen', `-${Math.round(opening.currentTime)}ms`)
 
 // index.html is prerendered (SSR) for crawlers only; the client discards it and re-renders from scratch.
 createRoot(document.getElementById('root')).render(

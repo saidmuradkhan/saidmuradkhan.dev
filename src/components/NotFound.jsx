@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { content, links } from '../data.js'
 
 export default function NotFound() {
-  const path = window.location.pathname.replace(/^\/+/, '') || 'this-page'
   const name = `${content.name.first} ${content.name.last}`
 
   useEffect(() => {
@@ -15,26 +14,19 @@ export default function NotFound() {
   }, [name])
 
   return (
-    <div className="nf">
+    <div className="nf wrap">
       <header className="nf-bar">
-        <a className="logo" href="/">SM<span>{"{}"}</span></a>
-        <span className="mono muted">Error 404</span>
+        <a className="logo" href="/">{name}</a>
       </header>
       <main className="nf-main">
-        <p className="mono nf-code">(404) — Page not found</p>
-        <h1 className="nf-title">4<span>0</span>4</h1>
-        <h2 className="nf-head">This page doesn't exist.</h2>
+        <h1 className="nf-head">This page doesn't exist.</h1>
         <p className="nf-text">The link may be broken, or the page may have moved. Everything I've built is on the home page.</p>
-        <p className="nf-term">
-          <b>❯</b> cd {path}<br />
-          <span>cd: no such file or directory</span>
-        </p>
         <div className="nf-actions">
-          <a className="btn btn-fill" href="/">Back to home →</a>
+          <a className="btn btn-fill" href="/">Back to home</a>
           <a className="btn" href="/#projects">See my work</a>
         </div>
       </main>
-      <footer className="nf-bar mono muted">
+      <footer className="nf-bar muted">
         <span>© {new Date().getFullYear()} {name}</span>
         <a href={`mailto:${links.email}`}>{links.email}</a>
       </footer>
