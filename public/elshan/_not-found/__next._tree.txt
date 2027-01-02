@@ -1,4 +1,4 @@
-:HL["/elshan/_next/static/chunks/3hl72iybwiu_o.css","style"]
+:HL["/elshan/_next/static/chunks/368tbgu4ac7-d.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"cMKdy92j6EyBenNXRoleF","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"MgZF1o0zHt8xf8T5yvSrZ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

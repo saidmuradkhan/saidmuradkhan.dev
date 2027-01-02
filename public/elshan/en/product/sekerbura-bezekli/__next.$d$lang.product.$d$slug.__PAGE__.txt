@@ -1,0 +1,35 @@
+3:"$Sreact.fragment"
+4:"/elshan/_next/static/chunks/1jw8vq40zdd7e.js"
+5:I[39756,["$4"],"default"]
+6:I[53536,["$4"],"default"]
+d:"/elshan/_next/static/chunks/20p7gej4agkle.js"
+e:"/elshan/_next/static/chunks/37ecu51bkk4nd.js"
+f:"/elshan/_next/static/chunks/2s5nz1qb33s5p.js"
+10:I[22016,["$d","$e","$f"],""]
+11:I[47604,["$d","$e","$f"],"Gallery"]
+12:I[98906,["$d","$e","$f"],"ProductActions"]
+13:I[50812,["$d","$e","$f"],"OpenStatus"]
+14:I[82796,["$d","$e","$f"],"ProductTile"]
+15:I[97367,["$4"],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[97367,["$4"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$4"],"$1b"]
+1d:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"wrap page","children":[["$","nav",null,{"className":"crumbs","aria-label":"Breadcrumb","children":[["$","$L10",null,{"href":"/en/","children":"Home"}],["$","span",null,{"aria-hidden":"true","children":"/"}],["$","$L10",null,{"href":"/en/product-category/milli-sirniyyat/","children":"National sweets"}],["$","span",null,{"aria-hidden":"true","children":"/"}],["$","b",null,{"children":"Decorated shekerbura"}]]}],["$","div",null,{"className":"product","children":[["$","$L11","30051",{"images":[],"name":"Decorated shekerbura"}],["$","div",null,{"className":"product-info","children":[["$","h1",null,{"children":"Decorated shekerbura"}],["$","p",null,{"children":"Shekerbura, badambura, shekerchoreyi."}],["$","p",null,{"className":"price","children":"Ask us for the price on WhatsApp."}],["$","$L12",null,{"item":{"id":30051,"slug":"sekerbura-bezekli","name":"Decorated shekerbura","category":"milli-sirniyyat","categoryName":"National sweets","unit":"kq","sku":"ES00107","price":null,"image":null,"azName":"Şəkərbura bəzəkli"},"whatsappUrl":"https://wa.me/994503260581?text=Salam!%20Bu%20m%C9%99hsulu%20sifari%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m%3A%20%2F%20Hello!%20I%20would%20like%20to%20order%20this%20product%3A%0A%C5%9E%C9%99k%C9%99rbura%20b%C9%99z%C9%99kli%20%2F%20Decorated%20shekerbura%20(ES00107)"}],["$","ul",null,{"className":"meta","children":[["$","li",null,{"children":["$","$L13",null,{}]}],["$","li",null,{"children":"Pickup: Gabala and Vandam shops"}],["$","li",null,{"children":["Product code",": ","ES00107"]}]]}]]}]]}],["$","section",null,{"className":"related","children":[["$","h2",null,{"children":"Similar products"}],["$","ul",null,{"className":"grid","children":[["$","$L14","30053",{"item":{"id":30053,"slug":"sekercoreyi","name":"Shekerchoreyi (sugar cookies)","category":"milli-sirniyyat","categoryName":"National sweets","unit":"kq","sku":"ES00109","price":null,"image":"30053-1","azName":"Şəkərçörəyi"}}],["$","$L14","30050",{"item":{"id":30050,"slug":"sekerbura","name":"Shekerbura","category":"milli-sirniyyat","categoryName":"National sweets","unit":"kq","sku":"ES00106","price":null,"image":"30050-1","azName":"Şəkərbura"}}],["$","$L14","30049",{"item":{"id":30049,"slug":"badambura","name":"Badambura","category":"milli-sirniyyat","categoryName":"National sweets","unit":"kq","sku":"ES00105","price":null,"image":"30049-1","azName":"Badambura"}}],["$","$L14","30052",{"item":{"id":30052,"slug":"sekerbura-boxca","name":"Shekerbura gift box","category":"milli-sirniyyat","categoryName":"National sweets","unit":"kq","sku":"ES00108","price":null,"image":null,"azName":"Şəkərbura boxça"}}]]}]]}]]}],[["$","script","script-0",{"src":"/elshan/_next/static/chunks/2s5nz1qb33s5p.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"sekerbura-bezekli","s":[]},"h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"product","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["elaqe","haqqimizda","mehsullar","novruz","product","product-category","sifaris","tort-qalereyasi","tort-sifarisi"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#5e3a1a"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Decorated shekerbura | Elshan Confectionery"}],["$","meta","1",{"name":"description","content":"Decorated shekerbura: Elshan Confectionery, Gabala. Order on WhatsApp."}],["$","link","2",{"rel":"canonical","href":"https://saidmuradkhan.dev/elshan/en/product/sekerbura-bezekli/"}],["$","link","3",{"rel":"alternate","hrefLang":"az","href":"https://saidmuradkhan.dev/elshan/product/sekerbura-bezekli/"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"https://saidmuradkhan.dev/elshan/en/product/sekerbura-bezekli/"}],["$","link","5",{"rel":"alternate","hrefLang":"ru","href":"https://saidmuradkhan.dev/elshan/ru/product/sekerbura-bezekli/"}],["$","link","6",{"rel":"alternate","hrefLang":"x-default","href":"https://saidmuradkhan.dev/elshan/product/sekerbura-bezekli/"}],["$","link","7",{"rel":"icon","href":"/elshan/icon.png?icon.1dr7tzquue9om.png","sizes":"192x192","type":"image/png"}],["$","link","8",{"rel":"apple-touch-icon","href":"/elshan/apple-icon.png?apple-icon.0tzhp6iz7sbx7.png","sizes":"180x180","type":"image/png"}],["$","$L1d","9",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$9"}},"u":"$@1f","b":"MgZF1o0zHt8xf8T5yvSrZ"}
+17:null
+1f:true
+9:300
+9:C
+b:"$undefined"
+7:"$undefined"
+1e:"$undefined"
+18:"$undefined"
