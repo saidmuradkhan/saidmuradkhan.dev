@@ -1,7 +1,5 @@
 // Bütün məzmun burada — saytı yeniləmək üçün yalnız bu faylı redaktə et.
 
-import { az } from './content/az.js'
-
 export const links = {
   email: 'saidmuradkhan414@gmail.com',
   github: 'https://github.com/saidmuradkhan',
@@ -35,11 +33,6 @@ export const roles = {
   ml: ['gpt-from-scratch', 'az-job-radar', 'jobtrack', 'spec-taxi', 'cbar-rates'],
 }
 
-export const marquee = [
-  'PHP', 'Laravel', 'React', 'JavaScript', 'Python', 'Django', 'FastAPI', 'Go',
-  'Node.js', 'Next.js', 'TypeScript', 'MySQL', 'PostgreSQL', 'Kotlin', 'Android', 'Unity', 'REST API', 'Tailwind CSS', 'Figma', 'UI/UX', 'Docker', 'GitHub Actions',
-]
-
 export const skillGroups = [
   { key: 'backend', items: ['PHP', 'Laravel', 'Python', 'Django', 'Django REST Framework', 'FastAPI', 'Go', 'Node.js', 'Express', 'Fastify', 'REST APIs', 'JWT'] },
   { key: 'frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'i18next', 'Vite'] },
@@ -51,7 +44,7 @@ export const skillGroups = [
   { key: 'other', items: ['.NET (WPF)', 'C++', 'Java'] },
 ]
 
-// Case study səhifəsi: /work/spec-taxi (Azərbaycan dilində: /az/work/spec-taxi)
+// Case study səhifəsi: /work/spec-taxi
 const specTaxi = {
   back: 'Back to experience',
   title: 'Spec-Taxi v2',
@@ -94,7 +87,7 @@ const specTaxi = {
   ctaButton: 'Write to me',
 }
 
-// Case study səhifəsi: /work/jobtrack
+// Case study səhifəsi: /work/spec-taxi
 const jobtrackCase = {
   back: 'Back to projects',
   title: 'jobtrack',
@@ -131,7 +124,6 @@ const jobtrackCase = {
 }
 
 export const content = {
-  lang: 'en',
   meta: {
     home: {
       title: 'Said Muradkhan (Səid Muradxan) — Full-Stack Developer in Baku',
@@ -150,13 +142,10 @@ export const content = {
   jobtrack: jobtrackCase,
   name: { first: 'Said', last: 'Muradkhan', az: 'Səid Muradxan' },
   nav: { about: 'About', work: 'Experience', projects: 'Projects', skills: 'Skills', education: 'Education', services: 'Services', contact: 'Contact' },
-  loading: 'Loading',
   theme: 'Toggle theme',
   sections: 'Sections',
-  switchTo: { code: 'AZ', lang: 'az', label: 'Azərbaycan dilinə keç' },
   skip: 'Skip to content',
   hero: {
-    eyebrow: 'Software engineer · Baku',
     // İlk ekrandakı sabit rol; ?role= linkində uyğun olanı görünür.
     role: {
       fullstack: 'Full-Stack Developer: Laravel, React, Next.js',
@@ -167,22 +156,18 @@ export const content = {
       go: 'Back-End Developer: Go, REST APIs, Docker',
       ml: 'ML & Data: Python, PyTorch, SQL',
     },
-    roles: ['Internal systems', 'UI/UX design', 'Python & Django', 'Go services', 'Android apps', 'Unity games'],
     lead: 'At Leops I build the system 50+ staff use every day to manage 25,000+ active drivers, and at Campass a site where students find a flat. I design the screens, then write the front end and the back end behind them.',
     ctaWork: 'See my work',
     ctaCv: 'Download CV',
     cvMenu: 'Choose a CV version',
     cvPick: 'Pick the version for the role',
     cvBest: 'Recommended',
-    available: 'Open to new opportunities',
-    scroll: 'Scroll down',
+    idea: 'Got an idea? Write to me, let\'s make it happen.',
     place: 'Baku, Azerbaijan',
   },
   about: {
-    index: '01',
-    sep: ',',
     title: 'About',
-    big: 'People open the systems I build in the morning and close them <em>in the evening</em>.',
+    big: 'People open the systems I build in the morning and close them in the evening.',
     p1: 'I study Computer Science at Khazar University and work at two companies: full-stack developer at Leops, software engineer at Campass. I am also at Holberton School Azerbaijan on a 100% scholarship. Some days I clean up old code that a company depends on, other days I start a new product from an empty folder.',
     p2: 'At Leops I use PHP, Laravel, React and MySQL; at Campass Next.js, TypeScript, Fastify and PostgreSQL. My own services are in Python and Go, with tests, and they are online. When a job needs a language I do not write every day, I work with AI coding tools and check the code myself: that is how I work on the Leops Android app in Kotlin. Before I design anything I talk to the people who will use it.',
     stats: [
@@ -191,10 +176,8 @@ export const content = {
       { n: 4, s: '', label: 'products in production' },
       { n: 14, s: '', label: 'projects' },
     ],
-    terminalHint: 'It works: type "help"',
   },
   work: {
-    index: '02',
     title: 'Experience',
     also: { label: 'Also', name: 'Memorise', role: 'Developer', note: 'Team member', url: 'https://memorise.az', logo: '/logos/memorise.webp' },
     // Hər iş yeri: soldakı kart + sağdakı açılan siyahıda öz başlığı altında layihələri.
@@ -324,11 +307,9 @@ export const content = {
     across: 'On all of them I also connect outside APIs, speed up slow SQL queries, set up servers and fix what breaks in production.',
   },
   projects: {
-    index: '03',
     title: 'Selected projects',
     sub: 'Five to start with. Spec-Taxi, Campass and the Leops products are company work; the rest are my own.',
-    all: 'All projects',
-    fewer: 'Show fewer',
+    all: 'Other projects',
     video: 'Video',
     videoOf: 'video walkthrough',
     view: 'GitHub',
@@ -344,8 +325,6 @@ export const content = {
     shotAlt: 'screenshot',
     clone: 'clone',
     liveTag: 'live',
-    prev: 'Previous project',
-    next: 'Next project',
     vis: { stage: 'STAGE', car: 'Car', ship: 'shipping', baku: 'Baku', less: 'Remove one', more: 'Add one', freeShip: 'Free delivery ✓', toFree: 'to free delivery', ingredients: 'ingredients', players: 'Players', clones: 'clone statues', player: 'player', playersN: 'players',
       bodies: [
         { k: 'Tall', a: 'Long reach · lies across gaps as a bridge' },
@@ -560,7 +539,6 @@ export const content = {
     ],
   },
   skills: {
-    index: '04',
     title: 'Tools & skills',
     groups: { backend: 'Backend', frontend: 'Frontend', design: 'UI/UX design', data: 'Databases', devops: 'DevOps & tools', mobile: 'Mobile', games: 'Games', other: 'Other languages' },
     langTitle: 'Languages I speak',
@@ -572,18 +550,17 @@ export const content = {
     ],
   },
   edu: {
-    index: '05',
     title: 'Education',
     close: 'Close',
     full: 'Full size',
-    // logo: public/edu-dakı nişan. brand: [qaranlıq tema, işıqlı tema] — hover-də adın rəngi, rəsmi loqolardan götürülüb.
+    // logo: public/edu-dakı nişan.
     items: [
-      { when: '2024 — Now', what: 'Computer Science', where: 'Khazar University', logo: '/edu/khazar.png', brand: ['#5b8fd9', '#002f6c'], note: 'Bachelor\'s (EQF 6)' },
-      { when: '2026 — Now', what: 'Mechatronics, Robotics, Automation & Artificial Intelligence', where: 'Defence Industry Research & Innovation Center (MSTİM)', logo: '/edu/mstim.png', brand: ['#7fa6e0', '#002d66'], note: 'Bachelor of Engineering · Engineer Training & Defence Industry Ecosystem Development Program' },
-      { when: '2026 — Now', what: 'Full Stack Web Development', where: 'Holberton School Azerbaijan', logo: '/edu/holberton.png', brand: ['#f0304e', '#d0102f'], note: '100% scholarship, chosen from thousands of applicants. Supported by the Innovation and Digital Development Agency, sponsored by PASHA Holding.' },
-      { when: 'Dec 2026', what: 'CCNA: Introduction to Networks', where: 'Nexora Academy · Cisco Networking Academy', logo: '/edu/cisco.svg', brand: ['#049fd9', '#00688f'], note: 'Course completed: network models, Ethernet, IP addressing, subnetting, basic switch and router configuration.',
+      { when: '2024 — Now', what: 'Computer Science', where: 'Khazar University', logo: '/edu/khazar.png', note: 'Bachelor\'s (EQF 6)' },
+      { when: '2026 — Now', what: 'Mechatronics, Robotics, Automation & Artificial Intelligence', where: 'Defence Industry Research & Innovation Center (MSTİM)', logo: '/edu/mstim.png', note: 'Bachelor of Engineering · Engineer Training & Defence Industry Ecosystem Development Program' },
+      { when: '2026 — Now', what: 'Full Stack Web Development', where: 'Holberton School Azerbaijan', logo: '/edu/holberton.png', note: '100% scholarship, chosen from thousands of applicants. Supported by the Innovation and Digital Development Agency, sponsored by PASHA Holding.' },
+      { when: 'Dec 2026', what: 'CCNA: Introduction to Networks', where: 'Nexora Academy · Cisco Networking Academy', logo: '/edu/cisco.svg', note: 'Course completed: network models, Ethernet, IP addressing, subnetting, basic switch and router configuration.',
         diploma: { src: '/edu/ccna-itn-certificate.webp', w: 1600, h: 1084, alt: 'Cisco Networking Academy certificate for CCNA: Introduction to Networks, Said Muradkhan', open: 'Open the certificate' } },
-      { when: '2025 — Now', what: 'Full Stack Web Development', where: 'Div Academy', logo: '/edu/div.png', brand: ['#c8f040', '#557000'], note: 'Grade: 98/100',
+      { when: '2025 — Now', what: 'Full Stack Web Development', where: 'Div Academy', logo: '/edu/div.png', note: 'Grade: 98/100',
         tracks: [
           { name: 'Frontend', when: 'Nov 2025 — Jul 2026', note: 'React, Tailwind CSS. Finished with a diploma.', diploma: { src: '/edu/div-diploma.webp', w: 900, h: 1273, alt: 'Div Academy diploma in Frontend Development, Said Muradkhan', open: 'Open the diploma' } },
           { name: 'Backend', when: 'Ongoing', live: true, note: 'Node.js, Express, REST API design.' },
@@ -591,7 +568,6 @@ export const content = {
     ],
   },
   services: {
-    index: '06',
     title: 'Work with me',
     sub: 'What I take on, alone or next to your team.',
     items: [
@@ -610,10 +586,7 @@ export const content = {
     ],
   },
   contact: {
-    index: '07',
-    kicker: 'Next project',
-    title1: 'Let\'s build',
-    title2: 'something.',
+    title: 'Let\'s build something.',
     text: 'Send me a job offer, an idea or a question. I answer every message.',
     copy: 'Copy',
     copied: 'Copied!',
@@ -645,28 +618,4 @@ export const content = {
     built: 'Designed and written by me',
     top: 'Back to top',
   },
-  term: {
-    welcome: 'said@portfolio:~$ Welcome! Type "help" to see the commands.',
-    help: 'Commands: whoami · skills · projects · contact · hire · clear',
-    whoami: 'Said Muradkhan. Full-stack developer at Leops, software engineer at Campass. Baku. Laravel and React by day, Next.js lately, Kotlin and Unity too.',
-    skills: 'Figma, UI/UX, PHP, Laravel, JavaScript, React, Python, Django, FastAPI, Go, Node.js, MySQL, PostgreSQL, Docker, Git, Kotlin/Android, Unity',
-    projects: 'Spec-Taxi · Leops for Android · Assetra · Driver analytics · leops.az · Khazar dormitory page (Figma) · Campass · az-job-radar · cbar-rates · jobtrack · iTicket · Carify · Zenvolt · Amber Lounge · PassIn · PocketDesk · gpt-from-scratch · FOURNADO (co-op game, in progress)',
-    contact: 'saidmuradkhan414@gmail.com',
-    hire: 'Great choice 😄 Taking you to the contact section...',
-    unknown: 'Command not found: ',
-  },
 }
-
-
-// Azərbaycan versiyası yalnız fərqli mətnləri saxlayır; qalan hər şey (linklər, texnologiyalar) yuxarıdakından gəlir.
-const merge = (base, over) => {
-  if (over === undefined) return base
-  if (Array.isArray(base)) return base.map((v, i) => merge(v, over[i]))
-  if (base && typeof base === 'object') return Object.fromEntries(Object.keys(base).map((k) => [k, merge(base[k], over[k])]))
-  return over
-}
-
-const all = { en: content, az: merge(content, az) }
-export const getContent = (lang) => all[lang] || content
-// '/work/spec-taxi' → '/az/work/spec-taxi'
-export const localePath = (lang, path) => (lang === 'en' ? path : path === '/' ? `/${lang}` : `/${lang}${path}`)

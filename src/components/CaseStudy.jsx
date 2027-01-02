@@ -1,25 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { getContent, links, localePath } from '../data.js'
-import { useMagnetic, useNoSelect, useTheme } from '../hooks.jsx'
-import { TopActions } from './Header.jsx'
-import Cursor from './Cursor.jsx'
+import { content as t, links } from '../data.js'
+import { useNoSelect, useTheme } from '../hooks.jsx'
+import { ThemeButton } from './Header.jsx'
 
 const QTY = [24, 6, 0, 11, 3, 18]
 const statusOf = (n) => (n === 0 ? 'out' : n < 10 ? 'low' : 'inStock')
 
 // A working sketch of the v2 pattern (search + collapsible filters + modal) on sample data.
-function PatternDemo({ t, lang }) {
+function PatternDemo({ t }) {
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState('all')
   const [open, setOpen] = useState(true)
   const [picked, setPicked] = useState(null)
   const dialog = useRef(null)
   const rows = useMemo(() => {
-    const needle = q.trim().toLocaleLowerCase(lang)
+    const needle = q.trim().toLowerCase()
     return t.rows
       .map((name, i) => ({ name, qty: QTY[i], status: statusOf(QTY[i]) }))
-      .filter((r) => (filter === 'all' || r.status === filter) && r.name.toLocaleLowerCase(lang).includes(needle))
-  }, [q, filter, t, lang])
+      .filter((r) => (filter === 'all' || r.status === filter) && r.name.toLowerCase().includes(needle))
+  }, [q, filter, t])
 
   useEffect(() => { if (picked) dialog.current?.showModal() }, [picked])
 
@@ -71,28 +70,25 @@ const Part = ({ title, children }) => (
   </section>
 )
 
-// Which part of the home page the back link returns to, and the page's own path.
-const PLACES = { specTaxi: ['work', '/work/spec-taxi'], jobtrack: ['projects', '/work/jobtrack'] }
+// Which part of the home page the back link returns to.
+const PLACES = { specTaxi: 'work', jobtrack: 'projects' }
 
-export default function CaseStudy({ lang = 'en', page = 'specTaxi' }) {
-  const t = getContent(lang)
+export default function CaseStudy({ page = 'specTaxi' }) {
   const c = t[page]
-  const [section, path] = PLACES[page]
   const [theme, setTheme] = useTheme()
-  const home = localePath(lang, '/')
-  useMagnetic()
   useNoSelect()
 
   return (
     <>
       <a href="#main" className="skip-link">{t.skip}</a>
-      <Cursor />
       <header className="topbar">
-        <a href={home} className="logo" aria-label={`${t.name.first} ${t.name.last}`} data-magnetic>SM<span aria-hidden="true">{'{ }'}</span></a>
-        <TopActions t={t} theme={theme} setTheme={setTheme} path={path} />
+        <div className="wrap">
+          <a href="/" className="logo">{t.name.first} {t.name.last}</a>
+          <ThemeButton label={t.theme} theme={theme} setTheme={setTheme} />
+        </div>
       </header>
       <main id="main" tabIndex={-1} className="wrap case">
-        <a href={`${home}#${section}`} className="ulink case-back"><span aria-hidden="true">←</span> {c.back}</a>
+        <a href={`/#${PLACES[page]}`} className="ulink case-back">{c.back}</a>
         <h1>{c.title}</h1>
         <p className="case-lead">{c.lead}</p>
         <dl className="case-facts">
@@ -110,7 +106,7 @@ export default function CaseStudy({ lang = 'en', page = 'specTaxi' }) {
               <h2>{c.video.title}</h2>
               <p>{c.video.text}</p>
               <p className="case-links">
-                {c.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noreferrer" className="ulink">{label} ↗</a>)}
+                {c.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noreferrer" className="ulink">{label}</a>)}
               </p>
             </div>
             <video className="case-video" src={c.video.src} poster={c.video.poster} width="1280" height="800" controls muted playsInline preload="none" aria-label={`${c.title}: ${c.video.title}`} />
@@ -122,7 +118,7 @@ export default function CaseStudy({ lang = 'en', page = 'specTaxi' }) {
               <h2>{c.demoTitle}</h2>
               <p>{c.demoText}</p>
             </div>
-            <PatternDemo t={c.demo} lang={lang} />
+            <PatternDemo t={c.demo} />
           </section>
         )}
         {c.after.map((p) => <Part key={p.title} title={p.title}>{p.text.map((x) => <p key={x}>{x}</p>)}</Part>)}
@@ -130,7 +126,7 @@ export default function CaseStudy({ lang = 'en', page = 'specTaxi' }) {
       <footer className="case-foot">
         <div className="wrap">
           <h2>{c.cta}</h2>
-          <a href={`${home}#contact`} className="btn btn-fill" data-magnetic>{c.ctaButton}</a>
+          <a href="/#contact" className="btn btn-fill">{c.ctaButton}</a>
           <a href={`mailto:${links.email}`} className="ulink">{links.email}</a>
         </div>
       </footer>

@@ -22,7 +22,7 @@ export function clickPath(href, project) {
   if (cv) return `/click/cv/${cv[1]}`
   if (url.protocol === 'mailto:') return '/click/contact/email'
   if (project && url.hostname !== HOST) return `/click/project/${project}/${url.hostname === 'github.com' ? 'github' : 'live'}`
-  if (project && !url.pathname.startsWith('/work/') && !url.pathname.startsWith('/az/')) return `/click/project/${project}/live`
+  if (project && !url.pathname.startsWith('/work/')) return `/click/project/${project}/live`
   if (url.hostname === HOST) return null
   return `/click/link/${url.hostname.replace(/^www\./, '')}`
 }

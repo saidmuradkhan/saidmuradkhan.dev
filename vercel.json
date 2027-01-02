@@ -10,6 +10,16 @@
       ],
       "destination": "https://saidmuradkhan.dev/$1",
       "permanent": true
+    },
+    {
+      "source": "/az",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/az/:path*",
+      "destination": "/:path*",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -26,24 +36,12 @@
       "destination": "/hotel/olculer/index.html"
     },
     {
-      "source": "/az",
-      "destination": "/az/index.html"
-    },
-    {
       "source": "/work/jobtrack",
       "destination": "/work/jobtrack/index.html"
     },
     {
-      "source": "/az/work/jobtrack",
-      "destination": "/az/work/jobtrack/index.html"
-    },
-    {
       "source": "/work/spec-taxi",
       "destination": "/work/spec-taxi/index.html"
-    },
-    {
-      "source": "/az/work/spec-taxi",
-      "destination": "/az/work/spec-taxi/index.html"
     },
     {
       "source": "/elshan",
